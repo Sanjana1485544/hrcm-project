@@ -314,6 +314,15 @@ Spark trains the MLlib model on `insurance_claims.csv`, then scores each claim e
 
 Try to break it: `COMPOSE_PROFILES=streaming bash scripts/crash_test.sh`
 
+## Deploy on Render
+
+[`render.yaml`](render.yaml) describes a free web service and a free PostgreSQL database. In Render, choose **New > Blueprint**, pick this repository, type a strong `DJANGO_SUPERUSER_PASSWORD` when asked, and apply.
+
+- It hosts the Django app, the API and the interactive demo. Kafka, Spark and Metabase need more memory than the free plan has, so they run with Docker Compose.
+- A free site sleeps after 15 idle minutes, and the next visitor waits while it starts again.
+- A free database expires 30 days after it is created.
+- `scripts/check_render.sh` runs in CI and starts the container with the free plan's limits (512 MB, 0.1 CPU).
+
 ## Run it without Docker
 
 Uses SQLite and needs Python 3.10 or newer.
