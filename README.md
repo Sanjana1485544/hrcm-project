@@ -12,6 +12,8 @@ It uses Django, PostgreSQL, Kafka, Spark and Metabase, with models for claim den
 
 **Live site:** [interactive demo](https://healthcare-rcm-pzcy.onrender.com/demo/) and [API documentation](https://healthcare-rcm-pzcy.onrender.com/api/docs/). The Overview and Follow a bill screens read a live PostgreSQL database through the API. It runs on a free server that sleeps when unused, so the first visit can take a minute or two.
 
+**Video:** [an eight-minute tour with subtitles](docs/video/HRCM-demo.mp4), filmed on the running services.
+
 **On your own computer:** `python -m http.server --directory docs/demo`, then open http://localhost:8000. The demo runs in the browser with no installs.
 
 All patients, notes, claims, insurers and lab feeds are synthetic. This is a learning project, not a medical tool.
