@@ -7,161 +7,161 @@
     "List claims": [
       {
         "people": 1,
-        "requests": 1521,
+        "requests": 1864,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 190,
-        "p50_ms": 4.9,
-        "p95_ms": 6.3,
-        "p99_ms": 8.8
+        "per_second": 233,
+        "p50_ms": 3.7,
+        "p95_ms": 4.4,
+        "p99_ms": 5.4
       },
       {
         "people": 10,
-        "requests": 3639,
+        "requests": 4929,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 454,
-        "p50_ms": 19.2,
-        "p95_ms": 39.7,
-        "p99_ms": 51.0
+        "per_second": 614,
+        "p50_ms": 13.4,
+        "p95_ms": 22.4,
+        "p99_ms": 119.4
       },
       {
         "people": 50,
-        "requests": 3664,
+        "requests": 5067,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 452,
-        "p50_ms": 102.7,
-        "p95_ms": 150.8,
-        "p99_ms": 179.3
+        "per_second": 627,
+        "p50_ms": 59.4,
+        "p95_ms": 137.6,
+        "p99_ms": 292.2
       }
     ],
     "Revenue cycle overview": [
       {
         "people": 1,
-        "requests": 423,
+        "requests": 575,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 53,
-        "p50_ms": 18.4,
-        "p95_ms": 22.0,
-        "p99_ms": 28.3
+        "per_second": 72,
+        "p50_ms": 13.0,
+        "p95_ms": 16.0,
+        "p99_ms": 20.4
       },
       {
         "people": 10,
-        "requests": 974,
+        "requests": 1609,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 121,
-        "p50_ms": 81.9,
-        "p95_ms": 110.0,
-        "p99_ms": 128.3
+        "per_second": 200,
+        "p50_ms": 47.0,
+        "p95_ms": 76.4,
+        "p99_ms": 131.4
       },
       {
         "people": 50,
-        "requests": 941,
+        "requests": 1694,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 112,
-        "p50_ms": 389.8,
-        "p95_ms": 667.3,
-        "p99_ms": 809.4
+        "per_second": 206,
+        "p50_ms": 271.9,
+        "p95_ms": 345.6,
+        "p99_ms": 418.8
       }
     ],
     "Monthly revenue report": [
       {
         "people": 1,
-        "requests": 2132,
+        "requests": 2528,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 266,
-        "p50_ms": 3.7,
-        "p95_ms": 4.3,
-        "p99_ms": 5.4
+        "per_second": 316,
+        "p50_ms": 3.0,
+        "p95_ms": 3.7,
+        "p99_ms": 4.2
       },
       {
         "people": 10,
-        "requests": 5197,
+        "requests": 7773,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 648,
-        "p50_ms": 14.3,
-        "p95_ms": 25.3,
-        "p99_ms": 30.3
+        "per_second": 971,
+        "p50_ms": 9.9,
+        "p95_ms": 15.3,
+        "p99_ms": 18.7
       },
       {
         "people": 50,
-        "requests": 5424,
+        "requests": 7771,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 670,
-        "p50_ms": 54.9,
-        "p95_ms": 129.1,
-        "p99_ms": 151.3
+        "per_second": 965,
+        "p50_ms": 54.3,
+        "p95_ms": 77.8,
+        "p99_ms": 103.3
       }
     ],
     "Semantic search": [
       {
         "people": 1,
-        "requests": 1046,
+        "requests": 1845,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 131,
-        "p50_ms": 6.1,
-        "p95_ms": 13.7,
-        "p99_ms": 18.0
+        "per_second": 231,
+        "p50_ms": 4.2,
+        "p95_ms": 4.5,
+        "p99_ms": 5.9
       },
       {
         "people": 10,
-        "requests": 2752,
+        "requests": 4525,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 343,
-        "p50_ms": 30.5,
-        "p95_ms": 54.3,
-        "p99_ms": 64.9
+        "per_second": 564,
+        "p50_ms": 15.6,
+        "p95_ms": 33.4,
+        "p99_ms": 40.4
       },
       {
         "people": 50,
-        "requests": 2858,
+        "requests": 4462,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 349,
-        "p50_ms": 110.0,
-        "p95_ms": 270.4,
-        "p99_ms": 283.8
+        "per_second": 551,
+        "p50_ms": 79.9,
+        "p95_ms": 144.7,
+        "p99_ms": 161.5
       }
     ],
     "Save a payment": [
       {
         "people": 1,
-        "requests": 1160,
+        "requests": 1547,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 145,
-        "p50_ms": 6.8,
-        "p95_ms": 8.2,
-        "p99_ms": 9.5
+        "per_second": 193,
+        "p50_ms": 5.2,
+        "p95_ms": 5.6,
+        "p99_ms": 6.4
       },
       {
         "people": 10,
-        "requests": 2978,
+        "requests": 4244,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 371,
-        "p50_ms": 25.7,
-        "p95_ms": 37.3,
-        "p99_ms": 43.9
+        "per_second": 530,
+        "p50_ms": 19.5,
+        "p95_ms": 26.9,
+        "p99_ms": 32.0
       },
       {
         "people": 50,
-        "requests": 2975,
+        "requests": 4094,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 366,
-        "p50_ms": 124.5,
-        "p95_ms": 181.4,
-        "p99_ms": 212.5
+        "per_second": 506,
+        "p50_ms": 96.6,
+        "p95_ms": 125.9,
+        "p99_ms": 156.4
       }
     ]
   },
