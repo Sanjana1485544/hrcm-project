@@ -7,129 +7,129 @@
     "List claims": [
       {
         "people": 1,
-        "requests": 1705,
+        "requests": 2434,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 213,
-        "p50_ms": 3.7,
-        "p95_ms": 5.1,
-        "p99_ms": 21.0
+        "per_second": 304,
+        "p50_ms": 2.8,
+        "p95_ms": 3.4,
+        "p99_ms": 5.6
       },
       {
         "people": 10,
-        "requests": 3959,
+        "requests": 5063,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 494,
-        "p50_ms": 15.9,
-        "p95_ms": 38.4,
-        "p99_ms": 124.1
+        "per_second": 620,
+        "p50_ms": 10.8,
+        "p95_ms": 26.2,
+        "p99_ms": 129.4
       },
       {
         "people": 50,
-        "requests": 4825,
+        "requests": 6042,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 598,
-        "p50_ms": 77.0,
-        "p95_ms": 128.5,
-        "p99_ms": 289.4
+        "per_second": 750,
+        "p50_ms": 65.7,
+        "p95_ms": 118.9,
+        "p99_ms": 358.8
       }
     ],
     "Monthly revenue report": [
       {
         "people": 1,
-        "requests": 2094,
+        "requests": 3604,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 257,
-        "p50_ms": 2.8,
-        "p95_ms": 3.5,
-        "p99_ms": 16.0
+        "per_second": 450,
+        "p50_ms": 2.2,
+        "p95_ms": 2.6,
+        "p99_ms": 3.2
       },
       {
         "people": 10,
-        "requests": 4734,
+        "requests": 9095,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 591,
-        "p50_ms": 11.0,
-        "p95_ms": 23.5,
-        "p99_ms": 252.7
+        "per_second": 1136,
+        "p50_ms": 8.4,
+        "p95_ms": 12.8,
+        "p99_ms": 16.2
       },
       {
         "people": 50,
-        "requests": 5775,
+        "requests": 9303,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 717,
-        "p50_ms": 54.4,
-        "p95_ms": 163.3,
-        "p99_ms": 224.7
+        "per_second": 1156,
+        "p50_ms": 40.0,
+        "p95_ms": 68.5,
+        "p99_ms": 93.0
       }
     ],
     "Semantic search": [
       {
         "people": 1,
-        "requests": 1343,
+        "requests": 2272,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 168,
-        "p50_ms": 4.6,
-        "p95_ms": 6.5,
-        "p99_ms": 20.7
+        "per_second": 284,
+        "p50_ms": 3.4,
+        "p95_ms": 3.8,
+        "p99_ms": 4.8
       },
       {
         "people": 10,
-        "requests": 3231,
+        "requests": 4959,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 403,
-        "p50_ms": 14.5,
-        "p95_ms": 51.5,
-        "p99_ms": 161.6
+        "per_second": 619,
+        "p50_ms": 14.1,
+        "p95_ms": 31.2,
+        "p99_ms": 38.0
       },
       {
         "people": 50,
-        "requests": 3703,
+        "requests": 5089,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 455,
-        "p50_ms": 65.1,
-        "p95_ms": 230.8,
-        "p99_ms": 290.8
+        "per_second": 630,
+        "p50_ms": 79.4,
+        "p95_ms": 105.2,
+        "p99_ms": 118.8
       }
     ],
     "Save a payment": [
       {
         "people": 1,
-        "requests": 1734,
+        "requests": 2437,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 217,
-        "p50_ms": 4.1,
-        "p95_ms": 5.3,
-        "p99_ms": 15.9
+        "per_second": 305,
+        "p50_ms": 3.2,
+        "p95_ms": 3.8,
+        "p99_ms": 4.7
       },
       {
         "people": 10,
-        "requests": 4206,
+        "requests": 5754,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 524,
-        "p50_ms": 15.8,
-        "p95_ms": 35.6,
-        "p99_ms": 92.2
+        "per_second": 718,
+        "p50_ms": 13.3,
+        "p95_ms": 19.6,
+        "p99_ms": 24.2
       },
       {
         "people": 50,
-        "requests": 4620,
+        "requests": 6382,
         "failed": 0,
         "failure_statuses": {},
-        "per_second": 572,
-        "p50_ms": 80.9,
-        "p95_ms": 131.0,
-        "p99_ms": 231.0
+        "per_second": 791,
+        "p50_ms": 62.0,
+        "p95_ms": 89.6,
+        "p99_ms": 136.1
       }
     ]
   },
