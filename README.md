@@ -10,7 +10,9 @@ It uses Django, PostgreSQL, Kafka, Spark and Metabase, with models for claim den
 
 ![Searching patient notes in everyday words](docs/images/app_ask.png)
 
-**Try it now:** `python -m http.server --directory docs/demo`, then open http://localhost:8000. It runs in the browser with no installs.
+**Live site:** [interactive demo](https://healthcare-rcm-pzcy.onrender.com/demo/) and [API documentation](https://healthcare-rcm-pzcy.onrender.com/api/docs/). It runs on a free server that sleeps when unused, so the first visit can take a minute or two.
+
+**On your own computer:** `python -m http.server --directory docs/demo`, then open http://localhost:8000. The demo runs in the browser with no installs.
 
 All patients, notes, claims, insurers and lab feeds are synthetic. This is a learning project, not a medical tool.
 
