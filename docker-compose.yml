@@ -22,6 +22,8 @@ services:
       db: {condition: service_healthy}
     environment:
       <<: *postgres-env
+      DJANGO_DEBUG: "false"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,web
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Copy .env.example to .env first}
       DJANGO_SUPERUSER_USERNAME: ${DJANGO_SUPERUSER_USERNAME:-admin}
       DJANGO_SUPERUSER_EMAIL: ${DJANGO_SUPERUSER_EMAIL:-admin@example.com}
@@ -30,7 +32,7 @@ services:
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
     ports: ["127.0.0.1:8000:8000"]
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/admin/login/')"]
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/readyz')"]
       interval: 5s
       start_period: 60s
       retries: 30
@@ -64,11 +66,27 @@ services:
       timeout: 20s
       retries: 20
 
+  # Sends saved events to Kafka. If it stops, events wait in the database.
+  relay:
+    build: .
+    command: python manage.py relay_outbox
+    profiles: [streaming]
+    restart: unless-stopped
+    depends_on:
+      kafka: {condition: service_healthy}
+      web: {condition: service_healthy}
+    environment:
+      <<: *postgres-env
+      DJANGO_DEBUG: "false"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Copy .env.example to .env first}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+
   spark:
     build:
       context: .
       dockerfile: spark_jobs/Dockerfile
     profiles: [streaming]
+    restart: unless-stopped
     depends_on:
       kafka: {condition: service_healthy}
       web: {condition: service_healthy}

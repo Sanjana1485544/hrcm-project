@@ -38,18 +38,25 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "django_extensions",
+    "drf_spectacular",
+    "drf_spectacular_sidecar",
+    "access.apps.AccessConfig",
     "medical_records.apps.MedicalRecordsConfig",
     "kafka_streaming.apps.KafkaStreamingConfig",
     "clinical_ai.apps.ClinicalAiConfig",
 ]
 
 MIDDLEWARE = [
+    "access.middleware.RequestIdMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "access.middleware.AuditMiddleware",
 ]
 
 # SQLite by default; PostgreSQL when POSTGRES_HOST is set (as in docker-compose).
@@ -62,6 +69,8 @@ if os.environ.get("POSTGRES_HOST"):
             "NAME": os.environ.get("POSTGRES_DB", "hrcm"),
             "USER": os.environ.get("POSTGRES_USER", "hrcm"),
             "PASSWORD": os.environ.get("POSTGRES_PASSWORD", ""),
+            "CONN_MAX_AGE": 60,
+            "CONN_HEALTH_CHECKS": True,
         }
     }
 else:
@@ -71,6 +80,9 @@ else:
             "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
         }
     }
+
+# Each request is one transaction, so a record and its outbox event are saved together or not at all.
+DATABASES["default"]["ATOMIC_REQUESTS"] = True
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -82,14 +94,31 @@ REST_FRAMEWORK = {
         "rest_framework_simplejwt.authentication.JWTAuthentication",
         "rest_framework.authentication.SessionAuthentication",
     ),
-    "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
+    "DEFAULT_PERMISSION_CLASSES": ("access.permissions.RolePermission",),
     "DEFAULT_FILTER_BACKENDS": (
         "rest_framework.filters.SearchFilter",
         "rest_framework.filters.OrderingFilter",
     ),
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 25,
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_THROTTLE_RATES": {"login": "10/min"},  # counted separately in each server process
 }
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Healthcare Revenue Cycle Management API",
+    "DESCRIPTION": "Get a token from /api/token/, press Authorize, then try any endpoint your role allows.",
+    "VERSION": "1.0.0",
+    "SWAGGER_UI_DIST": "SIDECAR",
+    "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
+    "COMPONENT_SPLIT_REQUEST": True,
+}
+
+# Set DJANGO_HTTPS=true when the site is served over HTTPS.
+if env_bool("DJANGO_HTTPS", False):
+    SECURE_SSL_REDIRECT = SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 3600
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 TEMPLATES = [
     {
@@ -113,6 +142,7 @@ LOGGING = {
     "loggers": {
         "django": {"handlers": ["console"], "level": "INFO", "propagate": False},
         "kafka_streaming": {"handlers": ["console"], "level": "INFO", "propagate": False},
+        "access": {"handlers": ["console"], "level": "INFO", "propagate": False},
     },
 }
 

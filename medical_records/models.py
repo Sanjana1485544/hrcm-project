@@ -92,6 +92,8 @@ class ClaimPrediction(models.Model):
     approval_probability = models.FloatField()
     predicted_approved = models.BooleanField()
     scored_at = models.DateTimeField()
+    # The Kafka event behind a streamed score. Unique, so a repeated event cannot add a second one.
+    event_id = models.UUIDField(null=True, blank=True, unique=True, editable=False)
 
     def __str__(self):
         return f"{self.source}: {self.approval_probability:.2f} for claim {self.claim_id}"

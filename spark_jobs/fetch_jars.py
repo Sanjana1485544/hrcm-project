@@ -1,4 +1,4 @@
-"""Download Spark's Kafka and PostgreSQL connectors while the image is built, and check each file."""
+"""Download Spark's Kafka connector while the image is built, and check each file."""
 import hashlib
 import time
 import urllib.request
@@ -12,7 +12,6 @@ JARS = [
     "org/apache/spark/spark-token-provider-kafka-0-10_2.12/3.5.5/spark-token-provider-kafka-0-10_2.12-3.5.5.jar",
     "org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar",
     "org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar",
-    "org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar",
 ]
 
 

@@ -1,9 +1,19 @@
 from django.urls import path
-from rest_framework.routers import DefaultRouter
+from rest_framework.routers import APIRootView, DefaultRouter
 
 from .views import VIEWSETS, AnalyticsView
 
-router = DefaultRouter()
+class RootView(APIRootView):
+    """Healthcare Revenue Cycle Management API. What you can open depends on your role."""
+
+    resource = "root"
+
+
+class Router(DefaultRouter):
+    APIRootView = RootView
+
+
+router = Router()
 for prefix, viewset in VIEWSETS.items():
     router.register(prefix, viewset)
 

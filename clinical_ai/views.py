@@ -2,6 +2,9 @@ from functools import lru_cache
 from pathlib import Path
 
 from django.http import FileResponse, Http404
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema, inline_serializer
+from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -32,6 +35,10 @@ def required_text(request, field, limit):
 class SearchView(APIView):
     """POST {"question": "..."}. POST keeps clinical text out of URLs and access logs."""
 
+    resource, post_only_reads = "ai", True
+
+    @extend_schema(request=inline_serializer("SearchQuestion", {"question": serializers.CharField(max_length=300)}),
+                   responses=OpenApiTypes.OBJECT)
     def post(self, request):
         engine, patients = service()
         result = engine.search(required_text(request, "question", 300), patients)
@@ -42,6 +49,10 @@ class SearchView(APIView):
 class NormalizeView(APIView):
     """POST {"note": "..."} and get coded facts."""
 
+    resource, post_only_reads = "ai", True
+
+    @extend_schema(request=inline_serializer("NoteToCode", {"note": serializers.CharField(max_length=5000)}),
+                   responses=OpenApiTypes.OBJECT)
     def post(self, request):
         engine, _ = service()
         result = engine.read_note(required_text(request, "note", 5000))

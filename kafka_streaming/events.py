@@ -1,7 +1,11 @@
 """Event payloads. Names, phone numbers, emails and addresses are never published."""
+import uuid
+
 from django.utils import timezone
 
 from medical_records.models import Appointment, Billing, InsuranceClaim, Patient
+
+from .models import OutboxEvent
 
 
 def _patient(p):
@@ -33,4 +37,8 @@ EVENTS = {
 
 def build_event(instance, action):
     entity, serialize = EVENTS[type(instance)]
-    return {"event_type": f"{entity}.{action}", "event_time": timezone.now().isoformat(), "data": serialize(instance)}
+    event_id = uuid.uuid4()
+    payload = {"event_id": str(event_id), "event_type": f"{entity}.{action}",
+               "event_time": timezone.now().isoformat(), "data": serialize(instance)}
+    return OutboxEvent(event_id=event_id, event_type=payload["event_type"], key=str(payload["data"]["patient_id"]),
+                       payload=payload)

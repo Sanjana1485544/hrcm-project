@@ -1,10 +1,8 @@
-from datetime import date
 from io import StringIO
-from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
-from django.test import TestCase, override_settings
+from django.test import TestCase
 from rest_framework.test import APIClient
 
 from analytics import query_names
@@ -25,7 +23,7 @@ class SeededDataTests(TestCase):
 
     def setUp(self):
         self.client = APIClient()
-        self.client.force_authenticate(get_user_model().objects.create_user("tester"))
+        self.client.force_authenticate(get_user_model().objects.create_superuser("tester"))
 
     def test_expected_rows(self):
         self.assertEqual(Patient.objects.count(), 1200)
@@ -61,30 +59,8 @@ class ApiRuleTests(TestCase):
         self.assertEqual(self.client.get("/api/analytics/").status_code, 401)
 
     def test_payment_cannot_exceed_bill(self):
-        self.client.force_authenticate(get_user_model().objects.create_user("tester"))
+        self.client.force_authenticate(get_user_model().objects.create_superuser("tester"))
         body = {"patient": make_patient().id, "bill_date": "2026-01-01", "total_amount": "100", "amount_paid": "150"}
         self.assertEqual(self.client.post("/api/billing/", body).status_code, 400)
         body["amount_paid"] = "50"
         self.assertEqual(self.client.post("/api/billing/", body).status_code, 201)
-
-
-class KafkaSignalTests(TestCase):
-    def create_claim(self):
-        with self.captureOnCommitCallbacks(execute=True):
-            return InsuranceClaim.objects.create(
-                patient=make_patient(), provider="Insurer A", policy_number="P1", claim_amount=1000,
-                claim_date=date(2026, 1, 1))
-
-    @override_settings(KAFKA_CONFIG={"enabled": False})
-    def test_disabled_by_default(self):
-        with patch("kafka_streaming.signals.send_safely") as send:
-            self.create_claim()
-        send.assert_not_called()
-
-    @override_settings(KAFKA_CONFIG={"enabled": True, "topic": "t", "bootstrap_servers": "x"})
-    def test_events_carry_no_contact_details(self):
-        with patch("kafka_streaming.signals.send_safely") as send:
-            claim = self.create_claim()
-        events = {call.args[0]["event_type"]: call.args[0]["data"] for call in send.call_args_list}
-        self.assertEqual(events["insurance_claim.created"]["claim_id"], claim.id)
-        self.assertEqual(set(events["patient.created"]), {"patient_id", "age", "gender"})

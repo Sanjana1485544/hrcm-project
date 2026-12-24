@@ -8,7 +8,7 @@ class ClinicalAiApiTests(TestCase):
         self.client = APIClient()
 
     def sign_in(self):
-        self.client.force_authenticate(get_user_model().objects.create_user("tester"))
+        self.client.force_authenticate(get_user_model().objects.create_superuser("tester"))
 
     def test_login_is_required(self):
         self.assertEqual(self.client.post("/api/ai/search/", {"question": "asthma"}).status_code, 401)

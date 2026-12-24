@@ -1,36 +1,46 @@
-"""Consume claim events from Kafka, score them with MLlib, append predictions to PostgreSQL.
+"""Consume claim events from Kafka, score them with MLlib and save predictions in PostgreSQL.
 
-Delivery is at least once: after a crash a claim may be scored twice. Each score is a
-separate timestamped row, so readers should use the newest one per claim.
+Kafka and Spark both deliver at least once, so the same event can arrive again after a crash.
+Each prediction carries its event's id, and the database keeps only the first. The result is
+the same as if every event had arrived exactly once.
 """
 import os
 
+import psycopg2
+from psycopg2.extras import execute_values
 from pyspark.ml import PipelineModel
 from pyspark.ml.functions import vector_to_array
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-EVENT_SCHEMA = ("event_type STRING, event_time STRING, data STRUCT<claim_id: BIGINT, claim_amount: DOUBLE, "
-                "patient_age: INT, has_pre_auth: INT, hospital_type: STRING, provider: STRING>")
+EVENT_SCHEMA = ("event_id STRING, event_type STRING, event_time STRING, data STRUCT<claim_id: BIGINT, "
+                "claim_amount: DOUBLE, patient_age: INT, has_pre_auth: INT, hospital_type: STRING, provider: STRING>")
+SAVE = """
+INSERT INTO medical_records_claimprediction
+    (claim_id, source, approval_probability, predicted_approved, scored_at, event_id)
+VALUES %s ON CONFLICT (event_id) DO NOTHING
+"""
 
-JDBC_URL = "jdbc:postgresql://{}:{}/{}".format(
-    os.environ.get("POSTGRES_HOST", "localhost"), os.environ.get("POSTGRES_PORT", "5432"),
-    os.environ.get("POSTGRES_DB", "hrcm"))
+
+def connect():
+    return psycopg2.connect(
+        host=os.environ.get("POSTGRES_HOST", "localhost"), port=os.environ.get("POSTGRES_PORT", "5432"),
+        dbname=os.environ.get("POSTGRES_DB", "hrcm"), user=os.environ.get("POSTGRES_USER", "hrcm"),
+        password=os.environ["POSTGRES_PASSWORD"])
 
 
 def write_predictions(batch, batch_id):
-    batch.persist()
-    count = batch.count()
-    if count:
-        (batch.write.format("jdbc").mode("append")
-         .option("url", JDBC_URL)
-         .option("driver", "org.postgresql.Driver")
-         .option("dbtable", "medical_records_claimprediction")
-         .option("user", os.environ.get("POSTGRES_USER", "hrcm"))
-         .option("password", os.environ["POSTGRES_PASSWORD"])
-         .save())
-    print(f"batch {batch_id}: stored {count} predictions", flush=True)
-    batch.unpersist()
+    # Safe to collect: maxOffsetsPerTrigger keeps every batch small.
+    rows = [(r.claim_id, "spark", r.approval_probability, r.approval_probability >= 0.5, r.event_id) for r in batch.collect()]
+    if not rows:
+        return
+    connection = connect()
+    try:
+        with connection, connection.cursor() as cursor:  # one transaction for the whole batch
+            execute_values(cursor, SAVE, rows, template="(%s, %s, %s, %s, now(), %s::uuid)", page_size=len(rows))
+            print(f"batch {batch_id}: {len(rows)} events, {cursor.rowcount} new predictions", flush=True)
+    finally:
+        connection.close()
 
 
 def main():
@@ -41,20 +51,18 @@ def main():
            .option("kafka.bootstrap.servers", os.environ.get("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092"))
            .option("subscribe", os.environ.get("KAFKA_TOPIC", "rcm-topic"))
            .option("startingOffsets", "earliest")
+           .option("maxOffsetsPerTrigger", 5000)
            .load())
     claims = (raw.select(F.from_json(F.col("value").cast("string"), EVENT_SCHEMA).alias("event"))
               .where(F.col("event.event_type").startswith("insurance_claim."))
-              .select("event.data.*")
-              .dropna(subset=["claim_id", "claim_amount", "patient_age", "has_pre_auth"])
+              .select("event.event_id", "event.data.*")
+              .dropna(subset=["event_id", "claim_id", "claim_amount", "patient_age", "has_pre_auth"])
               .withColumn("log_claim_amount", F.log1p("claim_amount")))
     scored = (model.transform(claims)
-              .withColumn("approval_probability", vector_to_array("probability")[1])
-              .select("claim_id", F.lit("spark").alias("source"), "approval_probability",
-                      (F.col("approval_probability") >= 0.5).alias("predicted_approved"),
-                      F.current_timestamp().alias("scored_at")))
+              .select("event_id", "claim_id", vector_to_array("probability")[1].alias("approval_probability")))
     (scored.writeStream.foreachBatch(write_predictions)
      .option("checkpointLocation", os.environ.get("CHECKPOINT_PATH", "models/checkpoints/claims"))
-     .trigger(processingTime="5 seconds")
+     .trigger(processingTime="2 seconds")
      .start()
      .awaitTermination())
 

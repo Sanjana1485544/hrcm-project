@@ -28,6 +28,47 @@ All patients, notes, claims, insurers and lab feeds are synthetic. This is a lea
 | **Claims** | Change a claim and see its denial risk, the reasons, and what would lower it |
 | **Proof** | See every measured result, including the weak ones |
 
+## Backend design
+
+```mermaid
+flowchart LR
+    U[Staff] -->|JWT + role| A[Django API on gunicorn]
+    A -->|one transaction| D[(PostgreSQL: record + outbox event)]
+    A --> L[(Audit log, locked by a trigger)]
+    D --> R[Relay] -->|at least once| K[Kafka]
+    K --> S[Spark: score claim]
+    S -->|same event id is kept once| D
+    D --> M[Metabase]
+```
+
+| Problem | What the system does |
+|---|---|
+| The server crashes after saving a claim but before telling Kafka | The event is saved in the same transaction as the claim (transactional outbox). A relay sends it later, so it cannot be lost. |
+| The relay or Spark crashes and repeats work | Every event has an id, and the database keeps one prediction per id. Repeats change nothing. |
+| A client times out and sends a payment again | With the same `Idempotency-Key`, it gets the first answer back. A unique constraint makes this safe even when both arrive together. |
+| Staff open records they should not see | Each role reaches only its own resources. A new endpoint that names no resource is refused by default. |
+| Someone asks "who looked at this patient?" | Every API request is recorded, including refused ones. PostgreSQL refuses edits and deletes to that log. |
+| Someone guesses passwords | Login is limited to 10 tries a minute per address in each server process |
+
+`scripts/crash_test.sh` proves the first two on real Kafka, Spark and PostgreSQL: it kills the relay and Spark, makes every event repeat, and checks that each is stored once. It runs on GitHub after every change.
+
+### Roles
+
+| Role | Can read | Can create and update |
+|---|---|---|
+| Billing | Patients, appointments, providers, predictions, reports | Claims, bills, payments |
+| Clinician | Providers, note search | Patients, appointments, history, medications, tests |
+| Analyst | Reports only | Nothing |
+| Auditor | The audit log only | Nothing |
+
+Only superusers can delete. Assign a role in the admin site: open a user and add the group.
+
+### Load test
+
+<!-- load:start -->
+Not measured yet.
+<!-- load:end -->
+
 ## How the search works
 
 ```mermaid
@@ -115,7 +156,8 @@ To repeat it, open the Actions tab and choose "Run workflow", or run `pip instal
 
 | Area | Technology | Used for |
 |---|---|---|
-| Backend | Django, Django REST Framework, JWT | Database models, admin, API, login |
+| Backend | Django, Django REST Framework, JWT, gunicorn | Database models, admin, API, login, serving requests |
+| API docs | OpenAPI, Swagger UI | Trying the API in the browser |
 | Databases | SQLite, PostgreSQL | Local use; the full setup |
 | Streaming | Apache Kafka | Carries an event when a record changes |
 | Big data | PySpark, Spark MLlib | Scores claim events as they arrive |
@@ -191,7 +233,7 @@ Captured from the running containers on 2026-12-24 by `metabase/capture.py`.
 ```mermaid
 flowchart LR
     A[Django admin and REST API] --> B[(PostgreSQL)]
-    A -- signals after commit --> C[Kafka topic rcm-topic]
+    A -- outbox and relay --> C[Kafka topic rcm-topic]
     C --> D[Spark Structured Streaming + MLlib]
     D -- claim predictions --> B
     E[scikit-learn: run_ml] <--> B
@@ -202,7 +244,8 @@ flowchart LR
 |---|---|
 | `rcm_project/` | Settings and URLs |
 | `medical_records/` | Models, API, admin, synthetic data, `seed_data` and `run_ml` commands |
-| `kafka_streaming/` | Event payloads, producer, signals, `publish_events` command |
+| `access/` | Roles, audit log, safe retries, login limits, health checks |
+| `kafka_streaming/` | Outbox events, the relay that sends them to Kafka, `publish_events` command |
 | `spark_jobs/` | MLlib training and the streaming scorer |
 | `clinical_ai/` | Encoder, note reader, search, scan reader, pipeline, treatment study, feed monitor, evaluation and API |
 | `docs/demo/` | The browser app; also served by Django at `/demo/` |
@@ -226,6 +269,7 @@ python metabase/provision.py
 | Metabase | http://localhost:3000 |
 | Django admin | http://localhost:8000/admin/ |
 | REST API | http://localhost:8000/api/ |
+| Try the API in the browser | http://localhost:8000/api/docs/ |
 
 Sign in with the values from your `.env`. The database is migrated, seeded and scored on first start.
 
@@ -244,7 +288,9 @@ docker compose exec web python manage.py publish_events --limit 100
 docker compose logs -f spark
 ```
 
-Spark trains the MLlib model on `insurance_claims.csv`, then scores each claim event and stores it with `source = 'spark'`. Saving a patient, appointment, bill or claim also publishes an event. Events leave out names and contact details.
+Spark trains the MLlib model on `insurance_claims.csv`, then scores each claim event and stores it with `source = 'spark'`. With `KAFKA_ENABLED=true`, saving a patient, appointment, bill or claim also saves an event for the relay to send. Events leave out names and contact details.
+
+Try to break it: `COMPOSE_PROFILES=streaming bash scripts/crash_test.sh`
 
 ## Run it without Docker
 
@@ -269,13 +315,15 @@ curl -X POST http://localhost:8000/api/token/ -d "username=admin" -d "password=<
 - Records: `/api/patients/`, `appointments/`, `medical-history/`, `claims/`, `providers/`, `billing/`, `medications/`, `tests/`, `payments/`
 - Predictions (read only): `/api/claim-predictions/`
 - AI: POST `{"question": "..."}` to `/api/ai/search/`, or `{"note": "..."}` to `/api/ai/normalize/`
+- Audit log (auditors): `/api/audit/`
+- Health: `/healthz` (running) and `/readyz` (database reachable)
 - Reports: `/api/analytics/` lists the queries; `/api/analytics/monthly_revenue/` runs one
 
 ## Tests
 
 ```bash
 pip install -r requirements-dev.txt
-python manage.py test medical_records kafka_streaming clinical_ai
+python manage.py test
 python -m pytest tests    # includes a check that the browser and Python engines agree
 ```
 
@@ -283,8 +331,10 @@ GitHub Actions runs these on each push to `main`. It also tests `start.py` on Wi
 
 ## Limits
 
-- This is a learning project. The API has no per-role permissions, and Docker uses Django's development server.
-- Spark delivery is at least once, so a claim can have several predictions. Use the newest.
+- This is a learning project with synthetic data. Roles cover whole resources, not individual patients, so any clinician can open any patient.
+- One relay keeps each patient's events in order. Several relays are safe but could reorder them.
+- The Django admin site uses Django's own permissions and is not covered by the API audit log.
+- Login limits are counted per server process. A shared cache such as Redis would make them exact.
 - Metabase connects with the application's database user. Use a read-only user in production.
 
 ## Author

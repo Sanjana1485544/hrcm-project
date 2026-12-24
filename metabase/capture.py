@@ -79,6 +79,11 @@ def capture_django(browser, shots):
     page.wait_for_selector(".response-info")
     page.screenshot(path=IMAGES / "django_api_analytics.png")
     shots.append(("django_api_analytics.png", "REST API: approval rate by insurer"))
+    page.goto(f"{url}/api/docs/")
+    page.wait_for_selector(".opblock", timeout=60000)
+    page.wait_for_timeout(1000)
+    page.screenshot(path=IMAGES / "api_docs.png")
+    shots.append(("api_docs.png", "Interactive API documentation"))
     page.close()
 
 
