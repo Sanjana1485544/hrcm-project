@@ -46,9 +46,10 @@ flowchart LR
 | The server crashes after saving a claim but before telling Kafka | The event is saved in the same transaction as the claim (transactional outbox). A relay sends it later, so it cannot be lost. |
 | The relay or Spark crashes and repeats work | Every event has an id, and the database keeps one prediction per id. Repeats change nothing. |
 | A client times out and sends a payment again | With the same `Idempotency-Key`, it gets the first answer back. A unique constraint makes this safe even when both arrive together. |
-| Staff open records they should not see | Each role reaches only its own resources. A new endpoint that names no resource is refused by default. |
-| Someone asks "who looked at this patient?" | Every API request is recorded, including refused ones. PostgreSQL refuses edits and deletes to that log. |
-| Someone guesses passwords | Login is limited to 10 tries a minute per address in each server process |
+| Staff open records they should not see | Each role reaches only its own resources, and clinicians reach only patients assigned to them. Others look as if they do not exist. A new endpoint that names no resource is refused by default. |
+| A clinician needs an unassigned patient in an emergency | They give a reason and get access for one hour. The reason and the request are recorded. |
+| Someone asks "who looked at this patient?" | Every API and admin request is recorded, including refused ones. PostgreSQL refuses edits and deletes to that log. |
+| Someone guesses passwords | Login is limited to about 10 tries a minute per address, counted across all server processes |
 
 `scripts/crash_test.sh` proves the first two on real Kafka, Spark and PostgreSQL: it kills the relay and Spark, makes every event repeat, and checks that each is stored once. It runs on GitHub after every change.
 
@@ -57,11 +58,11 @@ flowchart LR
 | Role | Can read | Can create and update |
 |---|---|---|
 | Billing | Patients, appointments, providers, predictions, reports | Claims, bills, payments |
-| Clinician | Providers, note search | Patients, appointments, history, medications, tests |
+| Clinician (assigned patients only) | Providers, note search | Patients, appointments, history, medications, tests |
 | Analyst | Reports only | Nothing |
 | Auditor | The audit log only | Nothing |
 
-Only superusers can delete. Assign a role in the admin site: open a user and add the group.
+Only superusers can delete. In the admin site, open a user and add the group to give a role, and use Care assignments to give a clinician their patients.
 
 ### Load test
 
@@ -334,6 +335,7 @@ curl -X POST http://localhost:8000/api/token/ -d "username=admin" -d "password=<
 ```
 
 - Records: `/api/patients/`, `appointments/`, `medical-history/`, `claims/`, `providers/`, `billing/`, `medications/`, `tests/`, `payments/`
+- Emergency access: POST `{"reason": "..."}` to `/api/patients/<id>/emergency-access/`
 - Predictions (read only): `/api/claim-predictions/`
 - AI: POST `{"question": "..."}` to `/api/ai/search/`, or `{"note": "..."}` to `/api/ai/normalize/`
 - Audit log (auditors): `/api/audit/`
@@ -352,10 +354,9 @@ GitHub Actions runs these on each push to `main`. It also tests `start.py` on Wi
 
 ## Limits
 
-- This is a learning project with synthetic data. Roles cover whole resources, not individual patients, so any clinician can open any patient.
+- This is a learning project with synthetic data. It has not been reviewed for real patient records.
 - One relay keeps each patient's events in order. Several relays are safe but could reorder them.
-- The Django admin site uses Django's own permissions and is not covered by the API audit log.
-- Login limits are counted per server process. A shared cache such as Redis would make them exact.
+- The Django admin site uses Django's own permissions, not the roles above, so give admin access only to administrators.
 - Metabase connects with the application's database user. Use a read-only user in production.
 
 ## Author

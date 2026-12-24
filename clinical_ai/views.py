@@ -9,6 +9,8 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from access.roles import patient_scope
+
 from .engine import Engine, load_patients, patient_facts
 
 DEMO = Path(__file__).resolve().parents[1] / "docs" / "demo"
@@ -41,6 +43,10 @@ class SearchView(APIView):
                    responses=OpenApiTypes.OBJECT)
     def post(self, request):
         engine, patients = service()
+        scope = patient_scope(request.user, self.resource)
+        if scope is not None:
+            mine = set(scope)
+            patients = [p for p in patients if p["id"] in mine]
         result = engine.search(required_text(request, "question", 300), patients)
         found = result.pop("patients")
         return Response({**result, "count": len(found), "patients": found[:25]})

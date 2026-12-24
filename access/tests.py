@@ -1,4 +1,5 @@
 import unittest
+from datetime import timedelta
 from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import patch
 
@@ -7,12 +8,13 @@ from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.db import DatabaseError, connection, connections, transaction
 from django.test import TestCase, TransactionTestCase
+from django.utils import timezone
 from rest_framework.test import APIClient
 
-from medical_records.models import Billing, Patient, Payment
+from medical_records.models import Billing, Medication, Patient, Payment
 from medical_records.views import VIEWSETS
 
-from .models import AuditEvent
+from .models import AuditEvent, CareAssignment
 from .roles import ROLES
 
 
@@ -25,9 +27,9 @@ def client_for(role=None, **extra):
     return client
 
 
-def make_patient():
-    return Patient.objects.create(name="Test Person", age=40, gender="Female", address="1 Sample Street",
-                                  phone_number="+910000000001", email="test@example.com")
+def make_patient(n=1):
+    return Patient.objects.create(name=f"Test Person {n}", age=40, gender="Female", address="1 Sample Street",
+                                  phone_number=f"+91000000000{n}", email=f"test{n}@example.com")
 
 
 class RoleTests(TestCase):
@@ -59,6 +61,62 @@ class RoleTests(TestCase):
     def test_a_view_that_names_no_resource_is_refused(self):
         with patch.object(VIEWSETS["patients"], "resource", None):
             self.assertEqual(client_for("Clinician").get("/api/patients/").status_code, 403)
+
+
+class AssignedPatientTests(TestCase):
+    def setUp(self):
+        self.client = client_for("Clinician")
+        self.user = get_user_model().objects.get(username="Clinician-user")
+        self.mine, self.other = make_patient(1), make_patient(2)
+        CareAssignment.objects.create(user=self.user, patient=self.mine)
+        for patient in (self.mine, self.other):
+            Medication.objects.create(patient=patient, medication_name="Aspirin", dosage="75 mg")
+
+    def names(self, url):
+        return [row.get("name") or row["patient"] for row in self.client.get(url).json()["results"]]
+
+    def test_clinician_sees_only_assigned_patients(self):
+        self.assertEqual(self.names("/api/patients/"), ["Test Person 1"])
+        self.assertEqual(self.names("/api/medications/"), [self.mine.id])
+        self.assertEqual(self.client.get(f"/api/patients/{self.other.id}/").status_code, 404)
+
+    def test_billing_staff_see_all_patients(self):
+        self.assertEqual(client_for("Billing").get("/api/patients/").json()["count"], 2)
+
+    def test_a_second_role_does_not_widen_clinical_records(self):
+        self.user.groups.add(Group.objects.get_or_create(name="Billing")[0])
+        self.assertEqual(self.names("/api/medications/"), [self.mine.id])
+
+    def test_cannot_write_to_or_move_records_to_another_patient(self):
+        body = {"patient": self.other.id, "medication_name": "Aspirin", "dosage": "75 mg"}
+        self.assertEqual(self.client.post("/api/medications/", body).status_code, 403)
+        own = Medication.objects.get(patient=self.mine)
+        self.assertEqual(self.client.patch(f"/api/medications/{own.id}/", {"patient": self.other.id}).status_code, 403)
+
+    def test_registering_a_patient_assigns_them(self):
+        body = {"name": "New", "age": 30, "gender": "Male", "address": "x", "email": "new@example.com"}
+        self.client.post("/api/patients/", body)
+        self.assertEqual(self.names("/api/patients/"), ["Test Person 1", "New"])
+
+    def test_emergency_access_needs_a_reason_and_expires(self):
+        url = f"/api/patients/{self.other.id}/emergency-access/"
+        self.assertEqual(self.client.post(url, {"reason": "why not"}).status_code, 400)
+        self.assertEqual(self.client.post(url, {"reason": "Collapsed in the waiting room"}).status_code, 201)
+        self.assertEqual(self.client.get(f"/api/patients/{self.other.id}/").status_code, 200)
+        self.assertTrue(AuditEvent.objects.filter(path=url, status=201).exists())
+        CareAssignment.objects.filter(patient=self.other).update(expires_at=timezone.now() - timedelta(seconds=1))
+        self.assertEqual(self.client.get(f"/api/patients/{self.other.id}/").status_code, 404)
+
+    def test_only_clinicians_can_use_emergency_access(self):
+        url = f"/api/patients/{self.other.id}/emergency-access/"
+        self.assertEqual(client_for("Analyst").post(url, {"reason": "Just being curious"}).status_code, 403)
+
+    def test_note_search_covers_only_assigned_patients(self):
+        fake = [{"id": i, "age": 40, "gender": "Female", "note": "", "present": ["asthma"], "labs": {}} for i in (self.mine.id, self.other.id)]
+        from clinical_ai import views
+        with patch.object(views, "service", return_value=(views.service()[0], fake)):
+            found = self.client.post("/api/ai/search/", {"question": "asthma"}, format="json").json()
+        self.assertEqual([p["id"] for p in found["patients"]], [self.mine.id])
 
 
 class AuditTests(TestCase):
@@ -136,7 +194,7 @@ class SimultaneousRetryTests(TransactionTestCase):
         self.assertEqual(Payment.objects.count(), 1)
 
 
-class ServiceTests(TestCase):
+class ServiceTests(TransactionTestCase):
     def test_health_and_docs_need_no_login(self):
         for url in ("/healthz", "/readyz", "/api/schema/", "/api/docs/"):
             self.assertEqual(self.client.get(url).status_code, 200, url)

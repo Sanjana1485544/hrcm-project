@@ -7,7 +7,7 @@ from .models import AuditEvent
 
 logger = logging.getLogger(__name__)
 SAFE_ID = re.compile(r"[A-Za-z0-9-]{8,64}")
-NOT_AUDITED = ("/api/schema/", "/api/docs/")
+NOT_AUDITED = ("/api/schema/", "/api/docs/", "/admin/jsi18n/")
 
 
 class RequestIdMiddleware:
@@ -25,7 +25,7 @@ class RequestIdMiddleware:
 
 
 class AuditMiddleware:
-    """Record every API request, including refused ones.
+    """Record every API and admin request, including refused ones.
 
     Query strings and bodies are left out because they can hold patient details. This runs
     outside the view's transaction, so a request that was rolled back is still recorded.
@@ -35,7 +35,7 @@ class AuditMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        if not request.path.startswith("/api/") or request.path.startswith(NOT_AUDITED):
+        if not request.path.startswith(("/api/", "/admin/")) or request.path.startswith(NOT_AUDITED):
             return self.get_response(request)
         started = time.perf_counter()
         response = self.get_response(request)

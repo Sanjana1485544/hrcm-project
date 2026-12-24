@@ -1,4 +1,6 @@
+from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 
 class AuditEvent(models.Model):
@@ -41,3 +43,23 @@ class IdempotencyRecord(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["user_id", "resource", "key"], name="one_result_per_key"),
         ]
+
+
+class CareAssignmentQuerySet(models.QuerySet):
+    def active(self):
+        return self.filter(models.Q(expires_at__isnull=True) | models.Q(expires_at__gt=timezone.now()))
+
+
+class CareAssignment(models.Model):
+    """A clinician may see this patient. Emergency access is an assignment that expires."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    patient = models.ForeignKey("medical_records.Patient", on_delete=models.CASCADE)
+    reason = models.CharField(max_length=300, blank=True)
+    expires_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    objects = CareAssignmentQuerySet.as_manager()
+
+    def __str__(self):
+        return f"{self.user} may see patient {self.patient_id}"
