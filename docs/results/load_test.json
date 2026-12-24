@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-24",
+  "cpus": 4,
+  "system": "Linux",
+  "seconds_each": 8.0,
+  "cases": {
+    "List claims": [
+      {
+        "people": 1,
+        "requests": 1705,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 213,
+        "p50_ms": 3.7,
+        "p95_ms": 5.1,
+        "p99_ms": 21.0
+      },
+      {
+        "people": 10,
+        "requests": 3959,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 494,
+        "p50_ms": 15.9,
+        "p95_ms": 38.4,
+        "p99_ms": 124.1
+      },
+      {
+        "people": 50,
+        "requests": 4825,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 598,
+        "p50_ms": 77.0,
+        "p95_ms": 128.5,
+        "p99_ms": 289.4
+      }
+    ],
+    "Monthly revenue report": [
+      {
+        "people": 1,
+        "requests": 2094,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 257,
+        "p50_ms": 2.8,
+        "p95_ms": 3.5,
+        "p99_ms": 16.0
+      },
+      {
+        "people": 10,
+        "requests": 4734,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 591,
+        "p50_ms": 11.0,
+        "p95_ms": 23.5,
+        "p99_ms": 252.7
+      },
+      {
+        "people": 50,
+        "requests": 5775,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 717,
+        "p50_ms": 54.4,
+        "p95_ms": 163.3,
+        "p99_ms": 224.7
+      }
+    ],
+    "Semantic search": [
+      {
+        "people": 1,
+        "requests": 1343,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 168,
+        "p50_ms": 4.6,
+        "p95_ms": 6.5,
+        "p99_ms": 20.7
+      },
+      {
+        "people": 10,
+        "requests": 3231,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 403,
+        "p50_ms": 14.5,
+        "p95_ms": 51.5,
+        "p99_ms": 161.6
+      },
+      {
+        "people": 50,
+        "requests": 3703,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 455,
+        "p50_ms": 65.1,
+        "p95_ms": 230.8,
+        "p99_ms": 290.8
+      }
+    ],
+    "Save a payment": [
+      {
+        "people": 1,
+        "requests": 1734,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 217,
+        "p50_ms": 4.1,
+        "p95_ms": 5.3,
+        "p99_ms": 15.9
+      },
+      {
+        "people": 10,
+        "requests": 4206,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 524,
+        "p50_ms": 15.8,
+        "p95_ms": 35.6,
+        "p99_ms": 92.2
+      },
+      {
+        "people": 50,
+        "requests": 4620,
+        "failed": 0,
+        "failure_statuses": {},
+        "per_second": 572,
+        "p50_ms": 80.9,
+        "p95_ms": 131.0,
+        "p99_ms": 231.0
+      }
+    ]
+  },
+  "same_payment_at_once": {
+    "sent": 50,
+    "succeeded": 50,
+    "stored": 1
+  }
+}

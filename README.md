@@ -66,7 +66,24 @@ Only superusers can delete. Assign a role in the admin site: open a user and add
 ### Load test
 
 <!-- load:start -->
-Not measured yet.
+Measured on 2026-12-24 on a GitHub Actions machine with 4 CPUs, shared by the server, PostgreSQL, Metabase and the test itself.
+
+| Request | People at once | Requests per second | Median | 95% finish within | Failed |
+|---|---|---|---|---|---|
+| List claims | 1 | 213 | 4 ms | 5 ms | 0 |
+| List claims | 10 | 494 | 16 ms | 38 ms | 0 |
+| List claims | 50 | 598 | 77 ms | 128 ms | 0 |
+| Monthly revenue report | 1 | 257 | 3 ms | 4 ms | 0 |
+| Monthly revenue report | 10 | 591 | 11 ms | 24 ms | 0 |
+| Monthly revenue report | 50 | 717 | 54 ms | 163 ms | 0 |
+| Semantic search | 1 | 168 | 5 ms | 6 ms | 0 |
+| Semantic search | 10 | 403 | 14 ms | 52 ms | 0 |
+| Semantic search | 50 | 455 | 65 ms | 231 ms | 0 |
+| Save a payment | 1 | 217 | 4 ms | 5 ms | 0 |
+| Save a payment | 10 | 524 | 16 ms | 36 ms | 0 |
+| Save a payment | 50 | 572 | 81 ms | 131 ms | 0 |
+
+**Retry test:** the same payment sent 50 times at the same moment. All 50 got an answer; 1 payment was stored.
 <!-- load:end -->
 
 ## How the search works
@@ -226,6 +243,10 @@ Captured from the running containers on 2026-12-24 by `metabase/capture.py`.
 **REST API: approval rate by insurer**
 
 ![REST API: approval rate by insurer](docs/images/django_api_analytics.png)
+
+**Interactive API documentation**
+
+![Interactive API documentation](docs/images/api_docs.png)
 <!-- metabase:end -->
 
 ## Architecture
