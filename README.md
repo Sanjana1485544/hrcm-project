@@ -93,20 +93,25 @@ Measured on 2026-12-24 on a GitHub Actions machine with 4 CPUs, shared by the se
 
 | Request | People at once | Requests per second | Median | 95% finish within | Failed |
 |---|---|---|---|---|---|
-| List claims | 1 | 178 | 5 ms | 6 ms | 0 |
-| List claims | 10 | 465 | 20 ms | 33 ms | 0 |
-| List claims | 50 | 481 | 91 ms | 145 ms | 0 |
-| Monthly revenue report | 1 | 247 | 4 ms | 4 ms | 0 |
-| Monthly revenue report | 10 | 710 | 13 ms | 24 ms | 0 |
-| Monthly revenue report | 50 | 742 | 60 ms | 108 ms | 0 |
-| Semantic search | 1 | 169 | 6 ms | 7 ms | 0 |
-| Semantic search | 10 | 388 | 17 ms | 56 ms | 0 |
-| Semantic search | 50 | 376 | 130 ms | 174 ms | 0 |
-| Save a payment | 1 | 189 | 5 ms | 6 ms | 0 |
-| Save a payment | 10 | 483 | 20 ms | 29 ms | 0 |
-| Save a payment | 50 | 488 | 98 ms | 127 ms | 0 |
+| List claims | 1 | 190 | 5 ms | 6 ms | 0 |
+| List claims | 10 | 454 | 19 ms | 40 ms | 0 |
+| List claims | 50 | 452 | 103 ms | 151 ms | 0 |
+| Revenue cycle overview | 1 | 53 | 18 ms | 22 ms | 0 |
+| Revenue cycle overview | 10 | 121 | 82 ms | 110 ms | 0 |
+| Revenue cycle overview | 50 | 112 | 390 ms | 667 ms | 0 |
+| Monthly revenue report | 1 | 266 | 4 ms | 4 ms | 0 |
+| Monthly revenue report | 10 | 648 | 14 ms | 25 ms | 0 |
+| Monthly revenue report | 50 | 670 | 55 ms | 129 ms | 0 |
+| Semantic search | 1 | 131 | 6 ms | 14 ms | 0 |
+| Semantic search | 10 | 343 | 30 ms | 54 ms | 0 |
+| Semantic search | 50 | 349 | 110 ms | 270 ms | 0 |
+| Save a payment | 1 | 145 | 7 ms | 8 ms | 0 |
+| Save a payment | 10 | 371 | 26 ms | 37 ms | 0 |
+| Save a payment | 50 | 366 | 124 ms | 181 ms | 0 |
 
 **Retry test:** the same payment sent 50 times at the same moment. All 50 got an answer; 1 payment was stored.
+
+**Overpayment test:** 50 different payments of ₹1 sent together to one bill of ₹10. 10 were accepted, 40 were refused, and the bill shows ₹10 paid.
 <!-- load:end -->
 
 ## How the search works
