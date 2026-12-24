@@ -16,7 +16,9 @@ from .engine import Engine
 
 DEMO = Path(__file__).resolve().parents[1] / "docs" / "demo"
 DEMO_FILES = {"index.html": "text/html", "engine.js": "text/javascript", "model.json": "application/json",
-              "patients.json": "application/json", "advanced.js": "text/javascript", "views.js": "text/javascript", "advanced.json": "application/json"}
+              "patients.json": "application/json", "advanced.js": "text/javascript", "views.js": "text/javascript", "advanced.json": "application/json",
+              "style.css": "text/css", "home.js": "text/javascript", "revenue.json": "application/json",
+              "heading.woff": "font/woff", "text.woff": "font/woff"}
 
 
 @lru_cache(maxsize=1)

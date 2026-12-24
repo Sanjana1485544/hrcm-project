@@ -30,4 +30,6 @@ class ClinicalAiApiTests(TestCase):
 
     def test_demo_serves_only_its_files(self):
         self.assertEqual(self.client.get("/demo/").status_code, 200)
+        for name in ("style.css", "home.js", "revenue.json", "heading.woff", "text.woff"):
+            self.assertEqual(self.client.get(f"/demo/{name}").status_code, 200, name)
         self.assertEqual(self.client.get("/demo/settings.py").status_code, 404)

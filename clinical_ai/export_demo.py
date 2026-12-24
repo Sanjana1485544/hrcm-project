@@ -17,6 +17,29 @@ from .vocabulary import CHILDREN
 OUT = Path(__file__).resolve().parents[1] / "docs" / "demo"
 
 
+def revenue():
+    """Visits, bills and claims as compact rows, with the month as a position in `months`."""
+    read = lambda name: pd.read_csv(OUT.parents[1] / "data" / f"{name}.csv")
+    visits, bills, claims = read("Appointment"), read("Billing"), read("InsuranceClaim")
+    claims = claims.join(read("Patient").set_index("id")["age"], on="patient_id")
+    dates = [visits["appointment_date"], bills["bill_date"], claims["claim_date"]]
+    months = sorted(set(bills["bill_date"].str[:7]) | set(claims["claim_date"].str[:7]))
+    for frame, date in zip((visits, bills, claims), dates):
+        frame["month"] = date.str[:7].map({m: i for i, m in enumerate(months)})
+    visits = visits.dropna(subset=["month"]).astype({"month": int})
+
+    def table(frame, **columns):
+        return {"columns": list(columns), "rows": json.loads(frame[list(columns.values())].to_json(orient="values"))}
+
+    return {
+        "months": months,
+        "visits": table(visits, month="month", purpose="purpose", status="status"),
+        "bills": table(bills, id="id", month="month", amount="total_amount", paid="amount_paid", flagged="is_flagged"),
+        "claims": table(claims, id="id", month="month", amount="claim_amount", age="age", preAuth="has_pre_auth",
+                        hospital="hospital_type", insurer="provider", approved="approved"),
+    }
+
+
 def main():
     engine = e.Engine.load()
     saved = np.load(e.DATA / "encoder.npz")
@@ -45,6 +68,7 @@ def main():
     (OUT / "advanced.json").write_text(json.dumps(advanced, separators=(",", ":")))
     patients = [e.patient_facts(engine, p) for p in e.load_patients()]
     (OUT / "patients.json").write_text("[\n" + ",\n".join(json.dumps(p) for p in patients) + "\n]\n")
+    (OUT / "revenue.json").write_text(json.dumps(revenue(), separators=(",", ":")))
     print({k: v for k, v in model["claims"].items() if not isinstance(v, dict)})
 
 

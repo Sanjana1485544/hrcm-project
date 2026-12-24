@@ -6,9 +6,9 @@ The revenue cycle is how a hospital gets paid: patient visit, bill, insurance cl
 
 It uses Django, PostgreSQL, Kafka, Spark and Metabase, with models for claim denial, semantic search over medical notes, and reading scanned lab reports.
 
-![Metabase revenue cycle dashboard](docs/images/metabase_dashboard.png)
+![The overview: visits, bills, claims and payments, and why claims are denied](docs/images/app_home.png)
 
-![Searching patient notes in everyday words](docs/images/app_ask.png)
+![Opening a denied claim to see what drove the risk](docs/images/app_claim.png)
 
 **Live site:** [interactive demo](https://healthcare-rcm-pzcy.onrender.com/demo/) and [API documentation](https://healthcare-rcm-pzcy.onrender.com/api/docs/). It runs on a free server that sleeps when unused, so the first visit can take a minute or two.
 
@@ -20,15 +20,16 @@ All patients, notes, claims, insurers and lab feeds are synthetic. This is a lea
 
 | View | What you can do |
 |---|---|
-| **Ask** | Search "failing heart, not on aspirin", then edit the rules it understood. It asks when it is unsure, and learns your answer straight away. |
-| **Notes** | Paste a messy note and get coded facts (ICD-10-CM, RxNorm, LOINC), converted units, denied symptoms, family history and hidden identifiers |
-| **Scans** | Tilt, blur or stain a lab report, then watch a CNN read it, hide identifiers and flag doubtful numbers. Select any character to see what the network saw. |
-| **Teach** | Answer the terms that confuse the model most, then retrain it in the browser |
-| **Treatments** | See an unfair comparison of two drugs point the wrong way, then correct it |
-| **Pipeline** | Crash a raw → clean → ready pipeline, restart it, and trace any value to its source |
-| **Feeds** | Damage a hospital lab feed and see whether the monitor finds the cause |
-| **Claims** | Change a claim and see its denial risk, the reasons, and what would lower it |
-| **Proof** | See every measured result, including the weak ones |
+| **Overview** | Follow money from visit to payment, select a stage or a month, and open the largest denied claims in the predictor |
+| **Search patients** | Search "failing heart, not on aspirin", then edit the rules it understood. It asks when it is unsure, and learns your answer straight away. |
+| **Code a note** | Paste a messy note and get coded facts (ICD-10-CM, RxNorm, LOINC), converted units, denied symptoms, family history and hidden identifiers |
+| **Read a scan** | Tilt, blur or stain a lab report, then watch a CNN read it, hide identifiers and flag doubtful numbers. Select any character to see what the network saw. |
+| **Teach the model** | Answer the terms that confuse the model most, then retrain it in the browser |
+| **Compare treatments** | See an unfair comparison of two drugs point the wrong way, then correct it |
+| **Pipeline crash test** | Crash a raw → clean → ready pipeline, restart it, and trace any value to its source |
+| **Feed monitor** | Damage a hospital lab feed and see whether the monitor finds the cause |
+| **Predict a denial** | Change a claim and see its denial risk, the reasons, and what would lower it |
+| **Test results** | See every measured result, including the weak ones |
 
 ## Backend design
 
@@ -147,6 +148,8 @@ python -m clinical_ai.scans         # train and test the scan reader (needs the 
 python -m clinical_ai.evaluate      # measure everything
 python -m clinical_ai.export_demo   # refresh the browser app
 ```
+
+![Searching patient notes in everyday words](docs/images/app_ask.png)
 
 ![Turning a note into coded facts](docs/images/app_clean.png)
 

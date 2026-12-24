@@ -1,186 +1,128 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Healthcare Revenue Cycle Management</title>
-<meta name="claude:search" content="An interactive app for Healthcare Revenue Cycle Management (HRCM) with 600 synthetic patient notes. A person asks questions in everyday words, codes messy notes, damages and reads scanned lab reports, teaches the model, compares two treatments, crashes a data pipeline, breaks lab feeds, and tries claim what-ifs. White page with a cobalt search band and highlighter-pen colours for medical terms.">
+<meta name="description" content="Follow hospital money from visit to payment, predict which insurance claims will be denied, and search patient notes by meaning. All data is synthetic.">
+<meta name="claude:search" content="An interactive app for Healthcare Revenue Cycle Management (HRCM). The overview follows visits, bills, insurance claims and payments by month and lists the largest denied claims. Other screens predict a denial, search 600 synthetic patient notes in everyday words, code messy notes, read damaged lab scans, teach the model, compare two treatments, crash a data pipeline and break lab feeds. White ledger pages beside a dark green side menu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10131f,#eef0fa);--soft:light-dark(#535a72,#a5adc8);--line:light-dark(#d4d9ec,#2a3150);--zone:light-dark(#eef2ff,#141a30);--field:#1240e0;--link:light-dark(#1240e0,#92a9ff);--bad:light-dark(#c81e3a,#ff8096);--condition:#ffe45c;--medication:#ffb6d3;--lab:#a3e9ff;--symptom:#ffcf9e;--class:#d9ccff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px}p{margin:0;max-width:68ch}
-.band{padding:clamp(24px,3.5vw,44px) max(16px,calc((100vw - 1240px)/2))}
-button,input,select,textarea{font:inherit;color:inherit}
-button,select,input[type=text],input[type=number]{min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
-button{cursor:pointer}button:hover{border-color:currentColor}
-:focus-visible{outline:3px solid light-dark(#10131f,#fff);outline-offset:2px}
-.main{background:var(--field);border-color:var(--field);color:#fff;font-weight:600}
-.soft{color:var(--soft)}.small{font-size:14px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-mark{color:#10131f;border-radius:3px;padding:1px 4px;background:var(--c)}
-mark.absent{background:none;color:var(--soft);text-decoration:line-through;outline:1px solid var(--line)}
-mark.family{background:none;color:var(--ink);outline:2px dashed var(--c)}
-[data-view]{display:none}[data-view].on{display:block}
-.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;padding:5px 0}
-.bar i{display:block;height:16px;background:var(--link);border-radius:0 4px 4px 0;min-width:2px;transition:width .3s}.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-
-<style>
-header{background:var(--field);color:#fff;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:10px max(16px,calc((100vw - 1240px)/2))}
-header h1{font-size:20px}nav{display:flex;overflow-x:auto;gap:2px;margin-left:auto}
-nav a{flex:none;color:#fff;text-decoration:none;padding:11px 13px;border-radius:6px}nav a[aria-current]{background:#fff;color:#1240e0;font-weight:600}
-@media(max-width:820px){nav{margin:0 -4px;width:100%}}
-</style>
-<header><h1>Healthcare Revenue Cycle Management</h1><nav aria-label="Views"><a href="#ask">Ask</a><a href="#clean">Notes</a><a href="#scan">Scans</a><a href="#teach">Teach</a><a href="#treat">Treatments</a><a href="#pipeline">Pipeline</a><a href="#break">Feeds</a><a href="#claim">Claims</a><a href="#proof">Proof</a></nav></header>
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230b3f30' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23fff' d='M3 9h2v4H3zM7 6h2v7H7zM11 3h2v10h-2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="binder" id="binder"><h1><a href="#home">Healthcare Revenue Cycle Management</a></h1><button id="menu" aria-expanded="false" aria-controls="views">Menu</button>
+<nav id="views" aria-label="Screens"><a href="#home">Overview</a>
+<p>Claims</p><a href="#claim">Predict a denial</a>
+<p>Patient records</p><a href="#ask">Search patients</a><a href="#clean">Code a note</a><a href="#scan">Read a scan</a>
+<p>Models</p><a href="#teach">Teach the model</a><a href="#treat">Compare treatments</a><a href="#proof">Test results</a>
+<p>Data quality</p><a href="#pipeline">Pipeline crash test</a><a href="#break">Feed monitor</a></nav>
+<footer><a href="https://healthcare-rcm-pzcy.onrender.com/api/docs/">API documentation</a><br><a href="https://github.com/Sanjana1485544/hrcm-project">Source code</a></footer></header>
 <main>
-<style>
-.ask{background:var(--field);color:#fff;padding-top:clamp(18px,3vw,36px)}
-.ask form{display:flex;gap:10px;margin:18px 0 14px}.ask input{flex:1;font-size:clamp(17px,2.3vw,23px);min-height:60px;border:0;background:#fff;color:#10131f;padding:10px 18px}
-.ask form button{background:#10131f;border-color:#10131f;color:#fff;min-height:60px;font-weight:600;padding-inline:24px}
-.ask .try button{background:none;border-color:#ffffff70;color:#fff;min-height:40px;font-size:14px;padding:6px 12px}.ask .try button:hover{background:#ffffff22}
-#rules{display:flex;flex-wrap:wrap;gap:10px}
-.rule{display:flex;align-items:center;background:var(--c,var(--zone));color:var(--rc,#10131f);border-radius:6px;padding-left:12px;gap:6px}
-.rule small{font-size:13px;opacity:.8}.rule button{border:0;background:none;padding:6px 11px}.rule button:hover{background:#0001}.rule input{width:5em;background:var(--bg);color:var(--ink);padding:4px 8px;min-height:36px}
-.rule.no{outline:2px solid var(--bad);background:none;color:var(--ink)}
-.unsure{border:2px solid var(--bad);border-radius:8px;padding:16px;margin-top:14px}.unsure .row{margin-top:10px}
-#count{font-size:clamp(64px,10vw,112px);line-height:.95;letter-spacing:-.03em}
-.hit{border-top:1px solid var(--line);padding:14px 0}.hit p{max-width:75ch;line-height:1.85}
-#map{width:100%;height:auto;display:block;background:var(--zone);border-radius:10px}#map text{font-size:13px;fill:var(--ink)}#map text{paint-order:stroke;stroke:var(--zone);stroke-width:5px;stroke-linejoin:round}#map circle.r{fill:none;stroke:var(--line)}#map g{cursor:pointer}
-</style>
-<section data-view="ask">
- <div class="band ask"><h2>Ask about patients in your own words</h2>
-  <form id="askform"><input id="q" type="text" aria-label="Your question" autocomplete="off"><button>Search</button></form>
-  <div class="row try" id="examples"></div></div>
- <div class="band" style="padding-bottom:0"><p class="soft small" style="margin-bottom:10px">What the search understood. Remove a rule, change a number, or switch include and exclude.</p><div id="rules"></div><div id="unsure"></div></div>
- <div class="band two">
+<section data-view="home"><div class="page">
+ <div class="head"><h2 id="hometitle"></h2><p id="homelead"></p></div>
+ <div id="stages" role="group" aria-label="Stages of the revenue cycle"></div>
+ <div class="two gap"><div><h3 id="monthtitle"></h3><p class="soft small" id="period" style="margin-top:4px"></p><div id="months"></div><div class="key" id="monthkey"></div></div><div id="side" aria-live="polite"></div></div>
+ <h3 class="gap">Largest denied claims</h3><p class="soft" style="margin:4px 0 12px">Predicted risk is the model’s estimate that the insurer says no. The next column shows the estimate if pre-authorisation had been obtained.</p>
+ <table class="stack"><thead><tr><th>Claim</th><th>Insurer</th><th class="n">Amount</th><th>Pre-authorised</th><th class="n">Predicted risk</th><th class="n">With pre-authorisation</th><th></th></tr></thead><tbody id="worst"></tbody></table>
+ <p class="soft small" style="margin-top:20px">All records are synthetic. Bills and insurance claims were generated as separate sets, so their totals do not add up to each other.</p>
+</div></section>
+
+<section data-view="ask"><div class="page">
+ <div class="head"><h2>Find patients in your own words</h2><p>Search 600 medical notes by meaning. “Failing heart” finds notes that say CHF.</p></div>
+ <form id="askform"><input id="q" type="text" aria-label="Your question" autocomplete="off"><button class="main">Search</button></form>
+ <div class="row try" id="examples"></div>
+ <h3 class="gap" style="margin-bottom:10px">What the search understood</h3><div id="rules"></div><div id="unsure"></div>
+ <div class="two gap">
   <div><div class="row" style="gap:6px 20px;align-items:flex-end"><span class="big" id="count"></span><span><b>matching patients</b><br><span class="soft" id="keyword"></span></span></div>
    <div id="hits" style="margin-top:20px"></div><button id="more">Show more</button></div>
   <div><h3>Each rule narrows the group</h3><div id="funnel" style="margin:12px 0 32px"></div>
    <h3>What <span id="mapname"></span> is close to</h3><p class="soft small" style="margin:6px 0 12px">Nearer the centre means more similar to the trained model. Select a concept to search it.</p><svg id="map" viewBox="0 0 440 400" role="img" aria-label="Concepts nearest to the selected phrase"></svg>
-   <h3 style="margin-top:32px">Age of matching patients</h3><div id="ages" style="margin-top:12px"></div></div>
+   <h3 class="gap">Age of matching patients</h3><div id="ages" style="margin-top:12px"></div></div>
  </div>
-</section>
+</div></section>
 
-<style>
-#note{width:100%;min-height:210px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:16px;line-height:1.7;resize:vertical}
-#marked{background:var(--zone);border-radius:8px;padding:18px;line-height:2.05;white-space:pre-wrap;min-height:210px}
-.hidden{background:var(--ink);color:var(--bg);border-radius:3px;padding:1px 6px;font-size:14px}
-table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}td select{min-height:38px;max-width:100%;padding:4px 8px}
-@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0 3px 8em;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:0;color:var(--soft)}}
-</style>
-<section data-view="clean"><div class="band">
- <h2>Turn a messy note into coded facts</h2><p class="soft" style="margin:10px 0 18px">Edit the note and the result updates as you type. The sample notes are invented.</p>
+<section data-view="clean"><div class="page">
+ <div class="head"><h2>Turn a messy note into coded facts</h2><p>Edit the note and the result updates as you type. The sample notes are invented.</p></div>
  <div class="row" id="samples" style="margin-bottom:14px"></div>
- <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px"><textarea id="note" aria-label="Clinical note"></textarea><div id="marked" aria-live="polite"></div></div>
+ <div class="two even" style="gap:20px;align-items:stretch"><textarea id="note" aria-label="Clinical note"></textarea><div id="marked" aria-live="polite"></div></div>
  <p class="small" style="margin:14px 0 28px;max-width:none"><mark style="--c:var(--condition)">Condition</mark> <mark style="--c:var(--medication)">Medicine</mark> <mark style="--c:var(--lab)">Lab</mark> <mark style="--c:var(--symptom)">Symptom</mark> <mark class="absent">Patient does not have it</mark> <mark class="family" style="--c:var(--condition)">Family history</mark> <span class="hidden">Identifier hidden</span></p>
  <div id="missed"></div>
  <table class="stack"><thead><tr><th>Written as</th><th>Standard concept</th><th>Code</th><th>Status</th><th>Value</th><th>Match</th></tr></thead><tbody id="facts"></tbody></table>
  <p id="taught" class="small soft" style="margin-top:14px"></p>
 </div></section>
 
-<style>
-.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 24px;margin:18px 0}.panel label{display:grid;gap:2px;font-weight:500}.panel label span{display:flex;justify-content:space-between}
-canvas{width:100%;height:auto;display:block;border-radius:6px;background:#fff;border:1px solid var(--line)}#read{cursor:crosshair}
-.stats{display:flex;flex-wrap:wrap;gap:10px 40px;margin:20px 0}.stats b{display:block;font:600 34px/1.1 "Space Grotesk",sans-serif}
-#zoom{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:20px;min-height:110px}#zoom canvas{width:72px;height:108px;image-rendering:pixelated}
-</style>
-<section data-view="scan"><div class="band">
- <h2>Damage a scanned report, then read it</h2><p class="soft" style="margin-top:10px">A small neural network, trained from scratch, reads each character. Identifiers it finds are blacked out, and doubtful numbers go to a person.</p>
- <div class="panel" id="scanpanel"></div>
- <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px"><div><h3 style="margin-bottom:10px">What arrived</h3><canvas id="page" role="img" aria-label="Damaged scan"></canvas></div><div><h3 style="margin-bottom:10px">What the reader sees</h3><canvas id="read" role="img" aria-label="Straightened scan with identifiers hidden. Select a character to see how it was read."></canvas></div></div>
+<section data-view="scan"><div class="page">
+ <div class="head"><h2>Damage a scanned report, then read it</h2><p>A small neural network, trained from scratch, reads each character. Identifiers it finds are blacked out, and doubtful numbers go to a person.</p></div>
+ <div class="panel tools" id="scanpanel"></div>
+ <div class="two even" style="gap:20px"><div><h3 style="margin-bottom:10px">What arrived</h3><canvas id="page" role="img" aria-label="Damaged scan"></canvas></div><div><h3 style="margin-bottom:10px">What the reader sees</h3><canvas id="read" role="img" aria-label="Straightened scan with identifiers hidden. Select a character to see how it was read."></canvas></div></div>
  <div class="stats" id="scanstats" aria-live="polite"></div>
  <div id="zoom"><span class="soft">Select any character on the right to see what the network saw.</span></div>
  <h3 style="margin:28px 0 8px">Coded results</h3><table class="stack"><thead><tr><th>Written as</th><th>Standard concept</th><th>Value</th><th>Check</th></tr></thead><tbody id="scanfacts"></tbody></table>
 </div></section>
 
-<style>#card{background:var(--zone);border-radius:10px;padding:clamp(18px,3vw,30px)}#card .term{font:600 clamp(28px,4.4vw,44px)/1.1 "Space Grotesk",sans-serif;margin:6px 0 18px;overflow-wrap:anywhere}.chart{width:100%;height:240px;display:block}.chart text{font-size:13px;fill:var(--ink)}progress{width:100%;height:14px;accent-color:var(--link)}</style>
-<section data-view="teach"><div class="band">
- <h2>Teach the model the terms that confuse it</h2><p class="soft" style="margin:10px 0 20px">177 new names, with the most confusing first. Your answers join the search straight away.</p>
+<section data-view="teach"><div class="page">
+ <div class="head"><h2>Teach the model the terms that confuse it</h2><p>177 new names, with the most confusing first. Your answers join the search straight away.</p></div>
  <div class="two"><div><div id="card"></div><div class="row" style="margin-top:14px"><button id="auto">Answer the next 10 for me</button><button id="retrain" class="main">Retrain the model</button><button id="restore">Start over</button></div><div id="trainout" aria-live="polite" style="margin-top:18px"></div></div>
  <div><h3>Model mistakes found</h3><p class="soft small" id="foundnote" style="margin:4px 0 8px"></p><svg class="chart" id="learn" role="img" aria-label="Mistakes found against terms checked"></svg></div></div>
 </div></section>
 
-<style>.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px 30px;margin:20px 0 26px}.result b{display:block;font:600 clamp(34px,4.6vw,50px)/1.05 "Space Grotesk",sans-serif}</style>
-<section data-view="treat"><div class="band">
- <h2 id="treattitle"></h2><p class="soft" style="margin-top:10px">1,500 simulated patients take one of two invented drugs. Because they are simulated, the true effect is known and the method can be checked.</p>
- <div class="panel" id="treatpanel"></div><div class="result" id="treatresult" aria-live="polite"></div>
+<section data-view="treat"><div class="page">
+ <div class="head"><h2 id="treattitle"></h2><p>1,500 simulated patients take one of two invented drugs. Because they are simulated, the true effect is known and the method can be checked.</p></div>
+ <div class="panel tools" id="treatpanel"></div><div class="result" id="treatresult" aria-live="polite"></div>
  <div class="two"><div><h3>Share of patients not readmitted</h3><div class="row" style="margin:10px 0"><button id="showsimple">As observed</button><button id="showadjusted">After matching sickness</button></div><svg class="chart" id="curve" style="height:300px" role="img" aria-label="Time to readmission for Drug A and Drug B"></svg></div>
  <div><h3>Are the two groups alike?</h3><p class="soft small" style="margin:4px 0 10px">Gap between groups. Under 0.1 is usually fine.</p><div id="balance"></div><p id="treatnote" style="margin-top:18px"></p></div></div>
 </div></section>
 
-<style>
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.flow>div{background:var(--zone);border-radius:8px;padding:16px;min-height:150px}.flow b.big{display:block;font-size:clamp(32px,4.4vw,48px);margin:4px 0}.flow .last{font-size:14px;overflow-wrap:anywhere}
-#verdict{border-radius:8px;padding:16px;background:var(--zone)}#verdict.bad{background:var(--bad);color:light-dark(#fff,#10131f)}#track{height:14px;background:var(--zone);border-radius:4px;position:relative;margin-top:18px}#track i{position:absolute;inset:0 auto 0 0;background:var(--link);border-radius:4px}#track b{position:absolute;top:-4px;height:22px;border-left:3px solid var(--ink)}
-@media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section data-view="pipeline"><div class="band">
- <h2>Crash the pipeline and see what survives</h2><p class="soft" style="margin:10px 0 18px">600 lab messages, with planted repeats, corrections, odd units and impossible values.</p>
- <div class="row"><button class="main" id="play"></button><button id="crash">Crash it</button><button id="finish">Run to the end</button><button id="reset">Start over</button><label class="row" style="margin-left:8px"><input type="checkbox" id="safe" checked style="width:22px;height:22px;accent-color:var(--link)">Save each batch and its checkpoint together</label></div>
- <div id="track"><i></i><b></b></div><p class="small soft" id="tracknote" style="margin-top:10px"></p>
+<section data-view="pipeline"><div class="page">
+ <div class="head"><h2>Crash the pipeline and see what survives</h2><p>600 lab messages, with planted repeats, corrections, odd units and impossible values.</p></div>
+ <div class="tools"><div class="row"><button class="main" id="play"></button><button id="crash">Crash it</button><button id="finish">Run to the end</button><button id="reset">Start over</button><label class="row" style="flex-wrap:nowrap"><input type="checkbox" id="safe" checked>Save each batch and its checkpoint together</label></div>
+ <div id="track"><i></i><b></b></div><p class="small soft" id="tracknote" style="margin-top:10px"></p></div>
  <div class="flow" id="flow"></div><div id="verdict" aria-live="polite"></div>
- <div class="two" style="margin-top:28px"><div><h3>Clean records</h3><p class="soft small" style="margin:4px 0 8px">Select one to trace it to its source.</p><div id="records"></div></div><div><h3>Where it came from</h3><div id="lineage" style="margin-top:12px"></div><h3 style="margin-top:26px">Set aside, with the reason</h3><div id="reasons" style="margin-top:8px"></div></div></div>
+ <div class="two gap"><div><h3>Clean records</h3><p class="soft small" style="margin:4px 0 8px">Select one to trace it to its source.</p><div id="records"></div></div><div><h3>Where it came from</h3><div id="lineage" style="margin-top:12px"></div><h3 style="margin-top:26px">Set aside, with the reason</h3><div id="reasons" style="margin-top:8px"></div></div></div>
 </div></section>
 
-<style>
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
-.cell{display:block;text-align:left;padding:12px;background:var(--zone);border:2px solid transparent;border-radius:8px;width:100%}.cell[aria-pressed=true]{border-color:var(--link)}.cell.alarm{background:var(--bad);color:light-dark(#fff,#10131f)}
-.cell svg{width:100%;height:46px;display:block;margin-top:6px;overflow:visible}.cell path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke}
-#alerts li{border-top:1px solid var(--line);padding:14px 0}#alerts{list-style:none;padding:0;margin:14px 0}
-</style>
-<section data-view="break"><div class="band">
- <h2>Break a hospital feed and see if the monitor notices</h2><p class="soft" style="margin:10px 0 20px">Twelve simulated lab feeds, 21 days each. Pick a feed, then damage its last day.</p>
- <div class="row" id="faults"></div>
- <div class="two" style="margin-top:22px"><div class="grid" id="feeds" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))"></div>
+<section data-view="break"><div class="page">
+ <div class="head"><h2>Break a hospital feed and see if the monitor notices</h2><p>Twelve simulated lab feeds, 21 days each. Pick a feed, then damage its last day.</p></div>
+ <div class="tools"><h3>Damage the selected feed</h3><div class="row" id="faults" style="margin-top:12px"></div></div>
+ <div class="grid" id="feeds"></div>
+ <div class="two gap"><div><h3 id="feedname"></h3><svg class="chart" id="feedchart" style="margin-top:10px" role="img" aria-label="Typical value each day for the selected feed"></svg><p class="soft small">The shaded band is the usual range for this feed.</p></div>
  <div><h3 id="alarmhead"></h3><ul id="alerts" aria-live="polite"></ul><p id="secret" class="soft"></p></div></div>
 </div></section>
 
-<style>
-#claimform{display:grid;gap:18px}#claimform label{display:grid;gap:6px;font-weight:500}#claimform label span{display:flex;justify-content:space-between}input[type=range]{width:100%;accent-color:var(--link);height:32px}
-#claimform .check{display:flex;align-items:center;gap:12px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--link)}
-#risk{font-size:clamp(72px,11vw,128px);line-height:.95;letter-spacing:-.03em}
-.meter{position:relative;height:20px;background:var(--zone);border-radius:4px;margin:18px 0 34px}.meter i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--link);transition:width .25s}.meter b{position:absolute;top:-5px;height:30px;border-left:3px solid var(--ink)}.meter span{position:absolute;top:28px;font-size:13px;white-space:nowrap}
-.why{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:10px;align-items:center;padding:5px 0}.why div{position:relative;height:18px;background:linear-gradient(var(--ink),var(--ink)) 50%/1px 100% no-repeat}.why i{position:absolute;top:1px;bottom:1px}
-</style>
-<section data-view="claim"><div class="band two">
- <form id="claimform"><h2>Will this claim be denied?</h2>
-  <label><span>Claim amount <output id="amountout"></output></span><input id="amount" type="range" min="3.3" max="5.9" step="0.01" value="5.08"></label>
+<section data-view="claim"><div class="page">
+ <div class="head"><h2>Will this claim be denied?</h2><p id="claimfrom"></p></div>
+ <div class="two even"><form id="claimform" class="tools">
+  <label><span>Claim amount <output id="amountout"></output></span><input id="amount" type="range" min="3.3" max="5.9" step="0.001" value="5.08"></label>
   <label><span>Patient age <output id="ageout"></output></span><input id="age" type="range" min="1" max="95" value="58"></label>
   <label class="check"><input id="preauth" type="checkbox">Pre-authorised</label>
   <label>Hospital type<select id="hospital"></select></label><label>Insurer<select id="insurer"></select></label>
-  <p class="soft small">Trained on 1,500 synthetic claims with fictional insurers.</p></form>
- <div aria-live="polite"><p>Estimated denial risk</p><div class="big" id="risk"></div><div class="meter"><i id="riskbar"></i><b id="cut"></b><span id="cutname"></span></div>
+</form>
+ <div aria-live="polite"><p>Estimated denial risk</p><div class="big" id="risk"></div><p id="stake" class="soft"></p><div class="meter"><i id="riskbar"></i><b id="cut"></b><span id="cutname"></span></div>
   <h3>Why</h3><p class="soft small" style="margin:4px 0 10px">Right raises the risk, left lowers it, compared with an average claim.</p><div id="why"></div>
-  <h3 style="margin-top:26px">What would change it</h3><div id="fix" style="margin-top:8px"></div></div>
-</div></section>
+  <h3 class="gap">What would change it</h3><div id="fix" style="margin-top:8px"></div></div>
+</div></div></section>
 
-<section data-view="proof"><div class="band"><h2 id="prooftitle"></h2><p class="soft" style="margin:12px 0 28px" id="prooflead"></p>
- <div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))"><div><h3>Matching a new name to the right concept</h3><div id="p1" style="margin:12px 0"></div><p class="soft small" id="p1n"></p></div>
- <div><h3>Finding patients: share of the first 10 that are right</h3><div id="p2" style="margin:12px 0"></div><p class="soft small" id="p2n"></p></div>
- <div><h3>Broken feeds caught</h3><div id="p3" style="margin:12px 0"></div><p class="soft small" id="p3n"></p></div>
- <div><h3>Scanned pages: characters read correctly</h3><div id="p5" style="margin:12px 0"></div><p class="soft small" id="p5n"></p></div>
- <div><h3>Mistakes found by checking 45 of 177 terms</h3><div id="p6" style="margin:12px 0"></div><p class="soft small" id="p6n"></p></div>
- <div><h3>Crash and restart: runs with a perfect result</h3><div id="p7" style="margin:12px 0"></div><p class="soft small" id="p7n"></p></div>
- <div><h3>Treatment studies that got the answer right</h3><div id="p8" style="margin:12px 0"></div><p class="soft small" id="p8n"></p></div>
- <div><h3>Denied claims caught</h3><div id="p4" style="margin:12px 0"></div><p class="soft small" id="p4n"></p></div></div>
-</div><div class="band" style="background:var(--zone)"><h3>What these numbers do not show</h3><p style="margin-top:10px">Notes, claims, scans, lab feeds and treatment studies are all synthetic, and the notes follow a few sentence patterns. The vocabulary has 59 concepts, not the hundreds of thousands in real medicine, and one author wrote both the training names and the test names. Real notes would score lower. This is a learning project, not a medical tool.</p></div></section>
-<p id="load" class="band">Loading the model and 600 notes…</p>
+<section data-view="proof"><div class="page"><div class="head"><h2 id="prooftitle"></h2><p id="prooflead"></p></div>
+ <div class="two even proofs"><div><h3>Matching a new name to the right concept</h3><div id="p1"></div><p class="soft small" id="p1n"></p></div>
+ <div><h3>Finding patients: share of the first 10 that are right</h3><div id="p2"></div><p class="soft small" id="p2n"></p></div>
+ <div><h3>Broken feeds caught</h3><div id="p3"></div><p class="soft small" id="p3n"></p></div>
+ <div><h3>Scanned pages: characters read correctly</h3><div id="p5"></div><p class="soft small" id="p5n"></p></div>
+ <div><h3>Mistakes found by checking 45 of 177 terms</h3><div id="p6"></div><p class="soft small" id="p6n"></p></div>
+ <div><h3>Crash and restart: runs with a perfect result</h3><div id="p7"></div><p class="soft small" id="p7n"></p></div>
+ <div><h3>Treatment studies that got the answer right</h3><div id="p8"></div><p class="soft small" id="p8n"></p></div>
+ <div><h3>Denied claims caught</h3><div id="p4"></div><p class="soft small" id="p4n"></p></div></div>
+<div class="warn"><h3>What these numbers do not show</h3><p style="margin-top:10px">Notes, claims, scans, lab feeds and treatment studies are all synthetic, and the notes follow a few sentence patterns. The vocabulary has 59 concepts, not the hundreds of thousands in real medicine, and one author wrote both the training names and the test names. Real notes would score lower. This is a learning project, not a medical tool.</p></div></div></section>
+<p id="load" class="page">Loading the records and models…</p>
 </main>
 
 <script src="engine.js"></script>
 <script src="advanced.js"></script>
 <script src="views.js"></script>
+<script src="home.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), pct = (x, d = 0) => (100 * x).toFixed(d) + "%";
 const bar = (name, share, value) => `<div class="bar"><span>${esc(name)}</span><span><i style="width:${Math.max(0, 100 * share)}%"></i></span><b>${esc(value)}</b></div>`;
 const S = { q: "failing heart with swollen legs, not on aspirin", rules: null, unsure: [], shown: 6, focus: null, note: "", site: "Central", lab: "glucose", broken: null, mystery: false, claim: {} };
-const VIEWS = ["ask", "clean", "scan", "teach", "treat", "pipeline", "break", "claim", "proof"];
-let E, P, base, extra;
+const VIEWS = ["home", "ask", "clean", "scan", "teach", "treat", "pipeline", "break", "claim", "proof"];
+let E, P, base, extra, revenue;
 
 // ---- Ask ----
 const EX = ["cardiac infarction on aspirin", "diabetic women over 50 with a1c above 8", "heart attack patients on blood thinning medicine", "blood pressure is high, not taking losartan", "elderly with clogged heart arteries", "sugar disease between 40 and 60"];
@@ -269,17 +211,30 @@ function drawBreak() {
     const days = Array.from({ length: 21 }, (_, d) => data.filter(r => r.day === d && r.site === site && r.lab === lab && r.value > 0).map(r => r.value)), m = days.map(v => v.length ? med(v) : null), ok = m.filter(v => v != null), lo = Math.min(...ok), hi = Math.max(...ok), span = Math.max(hi - lo, hi * .25);
     const path = m.map((v, i) => v == null ? "" : `${i && m[i - 1] != null ? "L" : "M"}${i * 5},${42 - 38 * (v - lo) / span}`).join("");
     return `<button class="cell ${alerts.some(a => a.site === site && a.lab === lab) ? "alarm" : ""}" aria-pressed="${site === S.site && lab === S.lab}" data-site="${site}" data-lab="${lab}"><b>${site}</b> ${lab === "a1c" ? "HbA1c" : lab}<svg viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path d="${path}"/></svg></button>`; })).join("");
+  drawFeed(data, alerts);
   $("alarmhead").textContent = alerts.length ? `${alerts.length} alert${alerts.length > 1 ? "s" : ""} today` : "All 12 feeds look normal";
   $("alerts").innerHTML = alerts.map(a => `<li><b>${a.site}, ${a.lab === "a1c" ? "HbA1c" : a.lab}</b><br>${esc(a.detail)}</li>`).join("");
   $("secret").innerHTML = !b ? "" : S.mystery ? `Can you name the cause from the alerts? <button id="reveal">Reveal it</button>` : `You chose: ${FAULTS[b.fault].toLowerCase()} for ${b.site} ${b.lab === "a1c" ? "HbA1c" : b.lab}.${alerts.some(a => a.site === b.site && a.lab === b.lab) ? "" : " The monitor missed it. Small shifts can hide inside normal day-to-day variation."}`;
 }
 
+const labName = l => l === "a1c" ? "HbA1c" : l;
+function drawFeed(data, alerts) {
+  const W = $("feedchart").clientWidth || 600, H = 240, days = Array.from({ length: 21 }, (_, d) => { const v = data.filter(r => r.day === d && r.site === S.site && r.lab === S.lab && r.value > 0).map(r => r.value); return v.length ? med(v) : null; });
+  const usual = days.slice(0, 15).filter(v => v != null), a = Math.min(...usual), b = Math.max(...usual), known = days.filter(v => v != null), lo = Math.min(...known), hi = Math.max(...known), pad = (hi - lo) * .12 || 1;
+  const X = d => 52 + (W - 70) * d / 20, Y = v => 12 + (H - 48) * (1 - (v - lo + pad) / (hi - lo + 2 * pad)), show = v => v.toFixed(v < 10 ? 1 : 0), bad = alerts.some(x => x.site === S.site && x.lab === S.lab), last = days[20];
+  $("feedname").textContent = `${S.site} ${labName(S.lab)}, typical value each day`;
+  $("feedchart").innerHTML = `<rect x="52" width="${W - 70}" y="${Y(b)}" height="${Math.max(2, Y(a) - Y(b))}" fill="var(--zone)"/><text x="46" y="${Y(b) + 5}" text-anchor="end">${show(b)}</text><text x="46" y="${Math.max(Y(a) + 5, Y(b) + 20)}" text-anchor="end">${show(a)}</text><path fill="none" stroke="var(--link)" stroke-width="2.5" d="${days.map((v, i) => v == null ? "" : `${i && days[i - 1] != null ? "L" : "M"}${X(i)},${Y(v)}`).join("")}"/>` +
+    (last == null ? `<text x="${X(20)}" y="${Y((a + b) / 2)}" text-anchor="end" font-weight="700" style="fill:var(--bad)">No data today</text>` : `<circle cx="${X(20)}" cy="${Y(last)}" r="6" fill="var(${bad ? "--bad" : "--link"})"/><text x="${X(20) - 12}" y="${Y(last) + (Y(last) < 40 ? 6 : -10)}" text-anchor="end" font-weight="700" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Today ${show(last)}</text>`) + `<text x="52" y="${H - 8}">20 days ago</text><text x="${X(20)}" y="${H - 8}" text-anchor="end">Today</text>`;
+}
+
 // ---- Claim ----
+const CLAIM_NOTE = "Change the claim and watch the risk move. Trained on 1,500 synthetic claims with fictional insurers.";
 const rupees = n => "₹" + Math.round(n).toLocaleString("en-IN");
 function drawClaim() {
   const c = { amount: Math.round(10 ** +$("amount").value / 100) * 100, age: +$("age").value, preAuth: $("preauth").checked, hospital: $("hospital").value, insurer: $("insurer").value }, r = E.claimRisk(c), cut = E.claims.cutoff;
   $("amountout").textContent = rupees(c.amount); $("ageout").textContent = c.age;
   $("risk").textContent = pct(r.risk); $("risk").style.color = $("riskbar").style.background = r.risk >= cut ? "var(--bad)" : "var(--link)"; $("riskbar").style.width = pct(r.risk);
+  $("stake").textContent = `On average, ${rupees(r.risk * c.amount)} of a claim like this is lost.`;
   $("cut").style.left = pct(cut); $("cutname").style.left = pct(cut); $("cutname").textContent = `Review from ${pct(cut)}`;
   const names = { log_claim_amount: "Claim amount", patient_age: "Patient age", has_pre_auth: "Pre-authorisation", hospital_type: "Hospital type", provider: "Insurer" };
   $("why").innerHTML = r.parts.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([k, v]) => { const w = Math.min(50, Math.abs(v) * 20); return `<div class="why"><span>${names[k]}</span><div><i style="width:${w}%;${v > 0 ? "left:50%;background:var(--bad)" : `left:${50 - w}%;background:var(--link)`}"></i></div></div>`; }).join("");
@@ -288,6 +243,11 @@ function drawClaim() {
   tries.push(["Claiming half the amount", E.claimRisk({ ...c, amount: c.amount / 2 }).risk]);
   $("fix").innerHTML = [["As it stands", r.risk], ...tries].map(([n, v]) => bar(n, v, pct(v))).join("");
   S.claim = { amount: $("amount").value, age: $("age").value, preauth: c.preAuth, hospital: c.hospital, insurer: c.insurer }; save();
+}
+
+function openClaim(c) {
+  $("amount").value = Math.log10(c.amount); $("age").value = c.age; $("preauth").checked = c.preAuth; $("hospital").value = c.hospital; $("insurer").value = c.insurer;
+  drawClaim(); $("claimfrom").textContent = `Claim ${c.id}, denied by ${c.insurer}. Change it to see what might have made a difference.`; location.hash = "claim";
 }
 
 // ---- Proof ----
@@ -318,10 +278,11 @@ function drawProof() {
 
 const state = () => ({ q: S.q, rules: S.rules, unsure: S.unsure, focus: S.focus, note: S.note, claim: S.claim, taught: E.taught.map(t => ({ ...t })) });
 const save = () => { try { localStorage.setItem("carequery", JSON.stringify(state())); } catch {} };
-function view() { const id = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "ask";
+function view() { const id = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   document.querySelectorAll("[data-view]").forEach(s => s.classList.toggle("on", s.dataset.view === id));
-  window.LabViews?.show(id);
-  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); }
+  window.LabViews?.show(id); if (E && id === "break") drawBreak();
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); menu(false); }
+function menu(open) { $("binder").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", open); }
 function teach(phrase, id) { E.teach(phrase, id); }
 
 document.addEventListener("click", e => {
@@ -336,7 +297,7 @@ document.addEventListener("click", e => {
   else if (d.site) { S.site = d.site; S.lab = d.lab; S.broken = null; drawBreak(); }
   else if (d.fault) { S.mystery = false; S.broken = { fault: d.fault, site: S.site, lab: S.lab }; drawBreak(); }
   else if (t.id === "mystery") { const any = a => a[Math.floor(Math.random() * a.length)], fault = any(Object.keys(FAULTS).filter(f => f !== "drift" && f !== "creep")), lab = any(Object.keys(E.feedLabs).filter(l => fault !== "units" || l !== "a1c")); S.broken = { fault, lab, site: any(E.sites) }; S.mystery = true; drawBreak(); }
-  else if (t.id === "reveal") { S.mystery = false; S.site = S.broken.site; S.lab = S.broken.lab; drawBreak(); $("secret").textContent = `The cause was: ${FAULTS[S.broken.fault].toLowerCase()}, ${S.broken.site} ${S.broken.lab}.`; }
+  else if (t.id === "reveal") { S.mystery = false; S.site = S.broken.site; S.lab = S.broken.lab; drawBreak(); $("secret").textContent = `The cause was: ${FAULTS[S.broken.fault].toLowerCase()}, ${S.broken.site} ${labName(S.broken.lab)}.`; }
   else if (t.id === "heal") { S.broken = null; drawBreak(); }
   else if (t.id === "more") { S.shown += 10; drawAsk(); }
   else if (t.id === "forget") { E.forget(); drawClean(); ask(S.q); }
@@ -349,13 +310,15 @@ document.addEventListener("change", e => { const d = e.target.dataset;
   if (d.fix && e.target.value) { teach(S.facts[+d.fix].text, e.target.value); drawClean(); ask(S.q); } });
 $("askform").addEventListener("submit", e => { e.preventDefault(); if ($("q").value.trim()) ask($("q").value.trim()); });
 let wait; $("note").addEventListener("input", () => { clearTimeout(wait); wait = setTimeout(drawClean, 150); });
-$("claimform").addEventListener("input", drawClaim); $("claimform").addEventListener("submit", e => e.preventDefault());
-addEventListener("hashchange", view);
+$("claimform").addEventListener("input", () => { $("claimfrom").textContent = CLAIM_NOTE; drawClaim(); }); $("claimform").addEventListener("submit", e => e.preventDefault());
+addEventListener("hashchange", () => { view(); scrollTo(0, 0); });
+let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide && E && location.hash === "#break") drawBreak(); wide = innerWidth; });
+$("menu").onclick = () => menu(!$("binder").classList.contains("open"));
 
 async function start(saved) {
   try {
-    const [m, p, adv] = await Promise.all(["model.json", "patients.json", "advanced.json"].map(async f => { const r = await fetch(f); if (!r.ok) throw Error(f); return r.json(); }));
-    E = new ClinicalEngine(m); P = p; base = E.makeFeed(1); extra = adv;
+    const [m, p, adv, rev] = await Promise.all(["model.json", "patients.json", "advanced.json", "revenue.json"].map(async f => { const r = await fetch(f); if (!r.ok) throw Error(f); return r.json(); }));
+    E = new ClinicalEngine(m); P = p; base = E.makeFeed(1); extra = adv; revenue = rev;
   } catch (err) { $("load").textContent = "The data files could not load. If you opened this file from disk, run: python -m http.server --directory docs/demo"; return; }
   let old = saved; if (!old?.q) try { old = JSON.parse(localStorage.getItem("carequery")); } catch {}
   for (const t of old?.taught || []) if (E.byId[t.id]) E.teach(t.phrase, t.id);
@@ -367,6 +330,8 @@ async function start(saved) {
   if (old?.claim?.amount) { $("amount").value = old.claim.amount; $("age").value = old.claim.age; $("preauth").checked = old.claim.preauth; }
   $("note").value = old?.note || NOTES["Clinic visit"];
   window.LabViews.start({ E, extra, esc, pct, bar, label, colour, marked, FAULTS, refresh: () => { ask(S.q); drawClean(); } });
+  window.Home.start({ E, esc, pct, bar, openClaim }, revenue);
+  $("claimfrom").textContent = CLAIM_NOTE;
   view(); ask(old?.q || S.q); drawClean(); drawBreak(); drawClaim(); drawProof();
 }
 window.claude?.hot?.snapshot?.(state);

@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}
+{# The admin pages in the same green as the app. #}
+{% block title %}{{ title }} | Healthcare Revenue Cycle Management{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">Healthcare Revenue Cycle Management</a></div>{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<style>
+:root,html[data-theme=light],html[data-theme=dark]{--primary:#0a6549;--secondary:#0b3f30;--accent:#fff;--header-bg:#0b3f30;--header-color:#dcefe6;--header-branding-color:#fff;--header-link-color:#fff;--breadcrumbs-bg:#0a6549;--breadcrumbs-fg:#dcefe6;--breadcrumbs-link-fg:#fff;--button-bg:#0a6549;--button-hover-bg:#0b3f30;--default-button-bg:#0b3f30;--default-button-hover-bg:#07291f;--object-tools-bg:#0a6549;--object-tools-hover-bg:#0b3f30}
+:root,html[data-theme=light]{--link-fg:#0a6549;--link-hover-color:#0b3f30;--link-selected-fg:#0b3f30;--darkened-bg:#edf5f0;--selected-bg:#d5e9df;--selected-row:#e2f1e9}
+</style>{% endblock %}

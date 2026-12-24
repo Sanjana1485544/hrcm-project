@@ -1,9 +1,9 @@
 // Screens for scans, teaching, treatments and the pipeline. Models live in engine.js and advanced.js.
 (function () {
-  const $ = i => document.getElementById(i), A = Advanced, INK = "#10131f";
+  const $ = i => document.getElementById(i), A = Advanced, INK = "#15251f";
   let C, drawn = {};
   const slider = (id, name, min, max, step, value) => `<label><span>${name} <output id="${id}o"></output></span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
-  const tick = (id, name, on) => `<label class="row" style="display:flex;font-weight:500"><input type="checkbox" id="${id}" ${on ? "checked" : ""} style="width:22px;height:22px;accent-color:var(--link)">${name}</label>`;
+  const tick = (id, name, on) => `<label class="row" style="flex-wrap:nowrap;font-weight:500"><input type="checkbox" id="${id}" ${on ? "checked" : ""}>${name}</label>`;
 
   // ---- Scans ----
   const scan = { seed: 1 };
@@ -34,10 +34,10 @@
   function paintRead(pick) {
     const o = scan.out, w = 630, h = 648, c = $("read"); c.width = w; c.height = h; const x = c.getContext("2d"), d = x.createImageData(w, h);
     for (let i = 0; i < o.ink.length; i++) { d.data[4 * i] = d.data[4 * i + 1] = d.data[4 * i + 2] = 255 * (1 - o.ink[i]); d.data[4 * i + 3] = 255; } x.putImageData(d, 0, 0);
-    x.strokeStyle = "#1240e055"; for (const q of o.cells) x.strokeRect(o.left + q.c * o.pitch, o.top + q.r * o.line, o.pitch, o.line);
-    x.fillStyle = "#c81e3a44"; for (const [r, q] of o.weak) x.fillRect(o.left + q * o.pitch, o.top + r * o.line, o.pitch, o.line);
+    x.strokeStyle = "#0a654955"; for (const q of o.cells) x.strokeRect(o.left + q.c * o.pitch, o.top + q.r * o.line, o.pitch, o.line);
+    x.fillStyle = "#b3301b44"; for (const [r, q] of o.weak) x.fillRect(o.left + q * o.pitch, o.top + r * o.line, o.pitch, o.line);
     x.fillStyle = INK; for (const [r, a, b] of o.private) x.fillRect(o.left + a * o.pitch - 2, o.top + r * o.line + 1, (b - a) * o.pitch + 4, o.line - 2);
-    if (pick) { x.strokeStyle = "#c81e3a"; x.lineWidth = 3; x.strokeRect(o.left + pick.c * o.pitch, o.top + pick.r * o.line, o.pitch, o.line); }
+    if (pick) { x.strokeStyle = "#b3301b"; x.lineWidth = 3; x.strokeRect(o.left + pick.c * o.pitch, o.top + pick.r * o.line, o.pitch, o.line); }
   }
   function zoom(e) {
     const o = scan.out, b = $("read").getBoundingClientRect(), x = (e.clientX - b.left) * 630 / b.width, y = (e.clientY - b.top) * 648 / b.height, c = Math.floor((x - o.left) / o.pitch), r = Math.floor((y - o.top) / o.line);
@@ -82,13 +82,13 @@
     const bias = +$("bias").value, effect = +$("effect").value, all = !$("hide").checked; $("biaso").textContent = bias ? bias.toFixed(1) : "none"; $("effecto").textContent = effect === 1 ? "no effect" : `${Math.round(Math.abs(1 - effect) * 100)}% ${effect < 1 ? "lower" : "higher"} risk`;
     if (fresh) { const d = A.simulate({ bias, effect, seed: 3 }), known = all ? [0, 1, 2] : [0], one = d.rows.map(() => 1), w = A.weights(d.rows, known); Object.assign(treat, { d, one, w, simple: A.change(d.rows, one), adj: A.change(d.rows, w), ci: A.interval(d.rows, known), b0: A.imbalance(d.rows, one), b1: A.imbalance(d.rows, w) }); }
     const t = treat, pts = v => `${v > 0 ? "+" : "−"}${Math.abs(100 * v).toFixed(1)} pts`, misled = Math.sign(t.simple) !== Math.sign(t.d.truth) && Math.abs(t.d.truth) > .01 && Math.abs(t.simple) > .01;
-    $("treattitle").textContent = misled ? `The obvious comparison says Drug B is ${t.simple > 0 ? "worse" : "better"}. It isn't.` : "Does Drug B prevent readmission?";
+    $("treattitle").textContent = misled ? `The obvious comparison says Drug B is ${t.simple > 0 ? "worse" : "better"}. It isn’t.` : "Does Drug B prevent readmission?";
     $("treatresult").innerHTML = [["Obvious comparison", t.simple, "Just compares the two groups"], ["After matching sickness", t.adj, `Likely range ${pts(t.ci[0])} to ${pts(t.ci[1])}`], ["True effect", t.d.truth, "Known only because this is a simulation"]].map(([n, v, s]) => `<div>${n}<b>${pts(v)}</b><span class="soft small">${s}</span></div>`).join("");
     const names = ["Age", "Kidney disease", "Earlier admissions"], b = t.adjusted ? t.b1 : t.b0; $("balance").innerHTML = names.map((n, i) => C.bar(n, Math.min(1, Math.abs(b[i])), Math.abs(b[i]).toFixed(2))).join("");
     const inside = t.ci[0] <= t.d.truth && t.d.truth <= t.ci[1]; $("treatnote").textContent = !all ? "Kidney disease and earlier admissions are hidden from the method, so it cannot correct for them. Real studies always carry this risk." : inside ? "The groups are reweighted so sickness is balanced, and the likely range now contains the true effect." : "The true effect falls just outside the likely range here. A 95% range should miss about 1 time in 20.";
     $("showsimple").classList.toggle("main", !t.adjusted); $("showadjusted").classList.toggle("main", t.adjusted);
     const s = $("curve"), W = s.clientWidth || 600, H = 300, X = d => 44 + (W - 130) * d / 365, Y = v => 16 + (H - 56) * (1 - v), w = t.adjusted ? t.w : t.one, curves = [0, 1].map(g => A.survival(t.d.rows, w, g)), ends = curves.map(c => c.at(-1)[1]); let ys = ends.map(Y); if (Math.abs(ys[0] - ys[1]) < 18) { const m = (ys[0] + ys[1]) / 2, up = ends[0] >= ends[1] ? 0 : 1; ys[up] = m - 9; ys[1 - up] = m + 9; }
-    s.innerHTML = [0, .25, .5, .75, 1].map(v => `<line x1="44" x2="${X(365)}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="38" y="${Y(v) + 4}" text-anchor="end">${100 * v}%</text>`).join("") + curves.map((c, g) => `<path fill="none" stroke-width="3" stroke="${g ? "var(--link)" : "#f47230"}" d="${c.map(([d, v], i) => i ? `H${X(d).toFixed(1)}V${Y(v).toFixed(1)}` : `M${X(d)},${Y(v)}`).join("")}"/><text x="${X(365) + 8}" y="${ys[g] + 4}" font-weight="600">Drug ${"AB"[g]} ${C.pct(ends[g])}</text>`).join("") + `<text x="44" y="${H - 12}">Start</text><text x="${X(365)}" y="${H - 12}" text-anchor="end">1 year</text>`;
+    s.innerHTML = [0, .25, .5, .75, 1].map(v => `<line x1="44" x2="${X(365)}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="38" y="${Y(v) + 4}" text-anchor="end">${100 * v}%</text>`).join("") + curves.map((c, g) => `<path fill="none" stroke-width="3" stroke="${g ? "var(--link)" : "var(--other)"}" d="${c.map(([d, v], i) => i ? `H${X(d).toFixed(1)}V${Y(v).toFixed(1)}` : `M${X(d)},${Y(v)}`).join("")}"/><text x="${X(365) + 8}" y="${ys[g] + 4}" font-weight="600">Drug ${"AB"[g]} ${C.pct(ends[g])}</text>`).join("") + `<text x="44" y="${H - 12}">Start</text><text x="${X(365)}" y="${H - 12}" text-anchor="end">1 year</text>`;
   }
 
   // ---- Pipeline ----
@@ -121,7 +121,7 @@
       C = ctx; C.reader = new A.Reader(C.extra);
       $("scanpanel").innerHTML = slider("tilt", "Tilt", -7, 7, .5, 4) + slider("blur", "Blur", 0, 1.6, .1, .6) + slider("noise", "Speckle", 0, 30, 1, 14) + slider("shadow", "Shadow", 0, .5, .05, .3) + tick("stain", "Coffee stain", true) + `<button id="another">Another report</button>`;
       $("treatpanel").innerHTML = slider("bias", "Sicker patients get Drug B", 0, 2, .1, 1) + slider("effect", "True effect of Drug B", .4, 1.4, .05, .7) + tick("hide", "Hide kidney disease and earlier admissions", false);
-      newReport(); queue(); resetPipe();
+      newReport(); queue(); resetPipe(); advance(180); drawPipe();  // part way through, so there is something to look at
       let wait; $("scanpanel").addEventListener("input", () => { clearTimeout(wait); wait = setTimeout(drawScan, 60); }); $("another").onclick = () => { scan.seed++; newReport(); drawScan(); }; $("read").onclick = zoom;
       let w2; $("treatpanel").addEventListener("input", () => { clearTimeout(w2); w2 = setTimeout(drawTreat, 60); }); $("showsimple").onclick = () => { treat.adjusted = false; drawTreat(false); }; $("showadjusted").onclick = () => { treat.adjusted = true; drawTreat(false); };
       $("card").onclick = e => { const b = e.target.closest("[data-answer]"); if (b) answer(b.dataset.answer); }; $("card").onchange = e => { if (e.target.value) answer(e.target.value); };

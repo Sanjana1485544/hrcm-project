@@ -65,3 +65,12 @@ def test_exclusion_wording(engine, phrase, excluded):
 def test_saved_facts_are_up_to_date(engine):
     saved = json.loads((DATA.parents[1] / "docs" / "demo" / "patients.json").read_text())
     assert saved == [patient_facts(engine, p) for p in load_patients()], "Run python -m clinical_ai.export_demo"
+
+
+def test_overview_matches_the_records():
+    from clinical_ai.export_demo import OUT, revenue
+    saved = json.loads((OUT / "revenue.json").read_text())
+    assert saved == revenue(), "Run python -m clinical_ai.export_demo"
+    paid = saved["bills"]["columns"].index("paid")
+    assert round(sum(row[paid] for row in saved["bills"]["rows"]), 2) == 13353632.74
+    assert len(saved["claims"]["rows"]) == 1500
