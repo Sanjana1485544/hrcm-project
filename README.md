@@ -143,7 +143,31 @@ The generator inflated 19 of 1,500 bills on purpose. The Isolation Forest flagge
 ### Metabase and Django screenshots
 
 <!-- metabase:start -->
-Not captured yet. The GitHub Actions workflow, or `python metabase/capture.py`, replaces this line with screenshots of the running system.
+Captured from the running containers on 2026-12-24 by `metabase/capture.py`.
+
+**Metabase dashboard**
+
+![Metabase dashboard](docs/images/metabase_dashboard.png)
+
+**Metabase question: Billed and collected by month**
+
+![Metabase question: Billed and collected by month](docs/images/metabase_monthly_revenue.png)
+
+**Metabase question: Approval rate with and without pre-authorisation**
+
+![Metabase question: Approval rate with and without pre-authorisation](docs/images/metabase_approval_by_preauth.png)
+
+**Metabase question: Actual approval rate by predicted probability**
+
+![Metabase question: Actual approval rate by predicted probability](docs/images/metabase_prediction_bands.png)
+
+**Django admin: insurance claims**
+
+![Django admin: insurance claims](docs/images/django_admin_claims.png)
+
+**REST API: approval rate by insurer**
+
+![REST API: approval rate by insurer](docs/images/django_api_analytics.png)
 <!-- metabase:end -->
 
 ## Architecture
