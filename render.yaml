@@ -7,7 +7,10 @@ services:
     plan: free
     region: singapore
     healthCheckPath: /readyz
-    autoDeployTrigger: checksPass
+    # A version that fails its health check never replaces the running one.
+    autoDeployTrigger: commit
+    buildFilter:
+      ignoredPaths: [README.md, docs/images/**, docs/results/**]  # refreshed by CI
     envVars:
       - key: DATABASE_URL
         fromDatabase: {name: healthcare-rcm-db, property: connectionString}
