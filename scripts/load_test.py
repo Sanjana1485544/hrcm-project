@@ -88,13 +88,13 @@ def measure(token, case, people):
 def same_payment_at_once(token, copies=50):
     """Send one payment 50 times together. Exactly one should be stored."""
     count = lambda: json.loads(Client(token).call("GET", "/api/payments/")[1])["count"]  # noqa: E731
-    before, key, codes = count(), uuid.uuid4().hex, []
+    before, key, body, codes = count(), uuid.uuid4().hex, payment(), []
     gate = threading.Barrier(copies)
 
     def send():
         client = Client(token)
         gate.wait()
-        codes.append(client.call("POST", "/api/payments/", payment(), **{"Idempotency-Key": key})[0])
+        codes.append(client.call("POST", "/api/payments/", body, **{"Idempotency-Key": key})[0])
 
     threads = [threading.Thread(target=send) for _ in range(copies)]
     [t.start() for t in threads]
@@ -152,7 +152,7 @@ def main():
     if START in text:
         before, rest = text.split(START)
         readme.write_text(before + START + "\n" + "\n".join(lines) + "\n" + END + rest.split(END)[1], encoding="utf-8")
-    if many["accepted"] != many["bill"] or many["paid"] != many["bill"] or once["stored"] != 1 or any(r["failed"] for rows in results["cases"].values() for r in rows):
+    if many["accepted"] != many["bill"] or many["paid"] != many["bill"] or once["stored"] != 1 or once["succeeded"] != once["sent"] or any(r["failed"] for rows in results["cases"].values() for r in rows):
         raise SystemExit("Some requests failed, or payments were stored wrongly.")
 
 
