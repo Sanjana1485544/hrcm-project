@@ -1,0 +1,57 @@
+{
+  "train_rows": 1125,
+  "test_rows": 375,
+  "models": {
+    "majority_baseline": {
+      "roc_auc": 0.5,
+      "accuracy": 0.7413333333333333,
+      "f1": 0.8514548238897397,
+      "confusion_matrix": [
+        [
+          0,
+          97
+        ],
+        [
+          0,
+          278
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "roc_auc": 0.8168063487354446,
+      "accuracy": 0.8133333333333334,
+      "f1": 0.8809523809523809,
+      "confusion_matrix": [
+        [
+          46,
+          51
+        ],
+        [
+          19,
+          259
+        ]
+      ]
+    },
+    "random_forest": {
+      "roc_auc": 0.8000445004820886,
+      "accuracy": 0.792,
+      "f1": 0.8677966101694915,
+      "confusion_matrix": [
+        [
+          41,
+          56
+        ],
+        [
+          22,
+          256
+        ]
+      ]
+    }
+  },
+  "billing_anomaly": {
+    "bills": 1500,
+    "flagged": 45,
+    "deliberately_inflated": 19,
+    "inflated_and_flagged": 15
+  }
+}

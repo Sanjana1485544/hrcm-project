@@ -1,0 +1,1201 @@
+id,patient_id,provider_id,diagnosis,treatment,date
+1,510,47,Migraine,Symptom management,2026-08-02
+2,880,2,Migraine,Symptom management,2026-08-01
+3,1048,20,Asthma,Inhaler therapy,2026-09-29
+4,910,1,Hypertension,Lifestyle advice and medication,2026-09-28
+5,693,7,Migraine,Symptom management,2026-06-01
+6,328,60,Type 2 diabetes,Medication review,2026-06-16
+7,498,53,Migraine,Symptom management,2026-01-27
+8,564,35,Asthma,Inhaler therapy,2026-03-11
+9,1,33,Type 2 diabetes,Medication review,2026-02-25
+10,545,35,Type 2 diabetes,Medication review,2026-05-25
+11,1028,15,Migraine,Symptom management,2026-02-04
+12,893,9,Hypertension,Lifestyle advice and medication,2026-08-05
+13,983,10,Asthma,Inhaler therapy,2026-03-21
+14,1180,5,Asthma,Inhaler therapy,2026-05-12
+15,130,6,Hypertension,Lifestyle advice and medication,2026-07-15
+16,440,54,Hypertension,Lifestyle advice and medication,2026-10-19
+17,509,23,Migraine,Symptom management,2026-01-11
+18,335,53,Migraine,Symptom management,2026-09-02
+19,222,15,Asthma,Inhaler therapy,2026-08-28
+20,835,58,Asthma,Inhaler therapy,2026-12-15
+21,383,16,Fracture,Immobilisation,2026-11-23
+22,658,36,Fracture,Immobilisation,2026-03-29
+23,821,22,Hypertension,Lifestyle advice and medication,2025-12-22
+24,340,24,Hypertension,Lifestyle advice and medication,2026-07-26
+25,1015,10,Fracture,Immobilisation,2026-08-03
+26,200,28,Hypertension,Lifestyle advice and medication,2026-07-06
+27,396,45,Hypertension,Lifestyle advice and medication,2026-07-20
+28,58,51,Fracture,Immobilisation,2026-02-28
+29,824,55,Asthma,Inhaler therapy,2026-11-13
+30,992,58,Asthma,Inhaler therapy,2026-11-12
+31,260,45,Migraine,Symptom management,2026-08-05
+32,1103,37,Migraine,Symptom management,2026-03-11
+33,1120,35,Hypertension,Lifestyle advice and medication,2026-12-14
+34,946,54,Asthma,Inhaler therapy,2026-03-08
+35,199,18,Type 2 diabetes,Medication review,2026-11-05
+36,555,27,Asthma,Inhaler therapy,2026-03-26
+37,464,54,Hypertension,Lifestyle advice and medication,2026-07-01
+38,379,59,Migraine,Symptom management,2026-05-28
+39,543,35,Asthma,Inhaler therapy,2026-05-13
+40,1103,40,Migraine,Symptom management,2026-08-10
+41,811,45,Migraine,Symptom management,2026-02-02
+42,902,20,Migraine,Symptom management,2026-03-31
+43,1162,20,Asthma,Inhaler therapy,2025-12-28
+44,671,22,Hypertension,Lifestyle advice and medication,2026-02-17
+45,643,52,Fracture,Immobilisation,2026-01-12
+46,227,8,Hypertension,Lifestyle advice and medication,2026-02-04
+47,370,4,Type 2 diabetes,Medication review,2025-12-29
+48,740,16,Asthma,Inhaler therapy,2025-12-24
+49,92,23,Asthma,Inhaler therapy,2026-10-18
+50,972,6,Hypertension,Lifestyle advice and medication,2026-05-13
+51,466,54,Hypertension,Lifestyle advice and medication,2026-02-13
+52,1138,52,Migraine,Symptom management,2026-05-27
+53,863,21,Type 2 diabetes,Medication review,2026-08-10
+54,258,7,Asthma,Inhaler therapy,2026-03-27
+55,533,21,Migraine,Symptom management,2026-06-08
+56,115,25,Migraine,Symptom management,2026-04-11
+57,101,2,Hypertension,Lifestyle advice and medication,2026-02-14
+58,617,52,Migraine,Symptom management,2026-10-07
+59,1087,38,Fracture,Immobilisation,2026-08-09
+60,97,19,Type 2 diabetes,Medication review,2026-06-06
+61,562,51,Asthma,Inhaler therapy,2026-03-05
+62,891,28,Migraine,Symptom management,2026-04-05
+63,103,21,Asthma,Inhaler therapy,2026-05-06
+64,332,1,Fracture,Immobilisation,2026-07-09
+65,868,56,Fracture,Immobilisation,2026-06-12
+66,908,22,Asthma,Inhaler therapy,2026-03-15
+67,1170,29,Hypertension,Lifestyle advice and medication,2026-07-11
+68,453,13,Fracture,Immobilisation,2026-03-31
+69,60,28,Migraine,Symptom management,2026-10-10
+70,757,17,Type 2 diabetes,Medication review,2026-05-22
+71,268,55,Asthma,Inhaler therapy,2026-01-25
+72,858,22,Type 2 diabetes,Medication review,2025-12-22
+73,111,7,Fracture,Immobilisation,2026-05-26
+74,711,15,Fracture,Immobilisation,2026-11-18
+75,872,11,Hypertension,Lifestyle advice and medication,2026-09-11
+76,359,10,Hypertension,Lifestyle advice and medication,2026-07-18
+77,926,28,Type 2 diabetes,Medication review,2026-04-15
+78,637,26,Asthma,Inhaler therapy,2026-10-08
+79,138,25,Fracture,Immobilisation,2026-12-01
+80,162,12,Hypertension,Lifestyle advice and medication,2026-07-25
+81,190,24,Hypertension,Lifestyle advice and medication,2026-04-02
+82,1093,52,Fracture,Immobilisation,2026-03-26
+83,123,1,Asthma,Inhaler therapy,2026-03-16
+84,222,31,Hypertension,Lifestyle advice and medication,2026-02-17
+85,812,31,Migraine,Symptom management,2025-12-16
+86,1145,9,Asthma,Inhaler therapy,2026-09-06
+87,355,37,Hypertension,Lifestyle advice and medication,2026-02-14
+88,910,60,Fracture,Immobilisation,2026-12-09
+89,914,9,Fracture,Immobilisation,2026-05-20
+90,337,41,Fracture,Immobilisation,2026-05-12
+91,302,47,Hypertension,Lifestyle advice and medication,2026-10-20
+92,110,14,Type 2 diabetes,Medication review,2026-03-20
+93,469,48,Fracture,Immobilisation,2026-04-14
+94,467,28,Fracture,Immobilisation,2026-06-21
+95,791,56,Migraine,Symptom management,2026-03-18
+96,945,36,Hypertension,Lifestyle advice and medication,2026-06-19
+97,755,17,Type 2 diabetes,Medication review,2026-03-27
+98,635,9,Type 2 diabetes,Medication review,2026-10-13
+99,477,33,Migraine,Symptom management,2026-07-02
+100,742,52,Fracture,Immobilisation,2026-07-31
+101,65,44,Hypertension,Lifestyle advice and medication,2026-05-10
+102,626,42,Fracture,Immobilisation,2026-06-10
+103,957,22,Fracture,Immobilisation,2026-10-02
+104,158,8,Type 2 diabetes,Medication review,2026-10-05
+105,316,60,Type 2 diabetes,Medication review,2026-04-30
+106,1101,40,Fracture,Immobilisation,2026-04-08
+107,174,29,Migraine,Symptom management,2026-05-05
+108,423,16,Asthma,Inhaler therapy,2026-01-09
+109,341,32,Fracture,Immobilisation,2026-09-20
+110,393,56,Hypertension,Lifestyle advice and medication,2026-03-06
+111,778,44,Migraine,Symptom management,2026-09-20
+112,973,23,Hypertension,Lifestyle advice and medication,2026-12-09
+113,125,52,Migraine,Symptom management,2026-11-11
+114,793,16,Migraine,Symptom management,2026-11-24
+115,674,46,Fracture,Immobilisation,2026-01-24
+116,68,25,Type 2 diabetes,Medication review,2026-02-07
+117,666,47,Type 2 diabetes,Medication review,2026-03-11
+118,297,18,Migraine,Symptom management,2026-01-30
+119,678,55,Type 2 diabetes,Medication review,2026-08-20
+120,25,3,Fracture,Immobilisation,2025-12-22
+121,1055,5,Hypertension,Lifestyle advice and medication,2026-05-27
+122,972,33,Asthma,Inhaler therapy,2026-07-22
+123,138,54,Migraine,Symptom management,2026-05-12
+124,353,18,Fracture,Immobilisation,2026-08-07
+125,737,17,Fracture,Immobilisation,2026-08-03
+126,110,53,Asthma,Inhaler therapy,2026-03-18
+127,1096,57,Type 2 diabetes,Medication review,2026-06-13
+128,974,39,Hypertension,Lifestyle advice and medication,2026-02-01
+129,923,46,Type 2 diabetes,Medication review,2026-03-08
+130,32,42,Hypertension,Lifestyle advice and medication,2025-12-29
+131,494,42,Fracture,Immobilisation,2026-02-13
+132,302,35,Hypertension,Lifestyle advice and medication,2026-04-26
+133,1050,43,Migraine,Symptom management,2026-08-07
+134,791,52,Migraine,Symptom management,2026-01-31
+135,1187,28,Migraine,Symptom management,2026-02-18
+136,1054,50,Migraine,Symptom management,2026-09-27
+137,125,20,Migraine,Symptom management,2026-07-07
+138,1186,45,Asthma,Inhaler therapy,2026-10-08
+139,215,18,Asthma,Inhaler therapy,2026-04-29
+140,520,25,Type 2 diabetes,Medication review,2026-08-18
+141,184,56,Hypertension,Lifestyle advice and medication,2026-02-12
+142,781,46,Migraine,Symptom management,2026-08-08
+143,549,9,Type 2 diabetes,Medication review,2026-09-02
+144,464,38,Migraine,Symptom management,2026-04-29
+145,1068,16,Type 2 diabetes,Medication review,2026-08-16
+146,212,10,Migraine,Symptom management,2026-10-19
+147,1024,2,Migraine,Symptom management,2026-05-29
+148,1161,14,Type 2 diabetes,Medication review,2026-09-18
+149,1055,60,Migraine,Symptom management,2026-11-20
+150,1141,60,Migraine,Symptom management,2026-08-29
+151,299,8,Type 2 diabetes,Medication review,2026-11-23
+152,31,12,Hypertension,Lifestyle advice and medication,2026-08-20
+153,5,2,Type 2 diabetes,Medication review,2026-11-13
+154,791,30,Migraine,Symptom management,2026-05-07
+155,235,3,Asthma,Inhaler therapy,2026-11-30
+156,1144,59,Migraine,Symptom management,2026-01-03
+157,792,8,Asthma,Inhaler therapy,2026-12-10
+158,172,53,Migraine,Symptom management,2026-07-17
+159,764,25,Type 2 diabetes,Medication review,2026-10-29
+160,127,59,Fracture,Immobilisation,2026-08-17
+161,593,60,Migraine,Symptom management,2026-07-05
+162,175,38,Type 2 diabetes,Medication review,2026-03-29
+163,989,18,Hypertension,Lifestyle advice and medication,2026-05-14
+164,284,13,Migraine,Symptom management,2026-07-07
+165,837,56,Fracture,Immobilisation,2026-02-17
+166,201,3,Fracture,Immobilisation,2026-12-14
+167,35,30,Type 2 diabetes,Medication review,2026-05-23
+168,8,24,Type 2 diabetes,Medication review,2026-07-26
+169,777,29,Fracture,Immobilisation,2026-11-07
+170,41,58,Fracture,Immobilisation,2025-12-28
+171,893,28,Hypertension,Lifestyle advice and medication,2026-01-07
+172,865,18,Asthma,Inhaler therapy,2026-10-29
+173,27,58,Hypertension,Lifestyle advice and medication,2026-01-18
+174,760,20,Asthma,Inhaler therapy,2026-11-01
+175,461,19,Hypertension,Lifestyle advice and medication,2026-12-15
+176,1110,21,Asthma,Inhaler therapy,2026-10-25
+177,551,50,Asthma,Inhaler therapy,2026-02-02
+178,86,34,Asthma,Inhaler therapy,2026-02-04
+179,753,50,Hypertension,Lifestyle advice and medication,2026-03-03
+180,881,27,Type 2 diabetes,Medication review,2026-03-10
+181,603,36,Type 2 diabetes,Medication review,2026-10-04
+182,1095,47,Asthma,Inhaler therapy,2026-02-28
+183,830,11,Migraine,Symptom management,2026-05-31
+184,941,51,Migraine,Symptom management,2026-12-08
+185,480,35,Migraine,Symptom management,2026-05-08
+186,1138,34,Migraine,Symptom management,2026-01-24
+187,243,31,Migraine,Symptom management,2026-03-20
+188,149,24,Asthma,Inhaler therapy,2026-11-30
+189,879,12,Fracture,Immobilisation,2026-06-13
+190,159,37,Asthma,Inhaler therapy,2026-04-27
+191,48,45,Asthma,Inhaler therapy,2026-02-14
+192,260,2,Type 2 diabetes,Medication review,2026-11-01
+193,884,57,Type 2 diabetes,Medication review,2025-12-21
+194,931,55,Fracture,Immobilisation,2026-01-26
+195,1183,36,Migraine,Symptom management,2026-09-11
+196,31,20,Asthma,Inhaler therapy,2026-11-05
+197,12,49,Migraine,Symptom management,2026-02-26
+198,286,5,Fracture,Immobilisation,2026-04-23
+199,688,33,Fracture,Immobilisation,2026-07-08
+200,944,32,Hypertension,Lifestyle advice and medication,2026-04-26
+201,185,43,Fracture,Immobilisation,2026-10-06
+202,608,25,Asthma,Inhaler therapy,2026-02-10
+203,153,7,Type 2 diabetes,Medication review,2026-03-13
+204,297,18,Migraine,Symptom management,2026-10-29
+205,825,9,Migraine,Symptom management,2026-05-06
+206,363,11,Fracture,Immobilisation,2026-10-04
+207,978,22,Migraine,Symptom management,2026-03-28
+208,153,29,Migraine,Symptom management,2026-11-18
+209,751,18,Fracture,Immobilisation,2026-10-09
+210,1134,23,Hypertension,Lifestyle advice and medication,2026-01-01
+211,764,32,Fracture,Immobilisation,2026-11-22
+212,892,50,Fracture,Immobilisation,2026-04-01
+213,6,55,Type 2 diabetes,Medication review,2026-02-23
+214,259,55,Type 2 diabetes,Medication review,2026-06-11
+215,1,46,Asthma,Inhaler therapy,2026-02-24
+216,102,5,Hypertension,Lifestyle advice and medication,2026-01-26
+217,450,60,Asthma,Inhaler therapy,2025-12-20
+218,840,18,Fracture,Immobilisation,2026-11-18
+219,352,14,Asthma,Inhaler therapy,2026-10-07
+220,963,12,Fracture,Immobilisation,2026-04-02
+221,1147,40,Type 2 diabetes,Medication review,2026-07-01
+222,11,4,Fracture,Immobilisation,2026-10-31
+223,1066,42,Asthma,Inhaler therapy,2026-03-26
+224,330,45,Type 2 diabetes,Medication review,2026-08-03
+225,493,6,Asthma,Inhaler therapy,2026-10-07
+226,149,25,Asthma,Inhaler therapy,2026-03-13
+227,13,31,Fracture,Immobilisation,2026-11-12
+228,720,36,Hypertension,Lifestyle advice and medication,2026-01-21
+229,188,8,Hypertension,Lifestyle advice and medication,2026-02-24
+230,3,40,Fracture,Immobilisation,2026-09-15
+231,224,53,Asthma,Inhaler therapy,2026-01-13
+232,646,12,Hypertension,Lifestyle advice and medication,2026-05-11
+233,90,48,Hypertension,Lifestyle advice and medication,2026-06-13
+234,903,4,Type 2 diabetes,Medication review,2026-02-27
+235,409,3,Type 2 diabetes,Medication review,2026-11-29
+236,146,52,Asthma,Inhaler therapy,2026-05-09
+237,643,44,Migraine,Symptom management,2026-12-08
+238,991,17,Hypertension,Lifestyle advice and medication,2025-12-22
+239,1033,37,Hypertension,Lifestyle advice and medication,2026-07-09
+240,671,45,Migraine,Symptom management,2026-07-18
+241,289,52,Type 2 diabetes,Medication review,2026-02-28
+242,960,27,Migraine,Symptom management,2026-02-15
+243,1174,14,Migraine,Symptom management,2026-05-18
+244,270,39,Fracture,Immobilisation,2026-08-06
+245,968,50,Fracture,Immobilisation,2026-10-17
+246,181,40,Asthma,Inhaler therapy,2026-03-27
+247,972,13,Type 2 diabetes,Medication review,2026-07-09
+248,170,14,Migraine,Symptom management,2026-11-09
+249,529,22,Hypertension,Lifestyle advice and medication,2026-11-22
+250,721,50,Type 2 diabetes,Medication review,2026-03-03
+251,826,15,Migraine,Symptom management,2025-12-30
+252,141,30,Type 2 diabetes,Medication review,2026-07-17
+253,738,29,Type 2 diabetes,Medication review,2026-08-06
+254,496,22,Migraine,Symptom management,2026-09-29
+255,1086,4,Asthma,Inhaler therapy,2026-05-22
+256,1118,28,Fracture,Immobilisation,2026-11-26
+257,918,13,Asthma,Inhaler therapy,2026-02-17
+258,449,46,Migraine,Symptom management,2026-08-09
+259,1110,33,Fracture,Immobilisation,2026-09-07
+260,622,12,Migraine,Symptom management,2026-07-06
+261,784,59,Type 2 diabetes,Medication review,2026-01-27
+262,832,59,Fracture,Immobilisation,2026-10-06
+263,98,22,Migraine,Symptom management,2026-06-27
+264,913,53,Hypertension,Lifestyle advice and medication,2026-05-02
+265,103,26,Fracture,Immobilisation,2026-06-14
+266,688,23,Asthma,Inhaler therapy,2026-11-05
+267,814,11,Fracture,Immobilisation,2026-09-01
+268,375,47,Migraine,Symptom management,2026-12-11
+269,70,35,Migraine,Symptom management,2026-06-28
+270,220,3,Fracture,Immobilisation,2026-04-07
+271,57,43,Fracture,Immobilisation,2026-02-11
+272,479,7,Hypertension,Lifestyle advice and medication,2026-11-03
+273,948,50,Hypertension,Lifestyle advice and medication,2026-03-31
+274,195,39,Asthma,Inhaler therapy,2025-12-29
+275,292,22,Hypertension,Lifestyle advice and medication,2026-07-17
+276,797,4,Asthma,Inhaler therapy,2025-12-29
+277,345,41,Type 2 diabetes,Medication review,2026-12-03
+278,760,59,Asthma,Inhaler therapy,2026-08-18
+279,549,45,Fracture,Immobilisation,2026-11-03
+280,2,58,Type 2 diabetes,Medication review,2026-11-03
+281,374,29,Type 2 diabetes,Medication review,2026-07-08
+282,732,56,Migraine,Symptom management,2026-11-15
+283,324,56,Hypertension,Lifestyle advice and medication,2026-05-16
+284,162,21,Hypertension,Lifestyle advice and medication,2026-10-20
+285,440,56,Fracture,Immobilisation,2026-09-13
+286,532,29,Fracture,Immobilisation,2026-01-25
+287,696,3,Migraine,Symptom management,2026-05-05
+288,90,54,Fracture,Immobilisation,2026-04-07
+289,908,46,Hypertension,Lifestyle advice and medication,2026-09-09
+290,950,39,Type 2 diabetes,Medication review,2026-03-09
+291,725,46,Hypertension,Lifestyle advice and medication,2026-02-16
+292,58,59,Fracture,Immobilisation,2026-08-19
+293,99,1,Hypertension,Lifestyle advice and medication,2026-05-28
+294,443,20,Fracture,Immobilisation,2026-12-09
+295,1186,8,Type 2 diabetes,Medication review,2026-12-14
+296,714,9,Fracture,Immobilisation,2026-11-29
+297,878,3,Type 2 diabetes,Medication review,2026-03-31
+298,583,5,Migraine,Symptom management,2026-11-09
+299,615,41,Migraine,Symptom management,2026-02-04
+300,454,42,Hypertension,Lifestyle advice and medication,2026-06-26
+301,357,35,Migraine,Symptom management,2026-06-15
+302,499,59,Fracture,Immobilisation,2026-06-07
+303,698,10,Migraine,Symptom management,2026-11-22
+304,795,5,Fracture,Immobilisation,2026-11-28
+305,835,32,Hypertension,Lifestyle advice and medication,2026-02-27
+306,27,42,Migraine,Symptom management,2026-12-06
+307,1170,28,Asthma,Inhaler therapy,2026-03-10
+308,151,35,Hypertension,Lifestyle advice and medication,2026-05-31
+309,978,17,Asthma,Inhaler therapy,2026-11-23
+310,981,33,Type 2 diabetes,Medication review,2026-08-01
+311,447,43,Type 2 diabetes,Medication review,2026-09-07
+312,592,20,Migraine,Symptom management,2026-02-21
+313,461,2,Fracture,Immobilisation,2026-12-14
+314,1006,30,Asthma,Inhaler therapy,2026-06-05
+315,685,21,Type 2 diabetes,Medication review,2026-12-11
+316,330,41,Type 2 diabetes,Medication review,2026-06-20
+317,150,32,Hypertension,Lifestyle advice and medication,2026-08-29
+318,642,17,Asthma,Inhaler therapy,2026-10-10
+319,377,19,Asthma,Inhaler therapy,2026-10-22
+320,1101,17,Asthma,Inhaler therapy,2026-09-12
+321,126,41,Migraine,Symptom management,2026-09-11
+322,307,15,Migraine,Symptom management,2026-08-24
+323,678,55,Fracture,Immobilisation,2026-10-28
+324,32,48,Hypertension,Lifestyle advice and medication,2026-11-29
+325,82,42,Migraine,Symptom management,2026-05-14
+326,730,16,Hypertension,Lifestyle advice and medication,2026-12-13
+327,1139,59,Migraine,Symptom management,2026-05-18
+328,519,16,Migraine,Symptom management,2026-12-08
+329,239,6,Type 2 diabetes,Medication review,2026-06-02
+330,910,15,Asthma,Inhaler therapy,2026-10-07
+331,14,19,Migraine,Symptom management,2026-01-02
+332,935,22,Fracture,Immobilisation,2026-03-02
+333,1113,29,Migraine,Symptom management,2026-07-03
+334,382,6,Migraine,Symptom management,2026-09-19
+335,868,20,Migraine,Symptom management,2026-09-21
+336,96,15,Asthma,Inhaler therapy,2026-08-14
+337,367,52,Asthma,Inhaler therapy,2026-12-11
+338,938,24,Type 2 diabetes,Medication review,2026-06-17
+339,383,5,Migraine,Symptom management,2026-08-07
+340,949,57,Asthma,Inhaler therapy,2026-12-03
+341,259,1,Migraine,Symptom management,2026-05-02
+342,187,52,Hypertension,Lifestyle advice and medication,2026-06-22
+343,463,46,Type 2 diabetes,Medication review,2026-03-09
+344,371,13,Hypertension,Lifestyle advice and medication,2026-05-09
+345,203,42,Type 2 diabetes,Medication review,2026-02-07
+346,139,23,Type 2 diabetes,Medication review,2026-03-22
+347,1070,37,Hypertension,Lifestyle advice and medication,2026-04-09
+348,750,37,Hypertension,Lifestyle advice and medication,2026-10-28
+349,218,50,Asthma,Inhaler therapy,2026-10-19
+350,895,14,Migraine,Symptom management,2026-03-16
+351,681,36,Fracture,Immobilisation,2026-03-09
+352,641,37,Hypertension,Lifestyle advice and medication,2026-04-22
+353,343,46,Asthma,Inhaler therapy,2025-12-27
+354,782,36,Hypertension,Lifestyle advice and medication,2026-03-26
+355,104,49,Hypertension,Lifestyle advice and medication,2026-06-25
+356,981,35,Type 2 diabetes,Medication review,2025-12-22
+357,443,5,Migraine,Symptom management,2026-03-10
+358,317,33,Asthma,Inhaler therapy,2026-02-21
+359,354,52,Asthma,Inhaler therapy,2026-03-30
+360,680,57,Fracture,Immobilisation,2026-07-09
+361,197,33,Hypertension,Lifestyle advice and medication,2026-10-06
+362,977,11,Type 2 diabetes,Medication review,2026-12-15
+363,364,36,Hypertension,Lifestyle advice and medication,2026-08-28
+364,604,35,Migraine,Symptom management,2026-10-11
+365,278,43,Type 2 diabetes,Medication review,2026-09-27
+366,517,6,Hypertension,Lifestyle advice and medication,2026-07-26
+367,998,18,Fracture,Immobilisation,2026-01-14
+368,270,60,Type 2 diabetes,Medication review,2026-03-22
+369,136,27,Hypertension,Lifestyle advice and medication,2026-06-14
+370,402,45,Migraine,Symptom management,2026-12-10
+371,27,9,Type 2 diabetes,Medication review,2026-11-27
+372,104,18,Type 2 diabetes,Medication review,2025-12-24
+373,449,55,Type 2 diabetes,Medication review,2026-10-09
+374,899,32,Type 2 diabetes,Medication review,2026-06-15
+375,212,16,Type 2 diabetes,Medication review,2026-06-08
+376,85,58,Type 2 diabetes,Medication review,2026-10-10
+377,192,27,Migraine,Symptom management,2026-06-27
+378,834,17,Hypertension,Lifestyle advice and medication,2026-05-27
+379,6,44,Type 2 diabetes,Medication review,2026-11-16
+380,473,60,Fracture,Immobilisation,2026-05-04
+381,942,23,Asthma,Inhaler therapy,2026-05-26
+382,197,40,Migraine,Symptom management,2026-03-15
+383,271,50,Type 2 diabetes,Medication review,2026-11-09
+384,332,39,Hypertension,Lifestyle advice and medication,2026-10-31
+385,152,31,Asthma,Inhaler therapy,2026-07-16
+386,84,56,Asthma,Inhaler therapy,2026-09-25
+387,1088,14,Migraine,Symptom management,2026-10-15
+388,540,16,Hypertension,Lifestyle advice and medication,2026-03-13
+389,137,40,Fracture,Immobilisation,2026-05-31
+390,333,10,Asthma,Inhaler therapy,2026-02-28
+391,416,8,Hypertension,Lifestyle advice and medication,2026-05-15
+392,29,33,Asthma,Inhaler therapy,2026-11-17
+393,832,36,Fracture,Immobilisation,2026-06-10
+394,806,30,Asthma,Inhaler therapy,2026-11-25
+395,479,45,Asthma,Inhaler therapy,2026-05-28
+396,173,37,Type 2 diabetes,Medication review,2026-03-28
+397,742,24,Asthma,Inhaler therapy,2026-11-15
+398,1191,19,Fracture,Immobilisation,2026-08-07
+399,75,29,Fracture,Immobilisation,2026-05-09
+400,403,44,Asthma,Inhaler therapy,2026-07-12
+401,387,46,Migraine,Symptom management,2026-08-22
+402,854,23,Migraine,Symptom management,2026-12-11
+403,772,11,Fracture,Immobilisation,2026-04-27
+404,266,55,Type 2 diabetes,Medication review,2026-09-20
+405,276,28,Asthma,Inhaler therapy,2026-10-16
+406,606,10,Hypertension,Lifestyle advice and medication,2026-08-07
+407,842,43,Type 2 diabetes,Medication review,2026-10-06
+408,1137,45,Fracture,Immobilisation,2026-07-04
+409,310,7,Fracture,Immobilisation,2026-01-02
+410,1052,41,Migraine,Symptom management,2026-11-25
+411,1010,39,Migraine,Symptom management,2025-12-29
+412,201,48,Migraine,Symptom management,2026-01-31
+413,303,41,Asthma,Inhaler therapy,2026-08-15
+414,174,43,Fracture,Immobilisation,2026-02-11
+415,779,17,Migraine,Symptom management,2026-08-25
+416,1147,22,Type 2 diabetes,Medication review,2026-08-15
+417,577,30,Type 2 diabetes,Medication review,2026-09-11
+418,118,24,Fracture,Immobilisation,2026-03-18
+419,461,16,Type 2 diabetes,Medication review,2026-08-04
+420,72,52,Type 2 diabetes,Medication review,2025-12-27
+421,159,6,Type 2 diabetes,Medication review,2025-12-19
+422,1084,32,Fracture,Immobilisation,2026-05-22
+423,766,47,Hypertension,Lifestyle advice and medication,2026-08-01
+424,957,50,Fracture,Immobilisation,2026-05-30
+425,551,32,Migraine,Symptom management,2026-06-29
+426,823,38,Asthma,Inhaler therapy,2025-12-16
+427,688,13,Fracture,Immobilisation,2026-06-14
+428,895,24,Type 2 diabetes,Medication review,2026-03-02
+429,555,26,Asthma,Inhaler therapy,2026-06-01
+430,1030,25,Migraine,Symptom management,2026-11-13
+431,428,58,Asthma,Inhaler therapy,2026-07-25
+432,162,12,Type 2 diabetes,Medication review,2026-06-23
+433,758,2,Fracture,Immobilisation,2026-03-16
+434,1173,22,Hypertension,Lifestyle advice and medication,2026-02-02
+435,1041,6,Fracture,Immobilisation,2026-06-24
+436,818,39,Type 2 diabetes,Medication review,2026-10-03
+437,761,37,Fracture,Immobilisation,2026-06-03
+438,619,55,Asthma,Inhaler therapy,2026-05-01
+439,232,55,Type 2 diabetes,Medication review,2026-08-15
+440,929,56,Hypertension,Lifestyle advice and medication,2026-07-27
+441,491,24,Type 2 diabetes,Medication review,2026-02-17
+442,545,12,Hypertension,Lifestyle advice and medication,2026-06-01
+443,586,4,Hypertension,Lifestyle advice and medication,2026-01-08
+444,1116,38,Fracture,Immobilisation,2026-09-06
+445,323,27,Type 2 diabetes,Medication review,2026-10-17
+446,649,57,Fracture,Immobilisation,2026-07-10
+447,115,29,Type 2 diabetes,Medication review,2026-02-28
+448,451,43,Asthma,Inhaler therapy,2026-04-25
+449,214,59,Type 2 diabetes,Medication review,2026-01-01
+450,62,35,Hypertension,Lifestyle advice and medication,2026-01-19
+451,1016,34,Hypertension,Lifestyle advice and medication,2026-06-16
+452,291,60,Type 2 diabetes,Medication review,2026-10-15
+453,755,47,Hypertension,Lifestyle advice and medication,2026-03-09
+454,190,59,Asthma,Inhaler therapy,2026-03-05
+455,652,11,Fracture,Immobilisation,2026-08-30
+456,573,48,Fracture,Immobilisation,2026-09-16
+457,1036,52,Asthma,Inhaler therapy,2026-04-24
+458,547,55,Fracture,Immobilisation,2026-01-01
+459,100,8,Asthma,Inhaler therapy,2026-04-05
+460,336,56,Type 2 diabetes,Medication review,2026-01-18
+461,1084,27,Hypertension,Lifestyle advice and medication,2026-06-24
+462,456,58,Type 2 diabetes,Medication review,2026-05-02
+463,928,9,Asthma,Inhaler therapy,2026-02-23
+464,820,44,Asthma,Inhaler therapy,2026-07-03
+465,386,13,Asthma,Inhaler therapy,2026-04-20
+466,229,18,Hypertension,Lifestyle advice and medication,2026-11-14
+467,732,53,Hypertension,Lifestyle advice and medication,2026-09-28
+468,1100,5,Asthma,Inhaler therapy,2026-12-03
+469,667,42,Fracture,Immobilisation,2026-03-25
+470,75,2,Hypertension,Lifestyle advice and medication,2026-09-29
+471,365,47,Asthma,Inhaler therapy,2026-10-11
+472,634,12,Hypertension,Lifestyle advice and medication,2026-07-05
+473,400,8,Asthma,Inhaler therapy,2026-05-12
+474,617,15,Hypertension,Lifestyle advice and medication,2026-02-25
+475,446,49,Hypertension,Lifestyle advice and medication,2026-05-26
+476,178,32,Migraine,Symptom management,2026-09-22
+477,407,8,Hypertension,Lifestyle advice and medication,2026-09-05
+478,709,23,Asthma,Inhaler therapy,2025-12-17
+479,1062,50,Type 2 diabetes,Medication review,2026-05-29
+480,55,39,Type 2 diabetes,Medication review,2026-01-19
+481,1179,47,Type 2 diabetes,Medication review,2026-01-26
+482,505,23,Asthma,Inhaler therapy,2026-10-11
+483,722,53,Fracture,Immobilisation,2026-01-12
+484,481,10,Type 2 diabetes,Medication review,2026-09-20
+485,907,15,Type 2 diabetes,Medication review,2025-12-22
+486,390,58,Migraine,Symptom management,2026-03-23
+487,357,1,Migraine,Symptom management,2026-07-21
+488,971,45,Fracture,Immobilisation,2025-12-25
+489,726,15,Type 2 diabetes,Medication review,2026-10-10
+490,867,28,Type 2 diabetes,Medication review,2026-11-01
+491,717,3,Migraine,Symptom management,2026-04-19
+492,188,59,Asthma,Inhaler therapy,2026-11-20
+493,941,3,Migraine,Symptom management,2026-03-29
+494,797,39,Type 2 diabetes,Medication review,2026-04-05
+495,1036,52,Hypertension,Lifestyle advice and medication,2026-09-25
+496,781,3,Type 2 diabetes,Medication review,2026-10-26
+497,1007,8,Hypertension,Lifestyle advice and medication,2026-09-27
+498,205,23,Asthma,Inhaler therapy,2026-01-19
+499,456,58,Migraine,Symptom management,2026-03-05
+500,375,46,Migraine,Symptom management,2026-10-31
+501,891,60,Asthma,Inhaler therapy,2025-12-18
+502,1094,56,Fracture,Immobilisation,2026-08-05
+503,980,13,Asthma,Inhaler therapy,2026-07-02
+504,538,9,Asthma,Inhaler therapy,2026-10-02
+505,444,45,Type 2 diabetes,Medication review,2026-09-28
+506,331,59,Type 2 diabetes,Medication review,2025-12-16
+507,35,41,Migraine,Symptom management,2026-10-22
+508,599,17,Migraine,Symptom management,2026-09-28
+509,1148,43,Fracture,Immobilisation,2026-03-01
+510,378,12,Type 2 diabetes,Medication review,2026-06-17
+511,118,25,Asthma,Inhaler therapy,2026-09-13
+512,692,14,Migraine,Symptom management,2026-06-08
+513,798,16,Hypertension,Lifestyle advice and medication,2026-01-24
+514,502,5,Asthma,Inhaler therapy,2026-01-18
+515,1089,4,Hypertension,Lifestyle advice and medication,2026-07-29
+516,1008,18,Asthma,Inhaler therapy,2026-10-23
+517,13,32,Type 2 diabetes,Medication review,2026-01-07
+518,470,55,Fracture,Immobilisation,2026-03-04
+519,250,42,Fracture,Immobilisation,2026-03-03
+520,305,1,Fracture,Immobilisation,2026-01-12
+521,451,50,Hypertension,Lifestyle advice and medication,2026-06-01
+522,822,43,Type 2 diabetes,Medication review,2026-11-16
+523,588,43,Migraine,Symptom management,2026-05-25
+524,1170,54,Type 2 diabetes,Medication review,2026-04-17
+525,791,5,Fracture,Immobilisation,2026-07-08
+526,976,3,Fracture,Immobilisation,2026-06-13
+527,515,37,Fracture,Immobilisation,2026-11-08
+528,138,24,Type 2 diabetes,Medication review,2026-11-01
+529,549,5,Asthma,Inhaler therapy,2026-11-06
+530,701,22,Migraine,Symptom management,2026-05-10
+531,35,37,Fracture,Immobilisation,2026-01-06
+532,1181,47,Hypertension,Lifestyle advice and medication,2026-06-06
+533,434,38,Migraine,Symptom management,2026-07-04
+534,1121,32,Asthma,Inhaler therapy,2026-06-15
+535,124,31,Type 2 diabetes,Medication review,2026-12-15
+536,38,17,Type 2 diabetes,Medication review,2026-09-20
+537,325,43,Asthma,Inhaler therapy,2026-12-08
+538,1017,7,Hypertension,Lifestyle advice and medication,2026-10-07
+539,307,20,Hypertension,Lifestyle advice and medication,2026-11-08
+540,1171,16,Type 2 diabetes,Medication review,2026-05-09
+541,827,30,Migraine,Symptom management,2026-03-18
+542,930,26,Migraine,Symptom management,2026-11-27
+543,1072,31,Migraine,Symptom management,2026-08-27
+544,338,28,Hypertension,Lifestyle advice and medication,2026-04-08
+545,474,6,Asthma,Inhaler therapy,2026-02-10
+546,271,29,Type 2 diabetes,Medication review,2026-01-16
+547,58,30,Asthma,Inhaler therapy,2026-06-25
+548,1087,35,Migraine,Symptom management,2026-01-31
+549,1116,27,Asthma,Inhaler therapy,2026-06-18
+550,426,41,Type 2 diabetes,Medication review,2025-12-30
+551,633,13,Migraine,Symptom management,2026-10-17
+552,188,41,Migraine,Symptom management,2026-06-03
+553,633,13,Fracture,Immobilisation,2026-11-30
+554,1185,41,Migraine,Symptom management,2026-06-27
+555,478,8,Type 2 diabetes,Medication review,2026-10-02
+556,325,8,Hypertension,Lifestyle advice and medication,2026-02-18
+557,721,54,Hypertension,Lifestyle advice and medication,2026-12-03
+558,996,52,Fracture,Immobilisation,2026-06-05
+559,580,37,Fracture,Immobilisation,2026-01-22
+560,582,31,Asthma,Inhaler therapy,2026-12-12
+561,3,9,Hypertension,Lifestyle advice and medication,2026-05-14
+562,951,26,Migraine,Symptom management,2026-07-12
+563,1116,43,Fracture,Immobilisation,2026-05-07
+564,822,20,Asthma,Inhaler therapy,2026-02-25
+565,922,60,Asthma,Inhaler therapy,2026-07-10
+566,860,53,Hypertension,Lifestyle advice and medication,2026-09-03
+567,712,28,Asthma,Inhaler therapy,2025-12-27
+568,527,55,Hypertension,Lifestyle advice and medication,2026-06-29
+569,48,27,Hypertension,Lifestyle advice and medication,2026-08-12
+570,645,45,Fracture,Immobilisation,2026-08-25
+571,408,3,Asthma,Inhaler therapy,2026-02-17
+572,558,37,Asthma,Inhaler therapy,2026-05-11
+573,382,30,Migraine,Symptom management,2026-05-04
+574,226,57,Hypertension,Lifestyle advice and medication,2026-01-24
+575,734,9,Migraine,Symptom management,2026-02-27
+576,457,21,Asthma,Inhaler therapy,2026-09-01
+577,760,38,Hypertension,Lifestyle advice and medication,2026-04-21
+578,368,24,Hypertension,Lifestyle advice and medication,2026-06-19
+579,331,34,Hypertension,Lifestyle advice and medication,2026-09-24
+580,847,44,Asthma,Inhaler therapy,2026-09-01
+581,614,16,Asthma,Inhaler therapy,2026-11-05
+582,594,59,Fracture,Immobilisation,2026-03-22
+583,1147,54,Migraine,Symptom management,2026-02-27
+584,806,23,Fracture,Immobilisation,2026-07-24
+585,891,16,Asthma,Inhaler therapy,2026-07-16
+586,537,56,Fracture,Immobilisation,2026-07-19
+587,630,46,Type 2 diabetes,Medication review,2026-08-06
+588,626,40,Hypertension,Lifestyle advice and medication,2026-10-14
+589,1167,60,Asthma,Inhaler therapy,2026-02-10
+590,501,49,Migraine,Symptom management,2026-02-07
+591,530,18,Type 2 diabetes,Medication review,2026-02-22
+592,584,15,Asthma,Inhaler therapy,2026-02-24
+593,840,17,Fracture,Immobilisation,2026-12-07
+594,1150,11,Migraine,Symptom management,2026-10-02
+595,98,38,Type 2 diabetes,Medication review,2026-06-30
+596,861,9,Migraine,Symptom management,2026-02-09
+597,448,37,Asthma,Inhaler therapy,2026-01-07
+598,1070,38,Migraine,Symptom management,2026-07-30
+599,511,11,Hypertension,Lifestyle advice and medication,2026-10-23
+600,1170,29,Hypertension,Lifestyle advice and medication,2026-10-10
+601,355,8,Hypertension,Lifestyle advice and medication,2026-04-14
+602,981,21,Hypertension,Lifestyle advice and medication,2026-07-14
+603,713,13,Migraine,Symptom management,2026-07-22
+604,759,22,Asthma,Inhaler therapy,2026-04-18
+605,271,55,Migraine,Symptom management,2026-10-12
+606,501,1,Hypertension,Lifestyle advice and medication,2026-11-24
+607,570,37,Fracture,Immobilisation,2026-05-08
+608,782,60,Fracture,Immobilisation,2026-11-13
+609,458,37,Type 2 diabetes,Medication review,2026-11-18
+610,290,58,Hypertension,Lifestyle advice and medication,2026-06-16
+611,280,50,Hypertension,Lifestyle advice and medication,2026-10-18
+612,946,22,Type 2 diabetes,Medication review,2026-05-28
+613,1083,46,Fracture,Immobilisation,2026-02-14
+614,390,22,Asthma,Inhaler therapy,2026-02-20
+615,966,1,Fracture,Immobilisation,2026-03-06
+616,162,60,Asthma,Inhaler therapy,2026-02-25
+617,448,5,Migraine,Symptom management,2026-08-04
+618,1132,20,Fracture,Immobilisation,2026-09-10
+619,671,26,Fracture,Immobilisation,2026-05-31
+620,174,5,Type 2 diabetes,Medication review,2026-08-23
+621,1128,24,Migraine,Symptom management,2026-11-21
+622,608,57,Type 2 diabetes,Medication review,2026-09-13
+623,835,11,Type 2 diabetes,Medication review,2026-01-06
+624,69,55,Type 2 diabetes,Medication review,2026-08-10
+625,635,30,Type 2 diabetes,Medication review,2026-07-19
+626,543,27,Type 2 diabetes,Medication review,2026-08-31
+627,39,20,Hypertension,Lifestyle advice and medication,2026-08-19
+628,1187,27,Asthma,Inhaler therapy,2026-04-01
+629,1107,54,Asthma,Inhaler therapy,2026-12-01
+630,1131,51,Hypertension,Lifestyle advice and medication,2026-01-16
+631,289,37,Fracture,Immobilisation,2026-07-25
+632,1194,4,Asthma,Inhaler therapy,2026-09-28
+633,998,29,Hypertension,Lifestyle advice and medication,2026-07-22
+634,954,17,Hypertension,Lifestyle advice and medication,2026-09-10
+635,619,14,Hypertension,Lifestyle advice and medication,2026-07-05
+636,318,15,Hypertension,Lifestyle advice and medication,2026-03-16
+637,97,11,Fracture,Immobilisation,2026-09-24
+638,575,28,Migraine,Symptom management,2026-05-29
+639,372,29,Fracture,Immobilisation,2026-06-26
+640,408,13,Type 2 diabetes,Medication review,2026-10-08
+641,314,40,Migraine,Symptom management,2026-08-18
+642,280,2,Hypertension,Lifestyle advice and medication,2026-10-08
+643,822,37,Fracture,Immobilisation,2026-10-21
+644,419,57,Type 2 diabetes,Medication review,2026-12-10
+645,45,15,Type 2 diabetes,Medication review,2026-09-05
+646,837,30,Fracture,Immobilisation,2026-05-04
+647,252,43,Hypertension,Lifestyle advice and medication,2026-05-10
+648,748,60,Asthma,Inhaler therapy,2026-12-10
+649,875,10,Asthma,Inhaler therapy,2026-04-15
+650,712,49,Migraine,Symptom management,2026-07-07
+651,117,12,Type 2 diabetes,Medication review,2026-07-26
+652,432,4,Fracture,Immobilisation,2026-11-05
+653,473,48,Type 2 diabetes,Medication review,2026-02-21
+654,530,53,Migraine,Symptom management,2026-04-10
+655,482,2,Type 2 diabetes,Medication review,2026-08-27
+656,270,3,Fracture,Immobilisation,2026-10-11
+657,607,30,Migraine,Symptom management,2026-11-11
+658,34,6,Migraine,Symptom management,2026-04-27
+659,335,43,Type 2 diabetes,Medication review,2026-10-09
+660,107,57,Fracture,Immobilisation,2026-06-07
+661,900,53,Hypertension,Lifestyle advice and medication,2026-05-18
+662,1120,30,Fracture,Immobilisation,2026-10-24
+663,1015,21,Asthma,Inhaler therapy,2026-08-04
+664,217,40,Asthma,Inhaler therapy,2026-02-11
+665,541,4,Type 2 diabetes,Medication review,2026-06-01
+666,1110,15,Fracture,Immobilisation,2026-03-16
+667,316,51,Asthma,Inhaler therapy,2026-01-03
+668,304,22,Asthma,Inhaler therapy,2026-04-01
+669,369,10,Hypertension,Lifestyle advice and medication,2026-07-06
+670,83,52,Migraine,Symptom management,2026-02-19
+671,790,26,Fracture,Immobilisation,2026-03-17
+672,522,59,Fracture,Immobilisation,2026-03-31
+673,507,32,Type 2 diabetes,Medication review,2026-08-10
+674,925,37,Type 2 diabetes,Medication review,2026-11-06
+675,205,9,Type 2 diabetes,Medication review,2026-11-02
+676,97,8,Hypertension,Lifestyle advice and medication,2026-03-19
+677,1052,3,Asthma,Inhaler therapy,2026-08-17
+678,1133,27,Fracture,Immobilisation,2026-02-04
+679,152,30,Hypertension,Lifestyle advice and medication,2026-11-20
+680,597,45,Asthma,Inhaler therapy,2026-11-27
+681,310,23,Type 2 diabetes,Medication review,2026-10-23
+682,516,45,Migraine,Symptom management,2026-06-17
+683,652,48,Type 2 diabetes,Medication review,2026-10-20
+684,209,12,Asthma,Inhaler therapy,2026-09-17
+685,1009,25,Type 2 diabetes,Medication review,2026-08-07
+686,452,36,Type 2 diabetes,Medication review,2026-04-27
+687,335,2,Type 2 diabetes,Medication review,2026-06-14
+688,307,10,Fracture,Immobilisation,2026-10-19
+689,361,25,Asthma,Inhaler therapy,2026-01-02
+690,534,38,Fracture,Immobilisation,2026-01-19
+691,394,59,Asthma,Inhaler therapy,2026-09-07
+692,1106,53,Hypertension,Lifestyle advice and medication,2026-09-06
+693,594,19,Type 2 diabetes,Medication review,2026-07-14
+694,38,20,Asthma,Inhaler therapy,2026-04-02
+695,1023,33,Migraine,Symptom management,2026-02-12
+696,678,1,Migraine,Symptom management,2026-07-30
+697,43,52,Asthma,Inhaler therapy,2026-09-21
+698,767,40,Hypertension,Lifestyle advice and medication,2025-12-31
+699,1040,44,Asthma,Inhaler therapy,2026-06-20
+700,642,13,Hypertension,Lifestyle advice and medication,2025-12-31
+701,1018,17,Asthma,Inhaler therapy,2026-01-30
+702,814,28,Type 2 diabetes,Medication review,2026-01-25
+703,328,57,Type 2 diabetes,Medication review,2026-02-12
+704,849,15,Fracture,Immobilisation,2026-07-31
+705,927,59,Type 2 diabetes,Medication review,2026-04-05
+706,654,51,Asthma,Inhaler therapy,2026-09-19
+707,735,37,Type 2 diabetes,Medication review,2026-09-28
+708,857,6,Hypertension,Lifestyle advice and medication,2026-05-25
+709,1112,6,Fracture,Immobilisation,2026-10-04
+710,275,2,Migraine,Symptom management,2026-01-15
+711,1173,47,Fracture,Immobilisation,2026-09-26
+712,586,8,Type 2 diabetes,Medication review,2026-11-09
+713,841,14,Fracture,Immobilisation,2026-11-24
+714,651,21,Type 2 diabetes,Medication review,2026-01-09
+715,824,15,Migraine,Symptom management,2026-05-06
+716,949,43,Type 2 diabetes,Medication review,2026-09-28
+717,353,53,Asthma,Inhaler therapy,2026-01-31
+718,369,3,Fracture,Immobilisation,2026-05-09
+719,156,22,Asthma,Inhaler therapy,2026-01-10
+720,1054,2,Fracture,Immobilisation,2026-01-19
+721,696,7,Migraine,Symptom management,2026-09-07
+722,220,15,Type 2 diabetes,Medication review,2026-01-14
+723,83,3,Migraine,Symptom management,2026-07-29
+724,1095,55,Migraine,Symptom management,2026-08-23
+725,132,53,Type 2 diabetes,Medication review,2026-01-21
+726,363,55,Hypertension,Lifestyle advice and medication,2026-09-29
+727,355,51,Hypertension,Lifestyle advice and medication,2026-11-06
+728,607,33,Fracture,Immobilisation,2026-01-10
+729,763,35,Hypertension,Lifestyle advice and medication,2026-09-28
+730,1113,27,Asthma,Inhaler therapy,2026-03-16
+731,823,20,Asthma,Inhaler therapy,2026-12-11
+732,1194,8,Hypertension,Lifestyle advice and medication,2026-03-19
+733,537,36,Fracture,Immobilisation,2026-03-15
+734,798,20,Hypertension,Lifestyle advice and medication,2026-07-12
+735,2,3,Type 2 diabetes,Medication review,2026-05-31
+736,1168,60,Type 2 diabetes,Medication review,2026-04-02
+737,906,41,Asthma,Inhaler therapy,2026-03-22
+738,501,54,Asthma,Inhaler therapy,2026-07-08
+739,671,50,Migraine,Symptom management,2026-05-31
+740,578,56,Asthma,Inhaler therapy,2026-05-25
+741,244,39,Fracture,Immobilisation,2026-05-07
+742,446,19,Type 2 diabetes,Medication review,2026-01-12
+743,229,40,Type 2 diabetes,Medication review,2026-10-04
+744,297,12,Asthma,Inhaler therapy,2026-11-07
+745,375,2,Type 2 diabetes,Medication review,2026-07-12
+746,94,19,Hypertension,Lifestyle advice and medication,2026-09-23
+747,519,35,Migraine,Symptom management,2026-08-26
+748,577,47,Hypertension,Lifestyle advice and medication,2026-04-11
+749,1164,50,Migraine,Symptom management,2025-12-22
+750,185,31,Hypertension,Lifestyle advice and medication,2026-02-04
+751,315,53,Asthma,Inhaler therapy,2026-05-21
+752,569,37,Migraine,Symptom management,2025-12-27
+753,198,42,Migraine,Symptom management,2026-09-24
+754,408,8,Migraine,Symptom management,2026-03-09
+755,117,15,Hypertension,Lifestyle advice and medication,2026-05-08
+756,840,2,Asthma,Inhaler therapy,2025-12-28
+757,5,4,Type 2 diabetes,Medication review,2026-12-13
+758,403,48,Fracture,Immobilisation,2026-09-24
+759,690,13,Migraine,Symptom management,2026-03-12
+760,387,56,Asthma,Inhaler therapy,2026-10-27
+761,659,41,Hypertension,Lifestyle advice and medication,2026-11-22
+762,368,18,Fracture,Immobilisation,2026-08-12
+763,482,36,Migraine,Symptom management,2025-12-17
+764,728,36,Hypertension,Lifestyle advice and medication,2025-12-28
+765,856,54,Type 2 diabetes,Medication review,2026-02-03
+766,1157,50,Type 2 diabetes,Medication review,2026-02-05
+767,123,29,Hypertension,Lifestyle advice and medication,2026-05-26
+768,886,11,Migraine,Symptom management,2026-04-25
+769,500,55,Asthma,Inhaler therapy,2026-08-21
+770,1139,57,Type 2 diabetes,Medication review,2026-09-01
+771,790,44,Migraine,Symptom management,2026-09-02
+772,991,27,Type 2 diabetes,Medication review,2026-11-03
+773,689,41,Migraine,Symptom management,2026-10-18
+774,825,12,Migraine,Symptom management,2026-05-26
+775,215,16,Asthma,Inhaler therapy,2026-05-07
+776,625,50,Migraine,Symptom management,2026-10-21
+777,153,13,Hypertension,Lifestyle advice and medication,2026-09-27
+778,322,13,Migraine,Symptom management,2026-08-22
+779,313,7,Migraine,Symptom management,2026-01-05
+780,1041,47,Migraine,Symptom management,2026-08-23
+781,383,30,Fracture,Immobilisation,2026-02-11
+782,1083,31,Hypertension,Lifestyle advice and medication,2026-07-02
+783,832,58,Hypertension,Lifestyle advice and medication,2026-04-13
+784,790,7,Asthma,Inhaler therapy,2026-01-16
+785,866,49,Hypertension,Lifestyle advice and medication,2026-01-27
+786,1192,11,Fracture,Immobilisation,2026-12-12
+787,1071,7,Migraine,Symptom management,2026-01-15
+788,507,50,Fracture,Immobilisation,2026-11-07
+789,261,30,Migraine,Symptom management,2026-02-08
+790,840,8,Asthma,Inhaler therapy,2026-04-24
+791,227,23,Migraine,Symptom management,2026-02-15
+792,1187,55,Asthma,Inhaler therapy,2026-03-17
+793,1109,45,Type 2 diabetes,Medication review,2026-07-15
+794,1019,12,Fracture,Immobilisation,2026-01-04
+795,309,45,Hypertension,Lifestyle advice and medication,2026-05-29
+796,755,45,Asthma,Inhaler therapy,2026-05-25
+797,788,49,Migraine,Symptom management,2026-09-19
+798,725,37,Migraine,Symptom management,2026-10-28
+799,663,29,Type 2 diabetes,Medication review,2026-09-02
+800,1039,38,Fracture,Immobilisation,2026-03-01
+801,704,21,Type 2 diabetes,Medication review,2026-08-23
+802,559,43,Migraine,Symptom management,2026-05-07
+803,911,48,Hypertension,Lifestyle advice and medication,2026-07-16
+804,1187,56,Type 2 diabetes,Medication review,2026-02-07
+805,912,18,Hypertension,Lifestyle advice and medication,2026-01-28
+806,293,49,Asthma,Inhaler therapy,2026-02-02
+807,867,38,Asthma,Inhaler therapy,2026-07-13
+808,897,37,Hypertension,Lifestyle advice and medication,2026-02-02
+809,993,2,Asthma,Inhaler therapy,2026-03-03
+810,1134,51,Hypertension,Lifestyle advice and medication,2026-02-14
+811,629,44,Asthma,Inhaler therapy,2026-01-01
+812,523,36,Asthma,Inhaler therapy,2026-06-18
+813,1170,19,Migraine,Symptom management,2026-05-22
+814,155,33,Fracture,Immobilisation,2026-09-07
+815,1033,55,Migraine,Symptom management,2026-07-14
+816,842,30,Hypertension,Lifestyle advice and medication,2026-08-13
+817,939,34,Fracture,Immobilisation,2026-01-27
+818,423,26,Fracture,Immobilisation,2026-02-21
+819,1093,7,Migraine,Symptom management,2026-06-04
+820,1197,35,Fracture,Immobilisation,2026-12-01
+821,594,21,Fracture,Immobilisation,2026-12-10
+822,342,43,Migraine,Symptom management,2026-01-22
+823,808,57,Migraine,Symptom management,2026-12-10
+824,351,8,Fracture,Immobilisation,2026-11-29
+825,817,9,Type 2 diabetes,Medication review,2026-04-25
+826,813,26,Hypertension,Lifestyle advice and medication,2026-07-20
+827,126,2,Migraine,Symptom management,2026-03-12
+828,555,35,Type 2 diabetes,Medication review,2026-08-08
+829,1066,7,Fracture,Immobilisation,2026-08-24
+830,1140,57,Hypertension,Lifestyle advice and medication,2026-03-14
+831,1138,13,Migraine,Symptom management,2026-01-09
+832,676,31,Hypertension,Lifestyle advice and medication,2026-07-12
+833,1129,16,Migraine,Symptom management,2026-02-02
+834,971,17,Migraine,Symptom management,2026-10-22
+835,712,27,Migraine,Symptom management,2026-08-16
+836,306,60,Hypertension,Lifestyle advice and medication,2026-05-01
+837,27,4,Fracture,Immobilisation,2026-12-15
+838,95,44,Type 2 diabetes,Medication review,2026-06-22
+839,826,7,Asthma,Inhaler therapy,2026-02-15
+840,729,42,Migraine,Symptom management,2026-09-02
+841,733,25,Hypertension,Lifestyle advice and medication,2026-07-19
+842,1143,17,Hypertension,Lifestyle advice and medication,2026-03-01
+843,898,35,Type 2 diabetes,Medication review,2026-01-09
+844,885,29,Fracture,Immobilisation,2026-02-27
+845,1030,49,Hypertension,Lifestyle advice and medication,2026-04-14
+846,243,34,Hypertension,Lifestyle advice and medication,2026-04-18
+847,849,57,Type 2 diabetes,Medication review,2026-01-20
+848,64,8,Hypertension,Lifestyle advice and medication,2026-01-26
+849,876,24,Type 2 diabetes,Medication review,2025-12-28
+850,98,15,Hypertension,Lifestyle advice and medication,2026-07-30
+851,621,17,Fracture,Immobilisation,2026-10-09
+852,89,26,Migraine,Symptom management,2026-04-12
+853,703,28,Fracture,Immobilisation,2026-03-04
+854,767,11,Asthma,Inhaler therapy,2026-07-14
+855,774,10,Hypertension,Lifestyle advice and medication,2026-10-12
+856,663,59,Hypertension,Lifestyle advice and medication,2026-06-22
+857,894,56,Migraine,Symptom management,2026-04-15
+858,646,60,Type 2 diabetes,Medication review,2026-05-12
+859,378,55,Type 2 diabetes,Medication review,2026-09-14
+860,17,22,Hypertension,Lifestyle advice and medication,2026-08-17
+861,604,29,Type 2 diabetes,Medication review,2026-11-30
+862,1022,20,Fracture,Immobilisation,2026-04-14
+863,622,35,Asthma,Inhaler therapy,2026-07-21
+864,763,39,Fracture,Immobilisation,2026-08-23
+865,896,21,Migraine,Symptom management,2026-09-19
+866,475,35,Hypertension,Lifestyle advice and medication,2026-08-22
+867,13,32,Fracture,Immobilisation,2026-11-04
+868,589,22,Type 2 diabetes,Medication review,2026-06-20
+869,209,11,Type 2 diabetes,Medication review,2025-12-21
+870,116,1,Migraine,Symptom management,2026-08-10
+871,262,43,Asthma,Inhaler therapy,2026-09-12
+872,140,60,Hypertension,Lifestyle advice and medication,2026-04-18
+873,294,41,Type 2 diabetes,Medication review,2026-04-22
+874,322,28,Asthma,Inhaler therapy,2026-07-30
+875,1118,47,Migraine,Symptom management,2026-08-11
+876,710,36,Migraine,Symptom management,2026-07-04
+877,1135,21,Fracture,Immobilisation,2026-09-19
+878,1197,43,Type 2 diabetes,Medication review,2026-07-12
+879,710,9,Type 2 diabetes,Medication review,2025-12-16
+880,208,26,Fracture,Immobilisation,2026-10-17
+881,672,32,Migraine,Symptom management,2026-06-10
+882,173,29,Migraine,Symptom management,2026-11-11
+883,689,59,Hypertension,Lifestyle advice and medication,2026-11-19
+884,97,24,Migraine,Symptom management,2026-07-11
+885,190,17,Migraine,Symptom management,2026-04-30
+886,630,18,Asthma,Inhaler therapy,2026-04-18
+887,750,41,Type 2 diabetes,Medication review,2026-08-28
+888,290,20,Fracture,Immobilisation,2026-05-05
+889,606,8,Migraine,Symptom management,2026-04-23
+890,730,38,Hypertension,Lifestyle advice and medication,2026-07-15
+891,941,13,Migraine,Symptom management,2026-08-04
+892,417,3,Fracture,Immobilisation,2026-06-28
+893,1001,33,Type 2 diabetes,Medication review,2026-03-17
+894,456,13,Hypertension,Lifestyle advice and medication,2026-10-13
+895,446,27,Migraine,Symptom management,2026-11-03
+896,412,16,Hypertension,Lifestyle advice and medication,2026-01-20
+897,374,28,Migraine,Symptom management,2026-11-26
+898,972,33,Migraine,Symptom management,2026-03-17
+899,1141,5,Type 2 diabetes,Medication review,2026-06-18
+900,983,35,Type 2 diabetes,Medication review,2026-04-16
+901,20,19,Type 2 diabetes,Medication review,2026-03-06
+902,377,21,Asthma,Inhaler therapy,2025-12-30
+903,642,12,Hypertension,Lifestyle advice and medication,2026-10-14
+904,627,27,Asthma,Inhaler therapy,2026-07-01
+905,671,47,Type 2 diabetes,Medication review,2026-08-22
+906,1049,4,Asthma,Inhaler therapy,2026-10-25
+907,1157,56,Migraine,Symptom management,2026-10-22
+908,871,44,Fracture,Immobilisation,2026-04-15
+909,600,18,Type 2 diabetes,Medication review,2026-06-03
+910,180,48,Asthma,Inhaler therapy,2026-04-14
+911,776,60,Asthma,Inhaler therapy,2026-09-23
+912,815,38,Migraine,Symptom management,2026-11-12
+913,460,14,Fracture,Immobilisation,2026-05-27
+914,1179,17,Type 2 diabetes,Medication review,2026-06-06
+915,537,58,Asthma,Inhaler therapy,2026-06-24
+916,1178,38,Hypertension,Lifestyle advice and medication,2026-12-01
+917,230,4,Hypertension,Lifestyle advice and medication,2026-03-18
+918,1135,22,Migraine,Symptom management,2026-04-14
+919,1183,2,Type 2 diabetes,Medication review,2026-03-18
+920,698,11,Type 2 diabetes,Medication review,2026-10-28
+921,1107,39,Hypertension,Lifestyle advice and medication,2026-05-20
+922,595,58,Migraine,Symptom management,2026-07-21
+923,604,25,Type 2 diabetes,Medication review,2026-07-27
+924,1059,20,Migraine,Symptom management,2026-02-01
+925,938,38,Migraine,Symptom management,2026-06-09
+926,350,36,Asthma,Inhaler therapy,2026-06-09
+927,673,41,Asthma,Inhaler therapy,2025-12-17
+928,714,49,Migraine,Symptom management,2026-03-24
+929,1062,48,Type 2 diabetes,Medication review,2026-10-20
+930,106,12,Migraine,Symptom management,2026-10-03
+931,904,48,Hypertension,Lifestyle advice and medication,2026-02-20
+932,1104,39,Asthma,Inhaler therapy,2026-01-11
+933,282,20,Hypertension,Lifestyle advice and medication,2026-03-20
+934,385,41,Migraine,Symptom management,2026-02-07
+935,168,30,Asthma,Inhaler therapy,2026-12-08
+936,1190,34,Fracture,Immobilisation,2026-07-15
+937,674,52,Fracture,Immobilisation,2026-10-26
+938,423,28,Fracture,Immobilisation,2026-04-05
+939,1072,26,Type 2 diabetes,Medication review,2026-03-23
+940,170,12,Hypertension,Lifestyle advice and medication,2026-08-26
+941,430,34,Hypertension,Lifestyle advice and medication,2026-04-02
+942,890,55,Fracture,Immobilisation,2026-03-16
+943,168,37,Hypertension,Lifestyle advice and medication,2026-08-12
+944,1007,54,Migraine,Symptom management,2026-03-15
+945,564,59,Hypertension,Lifestyle advice and medication,2026-06-26
+946,24,57,Migraine,Symptom management,2026-12-04
+947,1174,41,Migraine,Symptom management,2026-09-21
+948,912,30,Hypertension,Lifestyle advice and medication,2026-02-23
+949,759,21,Hypertension,Lifestyle advice and medication,2026-10-01
+950,871,60,Migraine,Symptom management,2026-05-13
+951,426,15,Migraine,Symptom management,2026-06-07
+952,642,48,Hypertension,Lifestyle advice and medication,2026-04-01
+953,43,49,Migraine,Symptom management,2026-04-22
+954,653,13,Hypertension,Lifestyle advice and medication,2026-10-12
+955,41,48,Asthma,Inhaler therapy,2026-10-14
+956,1179,16,Hypertension,Lifestyle advice and medication,2026-02-19
+957,22,16,Hypertension,Lifestyle advice and medication,2026-03-18
+958,1175,31,Type 2 diabetes,Medication review,2026-07-11
+959,646,23,Type 2 diabetes,Medication review,2026-10-14
+960,874,3,Type 2 diabetes,Medication review,2026-02-25
+961,1088,21,Hypertension,Lifestyle advice and medication,2026-03-17
+962,1029,46,Hypertension,Lifestyle advice and medication,2026-10-14
+963,581,21,Hypertension,Lifestyle advice and medication,2026-11-14
+964,614,14,Type 2 diabetes,Medication review,2026-04-23
+965,821,5,Type 2 diabetes,Medication review,2026-06-23
+966,1017,14,Migraine,Symptom management,2026-06-04
+967,287,59,Asthma,Inhaler therapy,2026-05-04
+968,445,45,Hypertension,Lifestyle advice and medication,2026-06-20
+969,822,37,Migraine,Symptom management,2026-08-12
+970,724,16,Type 2 diabetes,Medication review,2026-02-02
+971,15,41,Hypertension,Lifestyle advice and medication,2026-06-28
+972,659,56,Migraine,Symptom management,2026-05-09
+973,752,41,Hypertension,Lifestyle advice and medication,2026-07-19
+974,505,6,Asthma,Inhaler therapy,2026-01-16
+975,791,53,Fracture,Immobilisation,2026-06-06
+976,1198,32,Type 2 diabetes,Medication review,2026-02-28
+977,732,23,Type 2 diabetes,Medication review,2026-10-17
+978,778,19,Hypertension,Lifestyle advice and medication,2026-08-11
+979,88,43,Asthma,Inhaler therapy,2026-10-08
+980,492,31,Migraine,Symptom management,2026-04-11
+981,936,2,Type 2 diabetes,Medication review,2026-09-25
+982,864,50,Migraine,Symptom management,2026-01-17
+983,840,1,Asthma,Inhaler therapy,2026-06-23
+984,605,12,Type 2 diabetes,Medication review,2026-03-24
+985,774,52,Hypertension,Lifestyle advice and medication,2026-08-07
+986,141,53,Fracture,Immobilisation,2025-12-20
+987,157,3,Asthma,Inhaler therapy,2026-10-23
+988,946,21,Migraine,Symptom management,2026-01-25
+989,686,35,Type 2 diabetes,Medication review,2026-01-24
+990,839,54,Fracture,Immobilisation,2026-08-02
+991,765,8,Hypertension,Lifestyle advice and medication,2026-11-26
+992,1148,35,Type 2 diabetes,Medication review,2026-12-15
+993,1005,14,Type 2 diabetes,Medication review,2026-12-11
+994,293,32,Fracture,Immobilisation,2026-05-15
+995,865,9,Type 2 diabetes,Medication review,2026-03-30
+996,540,41,Hypertension,Lifestyle advice and medication,2026-08-05
+997,929,8,Fracture,Immobilisation,2026-03-20
+998,471,38,Migraine,Symptom management,2026-07-06
+999,45,37,Type 2 diabetes,Medication review,2026-05-19
+1000,92,27,Migraine,Symptom management,2026-04-06
+1001,533,45,Asthma,Inhaler therapy,2026-01-12
+1002,8,37,Migraine,Symptom management,2026-09-18
+1003,1036,35,Type 2 diabetes,Medication review,2026-07-26
+1004,1043,30,Migraine,Symptom management,2026-07-30
+1005,719,8,Fracture,Immobilisation,2025-12-19
+1006,674,35,Type 2 diabetes,Medication review,2026-04-27
+1007,1006,8,Type 2 diabetes,Medication review,2026-04-27
+1008,403,2,Fracture,Immobilisation,2026-01-21
+1009,1133,36,Asthma,Inhaler therapy,2026-10-15
+1010,786,54,Hypertension,Lifestyle advice and medication,2026-07-30
+1011,416,20,Hypertension,Lifestyle advice and medication,2026-08-31
+1012,1032,49,Migraine,Symptom management,2026-03-23
+1013,1039,32,Hypertension,Lifestyle advice and medication,2026-09-01
+1014,963,29,Migraine,Symptom management,2026-01-16
+1015,1049,15,Fracture,Immobilisation,2026-08-18
+1016,829,19,Type 2 diabetes,Medication review,2026-04-16
+1017,29,54,Asthma,Inhaler therapy,2026-08-09
+1018,477,46,Hypertension,Lifestyle advice and medication,2026-12-11
+1019,26,40,Migraine,Symptom management,2026-10-19
+1020,396,33,Fracture,Immobilisation,2026-01-23
+1021,48,12,Asthma,Inhaler therapy,2026-03-11
+1022,811,9,Type 2 diabetes,Medication review,2026-06-20
+1023,342,3,Fracture,Immobilisation,2026-08-03
+1024,349,56,Hypertension,Lifestyle advice and medication,2026-08-18
+1025,72,47,Hypertension,Lifestyle advice and medication,2026-01-15
+1026,923,30,Fracture,Immobilisation,2026-10-08
+1027,550,49,Hypertension,Lifestyle advice and medication,2026-07-25
+1028,41,4,Hypertension,Lifestyle advice and medication,2025-12-18
+1029,558,7,Asthma,Inhaler therapy,2026-03-01
+1030,327,18,Type 2 diabetes,Medication review,2026-06-08
+1031,1129,42,Type 2 diabetes,Medication review,2026-11-07
+1032,989,46,Hypertension,Lifestyle advice and medication,2026-02-03
+1033,203,41,Fracture,Immobilisation,2026-10-03
+1034,568,35,Type 2 diabetes,Medication review,2026-04-21
+1035,1143,31,Hypertension,Lifestyle advice and medication,2026-09-29
+1036,524,56,Asthma,Inhaler therapy,2026-02-24
+1037,420,12,Asthma,Inhaler therapy,2026-09-16
+1038,161,32,Fracture,Immobilisation,2026-07-16
+1039,380,19,Type 2 diabetes,Medication review,2026-12-08
+1040,439,12,Fracture,Immobilisation,2026-05-15
+1041,221,35,Hypertension,Lifestyle advice and medication,2026-01-31
+1042,73,13,Hypertension,Lifestyle advice and medication,2026-07-12
+1043,1077,28,Asthma,Inhaler therapy,2026-10-26
+1044,441,4,Asthma,Inhaler therapy,2026-04-16
+1045,306,35,Hypertension,Lifestyle advice and medication,2026-05-25
+1046,348,4,Asthma,Inhaler therapy,2026-09-29
+1047,66,39,Hypertension,Lifestyle advice and medication,2026-06-27
+1048,801,58,Type 2 diabetes,Medication review,2026-05-17
+1049,144,37,Type 2 diabetes,Medication review,2026-06-14
+1050,839,35,Type 2 diabetes,Medication review,2026-02-20
+1051,21,22,Hypertension,Lifestyle advice and medication,2026-04-21
+1052,642,2,Asthma,Inhaler therapy,2026-11-15
+1053,1014,16,Hypertension,Lifestyle advice and medication,2026-10-07
+1054,1154,1,Fracture,Immobilisation,2026-12-02
+1055,443,40,Asthma,Inhaler therapy,2026-04-23
+1056,389,49,Hypertension,Lifestyle advice and medication,2026-11-28
+1057,352,11,Asthma,Inhaler therapy,2026-10-29
+1058,419,35,Hypertension,Lifestyle advice and medication,2026-06-04
+1059,85,48,Migraine,Symptom management,2026-03-30
+1060,155,42,Asthma,Inhaler therapy,2026-05-30
+1061,292,12,Asthma,Inhaler therapy,2026-10-15
+1062,520,21,Hypertension,Lifestyle advice and medication,2025-12-17
+1063,835,51,Fracture,Immobilisation,2026-10-19
+1064,228,37,Asthma,Inhaler therapy,2026-09-21
+1065,141,31,Migraine,Symptom management,2026-12-12
+1066,526,20,Asthma,Inhaler therapy,2026-08-12
+1067,111,10,Asthma,Inhaler therapy,2026-08-22
+1068,601,55,Fracture,Immobilisation,2026-10-09
+1069,739,10,Type 2 diabetes,Medication review,2026-10-29
+1070,32,10,Asthma,Inhaler therapy,2026-06-23
+1071,440,59,Type 2 diabetes,Medication review,2026-02-18
+1072,169,10,Fracture,Immobilisation,2026-01-09
+1073,1195,18,Hypertension,Lifestyle advice and medication,2026-07-12
+1074,972,57,Asthma,Inhaler therapy,2026-09-14
+1075,47,14,Asthma,Inhaler therapy,2026-01-04
+1076,862,42,Type 2 diabetes,Medication review,2026-01-29
+1077,647,7,Fracture,Immobilisation,2026-08-22
+1078,964,27,Type 2 diabetes,Medication review,2026-11-05
+1079,615,47,Asthma,Inhaler therapy,2026-03-05
+1080,275,18,Hypertension,Lifestyle advice and medication,2026-06-22
+1081,1197,35,Fracture,Immobilisation,2026-06-19
+1082,783,3,Hypertension,Lifestyle advice and medication,2026-10-09
+1083,218,37,Hypertension,Lifestyle advice and medication,2026-01-08
+1084,655,60,Hypertension,Lifestyle advice and medication,2026-03-16
+1085,187,11,Migraine,Symptom management,2026-05-09
+1086,829,49,Migraine,Symptom management,2025-12-21
+1087,1098,57,Fracture,Immobilisation,2026-05-18
+1088,981,36,Fracture,Immobilisation,2026-05-10
+1089,863,9,Migraine,Symptom management,2026-08-28
+1090,777,4,Asthma,Inhaler therapy,2026-12-11
+1091,1077,18,Migraine,Symptom management,2026-07-09
+1092,531,2,Asthma,Inhaler therapy,2026-03-29
+1093,898,53,Type 2 diabetes,Medication review,2026-01-13
+1094,182,37,Migraine,Symptom management,2026-10-20
+1095,67,32,Migraine,Symptom management,2026-07-19
+1096,1162,9,Migraine,Symptom management,2026-11-02
+1097,616,3,Asthma,Inhaler therapy,2026-11-20
+1098,1170,48,Asthma,Inhaler therapy,2026-03-20
+1099,805,39,Type 2 diabetes,Medication review,2026-01-29
+1100,405,51,Type 2 diabetes,Medication review,2026-07-02
+1101,571,35,Type 2 diabetes,Medication review,2026-07-31
+1102,896,18,Migraine,Symptom management,2026-04-30
+1103,1033,11,Hypertension,Lifestyle advice and medication,2026-10-16
+1104,1176,34,Type 2 diabetes,Medication review,2026-05-19
+1105,562,28,Fracture,Immobilisation,2026-09-11
+1106,20,11,Type 2 diabetes,Medication review,2026-11-12
+1107,409,48,Type 2 diabetes,Medication review,2026-04-08
+1108,30,23,Type 2 diabetes,Medication review,2026-06-30
+1109,427,49,Hypertension,Lifestyle advice and medication,2026-08-26
+1110,125,2,Hypertension,Lifestyle advice and medication,2026-12-06
+1111,1063,25,Migraine,Symptom management,2026-08-10
+1112,826,30,Fracture,Immobilisation,2026-08-15
+1113,228,40,Migraine,Symptom management,2026-12-13
+1114,1058,34,Hypertension,Lifestyle advice and medication,2026-02-26
+1115,185,8,Migraine,Symptom management,2026-08-08
+1116,832,52,Hypertension,Lifestyle advice and medication,2026-12-14
+1117,1188,55,Hypertension,Lifestyle advice and medication,2026-10-29
+1118,1163,49,Asthma,Inhaler therapy,2026-01-28
+1119,482,9,Type 2 diabetes,Medication review,2025-12-30
+1120,413,60,Asthma,Inhaler therapy,2026-04-26
+1121,1090,50,Migraine,Symptom management,2026-02-23
+1122,92,25,Asthma,Inhaler therapy,2026-12-11
+1123,690,20,Migraine,Symptom management,2026-03-12
+1124,1122,28,Hypertension,Lifestyle advice and medication,2026-04-14
+1125,796,16,Fracture,Immobilisation,2026-11-25
+1126,48,59,Hypertension,Lifestyle advice and medication,2026-02-13
+1127,1055,18,Migraine,Symptom management,2025-12-30
+1128,511,28,Type 2 diabetes,Medication review,2026-10-16
+1129,501,29,Hypertension,Lifestyle advice and medication,2026-11-03
+1130,1072,57,Hypertension,Lifestyle advice and medication,2026-11-02
+1131,190,43,Fracture,Immobilisation,2026-02-09
+1132,757,45,Migraine,Symptom management,2026-08-05
+1133,1027,10,Fracture,Immobilisation,2026-02-25
+1134,308,2,Fracture,Immobilisation,2026-09-10
+1135,25,5,Fracture,Immobilisation,2026-06-13
+1136,664,49,Type 2 diabetes,Medication review,2026-08-15
+1137,846,27,Fracture,Immobilisation,2026-11-30
+1138,659,25,Asthma,Inhaler therapy,2026-02-24
+1139,513,19,Migraine,Symptom management,2026-02-21
+1140,829,28,Fracture,Immobilisation,2026-05-03
+1141,110,7,Type 2 diabetes,Medication review,2026-11-16
+1142,283,18,Migraine,Symptom management,2026-01-20
+1143,286,46,Hypertension,Lifestyle advice and medication,2026-03-14
+1144,1039,10,Hypertension,Lifestyle advice and medication,2026-10-06
+1145,1052,29,Type 2 diabetes,Medication review,2026-02-13
+1146,3,10,Fracture,Immobilisation,2026-05-29
+1147,69,34,Type 2 diabetes,Medication review,2026-06-21
+1148,144,32,Migraine,Symptom management,2026-08-03
+1149,279,30,Fracture,Immobilisation,2026-08-21
+1150,395,27,Fracture,Immobilisation,2026-07-09
+1151,456,23,Type 2 diabetes,Medication review,2026-04-27
+1152,18,19,Hypertension,Lifestyle advice and medication,2026-11-01
+1153,194,50,Type 2 diabetes,Medication review,2026-03-04
+1154,1130,45,Type 2 diabetes,Medication review,2026-06-29
+1155,1125,8,Hypertension,Lifestyle advice and medication,2025-12-29
+1156,143,41,Asthma,Inhaler therapy,2026-09-16
+1157,709,37,Fracture,Immobilisation,2026-12-06
+1158,815,8,Fracture,Immobilisation,2026-11-29
+1159,952,39,Hypertension,Lifestyle advice and medication,2026-09-18
+1160,114,17,Type 2 diabetes,Medication review,2026-05-11
+1161,49,4,Asthma,Inhaler therapy,2026-11-02
+1162,1151,16,Type 2 diabetes,Medication review,2026-03-23
+1163,939,6,Type 2 diabetes,Medication review,2026-11-30
+1164,360,13,Hypertension,Lifestyle advice and medication,2026-10-11
+1165,875,5,Migraine,Symptom management,2026-06-19
+1166,257,2,Hypertension,Lifestyle advice and medication,2026-01-14
+1167,1091,46,Fracture,Immobilisation,2026-06-07
+1168,1020,48,Hypertension,Lifestyle advice and medication,2026-05-10
+1169,666,15,Asthma,Inhaler therapy,2026-08-05
+1170,782,47,Fracture,Immobilisation,2026-11-22
+1171,364,58,Fracture,Immobilisation,2026-10-03
+1172,859,15,Asthma,Inhaler therapy,2026-01-25
+1173,785,53,Fracture,Immobilisation,2026-12-03
+1174,181,22,Hypertension,Lifestyle advice and medication,2026-08-16
+1175,750,32,Hypertension,Lifestyle advice and medication,2026-01-29
+1176,634,32,Type 2 diabetes,Medication review,2026-09-30
+1177,482,23,Fracture,Immobilisation,2026-03-05
+1178,171,32,Asthma,Inhaler therapy,2026-05-20
+1179,347,11,Migraine,Symptom management,2026-07-06
+1180,259,53,Hypertension,Lifestyle advice and medication,2026-04-25
+1181,808,29,Type 2 diabetes,Medication review,2026-12-14
+1182,803,55,Migraine,Symptom management,2026-05-15
+1183,720,60,Asthma,Inhaler therapy,2025-12-23
+1184,313,55,Asthma,Inhaler therapy,2026-10-10
+1185,157,60,Fracture,Immobilisation,2026-01-31
+1186,838,55,Asthma,Inhaler therapy,2026-03-11
+1187,1046,55,Asthma,Inhaler therapy,2026-07-30
+1188,601,31,Migraine,Symptom management,2026-04-20
+1189,327,38,Hypertension,Lifestyle advice and medication,2026-11-15
+1190,741,1,Type 2 diabetes,Medication review,2026-11-27
+1191,223,52,Asthma,Inhaler therapy,2026-03-29
+1192,1026,37,Fracture,Immobilisation,2026-04-12
+1193,299,9,Fracture,Immobilisation,2026-08-17
+1194,557,52,Fracture,Immobilisation,2026-08-30
+1195,110,20,Fracture,Immobilisation,2026-05-15
+1196,1122,10,Asthma,Inhaler therapy,2026-10-20
+1197,178,22,Type 2 diabetes,Medication review,2026-01-23
+1198,518,39,Asthma,Inhaler therapy,2026-06-16
+1199,731,17,Type 2 diabetes,Medication review,2026-02-24
+1200,36,26,Type 2 diabetes,Medication review,2026-01-12

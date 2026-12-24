@@ -1,25 +1,20 @@
-import sys
-import os
+"""Export claims from the Django database as training data for the Spark job."""
 import csv
-
-# Add current directory (project root) to Python path
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'rcm_project.settings')
+import os
 
 import django
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "rcm_project.settings")
 django.setup()
 
-from medical_records.models import InsuranceClaim
+from medical_records.models import InsuranceClaim  # noqa: E402
 
-with open('insurance_claims.csv', mode='w', newline='') as file:
+with open("insurance_claims.csv", mode="w", newline="", encoding="utf-8") as file:
     writer = csv.writer(file)
-    writer.writerow(['claim_amount', 'patient_age', 'approved', 'provider'])
-
-    for claim in InsuranceClaim.objects.all():
-        writer.writerow([
-            float(claim.claim_amount),
-            claim.patient.age if claim.patient else 0,
-            1 if claim.approved else 0,
-            claim.provider
-        ])
+    writer.writerow(["claim_amount", "patient_age", "has_pre_auth", "hospital_type", "approved", "provider"])
+    count = 0
+    for claim in InsuranceClaim.objects.select_related("patient").order_by("id"):
+        writer.writerow([float(claim.claim_amount), claim.patient.age, int(claim.has_pre_auth),
+                         claim.hospital_type, int(claim.approved), claim.provider])
+        count += 1
+print(f"Exported {count} claims.")

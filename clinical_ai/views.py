@@ -1,0 +1,58 @@
+from functools import lru_cache
+from pathlib import Path
+
+from django.http import FileResponse, Http404
+from rest_framework.exceptions import ValidationError
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from .engine import Engine, load_patients, patient_facts
+
+DEMO = Path(__file__).resolve().parents[1] / "docs" / "demo"
+DEMO_FILES = {"index.html": "text/html", "engine.js": "text/javascript", "model.json": "application/json",
+              "patients.json": "application/json", "advanced.js": "text/javascript", "views.js": "text/javascript", "advanced.json": "application/json"}
+
+
+@lru_cache(maxsize=1)
+def service():
+    """Load the model and read every note once per process."""
+    engine = Engine.load()
+    return engine, [patient_facts(engine, p) for p in load_patients()]
+
+
+def required_text(request, field, limit):
+    value = request.data.get(field)
+    if not isinstance(value, str) or not value.strip():
+        raise ValidationError({field: "Enter some text."})
+    if len(value) > limit:
+        raise ValidationError({field: f"Use at most {limit} characters."})
+    return value
+
+
+class SearchView(APIView):
+    """POST {"question": "..."}. POST keeps clinical text out of URLs and access logs."""
+
+    def post(self, request):
+        engine, patients = service()
+        result = engine.search(required_text(request, "question", 300), patients)
+        found = result.pop("patients")
+        return Response({**result, "count": len(found), "patients": found[:25]})
+
+
+class NormalizeView(APIView):
+    """POST {"note": "..."} and get coded facts."""
+
+    def post(self, request):
+        engine, _ = service()
+        result = engine.read_note(required_text(request, "note", 5000))
+        for fact in result["facts"]:
+            concept = engine.concepts[fact["concept"]]
+            fact.update(label=concept.label, system=concept.system, code=concept.code)
+        return Response(result)
+
+
+def demo(request, name="index.html"):
+    """The browser app. It holds synthetic data only, so it needs no login."""
+    if name not in DEMO_FILES:
+        raise Http404
+    return FileResponse(open(DEMO / name, "rb"), content_type=DEMO_FILES[name])

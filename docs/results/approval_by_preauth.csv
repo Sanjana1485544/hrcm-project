@@ -1,0 +1,4 @@
+hospital_type,with_pre_auth_pct,without_pre_auth_pct
+Government,92.7,67.5
+Private,83.1,51.2
+Trust,88.5,67.4

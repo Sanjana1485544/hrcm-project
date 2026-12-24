@@ -1,118 +1,252 @@
-# hrcm-project
+# CareQuery: semantic search for messy clinical notes
 
+Ask about patients in everyday words. CareQuery matches the words to standard medical concepts, reads what each note really says, and shows why every patient matched. It also reads scanned lab reports, repairs broken data feeds, compares treatments fairly and survives crashes. It is built on a Healthcare Revenue Cycle Management (HRCM) system with Django, Kafka, Spark and Metabase.
 
-🏥 Healthcare Revenue Cycle Management (HRCM) System
-📌 Overview
+![Searching for a failing heart with swollen legs, not on aspirin](docs/images/carequery_ask.png)
 
-The Healthcare Revenue Cycle Management (HRCM) system is an end-to-end data-driven platform designed to manage and optimize the financial processes of healthcare providers.
+**Try it now:** `python -m http.server --directory docs/demo`, then open http://localhost:8000. It runs in the browser with no installs.
 
-This project integrates data engineering, real-time streaming, and machine learning to automate workflows such as patient management, billing, insurance claims, and payment tracking.
+All patients, notes, claims, insurers and lab feeds are synthetic. This is a learning project, not a medical tool.
 
-🚀 Key Features
-🧾 Patient & Appointment Management
-💳 Billing & Payment Processing
-📄 Insurance Claim Handling
-📊 Real-time Data Streaming with Kafka
-⚡ Big Data Processing using PySpark
-🤖 Machine Learning for Claim Prediction
-📈 Dashboard Visualization (Metabase / Power BI)
-🏗️ Tech Stack
+## What it does
 
+| View | What you can do |
+|---|---|
+| **Ask** | Search "failing heart, not on aspirin", then edit the rules it understood. It asks when it is unsure, and learns your answer straight away. |
+| **Notes** | Paste a messy note and get coded facts (ICD-10-CM, RxNorm, LOINC), converted units, denied symptoms, family history and hidden identifiers |
+| **Scans** | Tilt, blur or stain a lab report, then watch a CNN read it, hide identifiers and flag doubtful numbers. Select any character to see what the network saw. |
+| **Teach** | Answer the terms that confuse the model most, then retrain it in the browser |
+| **Treatments** | See an unfair comparison of two drugs point the wrong way, then correct it |
+| **Pipeline** | Crash a raw → clean → ready pipeline, restart it, and trace any value to its source |
+| **Feeds** | Damage a hospital lab feed and see whether the monitor finds the cause |
+| **Claims** | Change a claim and see its denial risk, the reasons, and what would lower it |
+| **Proof** | See every measured result, including the weak ones |
 
-Backend
-Django (REST APIs & Models)
-Python
-Data Engineering
-Apache Kafka (Real-time streaming)
-PySpark (Batch + Streaming processing)
-Machine Learning
-PySpark MLlib
-Models for:
-Insurance Claim Approval Prediction
-Anomaly Detection (planned/extendable)
-Database
-SQLite / PostgreSQL (Django ORM)
-Visualization
-Metabase / Power BI
+## How the search works
 
+```mermaid
+flowchart LR
+    A[Question or note] --> B[Split into phrases]
+    B --> C{Known name?}
+    C -- yes --> E[Concept]
+    C -- no --> D[Trained encoder: nearest concept]
+    D -- 0.75 or more --> E
+    D -- below 0.75 --> F[Ask a person] --> E
+    E --> G[Check denial, family history, units]
+    G --> H[Match patients on concepts, labs, age, sex]
+```
 
-📂 Project Architecture
-Django (Backend APIs + Models)
-        │
-        ├── Kafka Producers (Django Signals)
-        │
-Apache Kafka (Streaming Layer)
-        │
-        ├── PySpark Streaming Jobs
-        │         │
-        │         ├── Data Processing
-        │         ├── Feature Engineering
-        │         └── ML Predictions
-        │
-        └── Django DB (Storage)
-        
-Dashboard (Metabase / Power BI)
-🧠 Machine Learning Use Cases
-📌 Insurance Claim Approval Prediction
-Predict whether a claim will be approved or rejected
-📌 Anomaly Detection
-Detect unusual billing or patient activity
-📌 Future Scope
-Fraud detection
-Cost optimization models
-🗂️ Data Models
-Patient
-Appointment
-MedicalHistory
-InsuranceClaim
-MedicalProvider
-Billing
-Medication
-MedicalTest
-Payment
+The encoder is trained from scratch in NumPy (`clinical_ai/encoder.py`). It learns a 48-number vector for each word and letter pattern. Contrastive training pulls names of the same concept together and pushes other concepts apart. The model is 393 KB, small enough to run in a browser.
 
+## Measured results
 
-🔄 Data Pipeline Flow
-Data generated from Django models
-Kafka Producers send events (Patient, Billing, Appointment)
-Kafka streams data in real-time
-PySpark consumes and processes data
-Machine Learning models make predictions
-Processed data stored back into database
-Dashboards visualize insights
-⚙️ Setup Instructions
+The test names were kept out of training, lookup and threshold choice.
 
+| Match a new name to the right concept (177 names) | Correct |
+|---|---|
+| Edit distance | 69.5% |
+| Character TF-IDF | 85.3% |
+| **Trained encoder** | **89.8%** |
 
-1️⃣ Clone Repository
-git clone <your-repo-link>
-cd hrcm-project
+The encoder accepts 88% of new names by itself and is right on 97% of those.
 
-2️⃣ Backend Setup
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
+| Find patients (156 questions, 600 notes) | First 10 correct |
+|---|---|
+| Keyword search (BM25) | 44% |
+| **CareQuery** | **80%** |
+| CareQuery with one click of help | 84% |
 
-3️⃣ Kafka Setup
-# Start Zookeeper
-zookeeper-server-start.sh config/zookeeper.properties
+| Read a note | F1 score |
+|---|---|
+| Names it knows, with some typos | 0.997 |
+| Names it has never seen | 0.908 |
 
-# Start Kafka
-kafka-server-start.sh config/server.properties
-4️⃣ Run PySpark Jobs
-spark-submit streaming_job.py
-📊 Sample Data
-1000+ synthetic Indian-style records per model
-Generated using Django management scripts
-🎯 Project Highlights
-Real-world healthcare financial workflow simulation
-Integration of ML + Big Data + Web Backend
-Scalable architecture using Kafka + Spark
-Industry-relevant use case for data engineering roles
-🔮 Future Enhancements
-Real-time alert system
-Advanced fraud detection models
-Frontend dashboard (React.js optional)
-Cloud deployment (AWS/Azure)
-👩‍💻 Author
+- **Scans:** 96% to 97% of characters read correctly on three fonts the CNN never saw. Without straightening, tilted pages drop to 12%. Only 251 of 360 lab values were read correctly, but no wrong value passed without a warning. 335 of 360 identifiers were hidden.
+- **Teaching:** checking the 45 most confusing of 177 terms finds all 18 model mistakes; a random 45 would find about 5. Retraining lifts misspellings of taught terms from 89% to 99%, and barely changes terms nobody taught.
+- **Treatments:** the plain comparison points the wrong way in 200 of 200 simulated studies. After weighting, the average estimate is -10.2 points against a true -10.3, and the 95% range contains the truth in 187 of 200. With kidney disease and earlier admissions hidden, the method fails too.
+- **Pipeline:** 38 of 38 crashed and restarted runs match a run that never crashed. Saving the checkpoint separately gives 0 of 38.
+- **Monitor:** caught 60 of 60 for each of five sudden faults. One-day 20% shifts are harder: 35 of 60. A five-day check lifts slow 20% drifts caught from 51 to 84 of 100, with 9 false alarms in 1,200 healthy checks.
+- **Denials:** a tuned cut-off catches 76 of 97 denied claims, up from 46. The cost is that 162 of 375 claims go to review.
+
+### Limits
+
+The scan reader handles fixed-width print only, not handwriting. Hiding 335 of 360 identifiers is not good enough for real patient data. The notes follow a few sentence patterns, and one author wrote both the training names and the test names. The vocabulary has 59 concepts. On unseen lab names, only 75% of values were read correctly. Real notes would score lower.
+
+Run it yourself:
+
+```bash
+python -m clinical_ai.train         # train the encoder, write the notes
+python -m clinical_ai.scans         # train and test the scan reader (needs the listed fonts)
+python -m clinical_ai.evaluate      # measure everything
+python -m clinical_ai.export_demo   # refresh the browser app
+```
+
+![Turning a note into coded facts](docs/images/carequery_clean.png)
+
+![Breaking a lab feed](docs/images/carequery_break.png)
+
+### Comparing with transformers
+
+`python -m scripts.compare_transformers` tests the encoder against MiniLM and SapBERT on the same 177 names, with accuracy, speed and size. It downloads large models, so it runs from the Actions tab ("Run workflow"). No result is quoted here until it has run.
+
+![Reading a damaged scan](docs/images/carequery_scan.png)
+
+![Correcting an unfair treatment comparison](docs/images/carequery_treat.png)
+
+![A pipeline after a crash](docs/images/carequery_pipe.png)
+
+## Technologies
+
+| Area | Technology | Used for |
+|---|---|---|
+| Backend | Django, Django REST Framework, JWT | Database models, admin, API, login |
+| Databases | SQLite, PostgreSQL | Local use; the full setup |
+| Streaming | Apache Kafka | Carries an event when a record changes |
+| Big data | PySpark, Spark MLlib | Scores claim events as they arrive |
+| Data work | Python, NumPy, pandas, SQL | Synthetic data, analysis, reports |
+| Semantic search | NumPy | Encoder with contrastive training, from scratch |
+| Computer vision | NumPy, Pillow | Straightening, character grid, CNN from scratch |
+| Classic ML | scikit-learn | Claim denials, unusual bills, baselines |
+| Statistics | NumPy | Propensity weighting, Kaplan-Meier curves, bootstrap |
+| Interactive app | HTML, CSS, JavaScript, Canvas, SVG | Runs every model in the browser |
+| Dashboard | Metabase | Revenue reports |
+| Running and testing | Docker Compose, GitHub Actions, pytest, Playwright | Services, automatic tests, screenshots |
+
+## Revenue cycle results
+
+These images come from the seeded data (`python scripts/generate_outcomes.py` recreates them).
+
+### Revenue cycle overview
+
+![Revenue cycle overview](docs/images/analytics_overview.png)
+
+Drawn with matplotlib from the same SQL files that the Metabase dashboard uses.
+
+### Claim approval prediction
+
+![Claim model results](docs/images/claim_model.png)
+
+| Model | ROC AUC | Accuracy | F1 |
+|---|---|---|---|
+| Always predict "approved" | 0.500 | 74.1% | 0.851 |
+| **Logistic regression (used)** | **0.817** | **81.3%** | **0.881** |
+| Random forest | 0.800 | 79.2% | 0.868 |
+
+Trained on 1,125 claims and tested on 375 others. Approval outcomes are generated from a known rule plus chance, so these scores show that the model recovers that rule. They do not estimate accuracy on real claims. At the standard 50% cut-off it caught 46 of 97 denied claims, so CareQuery uses a tuned one.
+
+### Unusual bills
+
+![Flagged bills](docs/images/billing_anomalies.png)
+
+The generator inflated 19 of 1,500 bills on purpose. The Isolation Forest flagged 45 bills for review, including 15 of those 19.
+
+### Metabase and Django screenshots
+
+<!-- metabase:start -->
+Not captured yet. The GitHub Actions workflow, or `python metabase/capture.py`, replaces this line with screenshots of the running system.
+<!-- metabase:end -->
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Django admin and REST API] --> B[(PostgreSQL)]
+    A -- signals after commit --> C[Kafka topic rcm-topic]
+    C --> D[Spark Structured Streaming + MLlib]
+    D -- claim predictions --> B
+    E[scikit-learn: run_ml] <--> B
+    B --> F[Metabase dashboard]
+```
+
+| Folder | Contents |
+|---|---|
+| `rcm_project/` | Settings and URLs |
+| `medical_records/` | Models, API, admin, synthetic data, `seed_data` and `run_ml` commands |
+| `kafka_streaming/` | Event payloads, producer, signals, `publish_events` command |
+| `spark_jobs/` | MLlib training and the streaming scorer |
+| `clinical_ai/` | Encoder, note reader, search, scan reader, pipeline, treatment study, feed monitor, evaluation and API |
+| `docs/demo/` | The browser app; also served by Django at `/demo/` |
+| `ml/` | Claim approval model and bill anomaly detection |
+| `analytics/queries/` | SQL shared by the API, Metabase and the report script |
+| `metabase/` | Dashboard provisioning and screenshot capture |
+| `data/` | All the synthetic records as CSV files, one per table |
+| `docs/` | Result images, query output and `metrics.json` |
+
+## Run it with Docker
+
+```bash
+cp .env.example .env        # then replace every change-me value
+docker compose up -d --build --wait db web metabase
+python metabase/provision.py
+```
+
+| Service | Address |
+|---|---|
+| CareQuery | http://localhost:8000/demo/ |
+| Metabase | http://localhost:3000 |
+| Django admin | http://localhost:8000/admin/ |
+| REST API | http://localhost:8000/api/ |
+
+Sign in with the values from your `.env`. The database is migrated, seeded and scored on first start.
+
+Take the screenshots:
+
+```bash
+pip install playwright && playwright install chromium
+python metabase/capture.py
+```
+
+### Add Kafka and Spark
+
+```bash
+KAFKA_ENABLED=true docker compose --profile streaming up -d --build
+docker compose exec web python manage.py publish_events --limit 100
+docker compose logs -f spark
+```
+
+Spark trains the MLlib model on `insurance_claims.csv`, then scores each claim event and stores it with `source = 'spark'`. Saving a patient, appointment, bill or claim also publishes an event. Events leave out names and contact details.
+
+## Run it without Docker
+
+Uses SQLite and needs Python 3.10 or newer.
+
+```bash
+python start.py
+```
+
+It creates a virtual environment, installs the packages, builds and fills the database, asks you to choose an admin login, and starts the server.
+
+`python export_insurance_data.py` exports the claims in your database as Spark training data.
+
+## API
+
+Every endpoint needs a login. Get a token, then send it as `Authorization: Bearer <access>`:
+
+```bash
+curl -X POST http://localhost:8000/api/token/ -d "username=admin" -d "password=<your password>"
+```
+
+- Records: `/api/patients/`, `appointments/`, `medical-history/`, `claims/`, `providers/`, `billing/`, `medications/`, `tests/`, `payments/`
+- Predictions (read only): `/api/claim-predictions/`
+- AI: POST `{"question": "..."}` to `/api/ai/search/`, or `{"note": "..."}` to `/api/ai/normalize/`
+- Reports: `/api/analytics/` lists the queries; `/api/analytics/monthly_revenue/` runs one
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python manage.py test medical_records kafka_streaming clinical_ai
+python -m pytest tests    # includes a check that the browser and Python engines agree
+```
+
+GitHub Actions runs these on each push to `main`. It also starts the containers, commits the screenshots, and checks that Spark scores events from Kafka.
+
+## Limits
+
+- This is a learning project. The API has no per-role permissions, and Docker uses Django's development server.
+- Spark delivery is at least once, so a claim can have several predictions. Use the newest.
+- Metabase connects with the application's database user. Use a read-only user in production.
+
+## Author
 
 Sanjana Reddy
