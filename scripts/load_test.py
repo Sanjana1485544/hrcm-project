@@ -50,18 +50,20 @@ CASES = {
 
 
 def measure(token, case, people):
-    times, failed, lock, stop = [], [0], threading.Lock(), time.perf_counter() + SECONDS
+    times, failures, lock, stop = [], {}, threading.Lock(), time.perf_counter() + SECONDS
 
     def person():
-        client, mine, bad = Client(token), [], 0
+        client, mine, bad = Client(token), [], []
         while time.perf_counter() < stop:
             started = time.perf_counter()
             status, _ = case(client)
             mine.append(1000 * (time.perf_counter() - started))
-            bad += not 200 <= status < 300
+            if not 200 <= status < 300:
+                bad.append(status)  # 0 means the connection dropped
         with lock:
             times.extend(mine)
-            failed[0] += bad
+            for status in bad:
+                failures[status] = failures.get(status, 0) + 1
 
     began = time.perf_counter()
     threads = [threading.Thread(target=person) for _ in range(people)]
@@ -69,7 +71,7 @@ def measure(token, case, people):
     [t.join() for t in threads]
     times.sort()
     pick = lambda q: round(times[min(len(times) - 1, int(q * len(times)))], 1)  # noqa: E731
-    return {"people": people, "requests": len(times), "failed": failed[0], "per_second": round(len(times) / (time.perf_counter() - began)),
+    return {"people": people, "requests": len(times), "failed": sum(failures.values()), "failure_statuses": failures, "per_second": round(len(times) / (time.perf_counter() - began)),
             "p50_ms": pick(0.5), "p95_ms": pick(0.95), "p99_ms": pick(0.99)}
 
 
