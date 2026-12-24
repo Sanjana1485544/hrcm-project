@@ -61,6 +61,19 @@ def capture_metabase(browser, metabase, state, shots):
     context.close()
 
 
+def capture_app(browser):
+    """The two screens that read the live API. Fails if they fell back to the saved copy."""
+    url = os.environ.get("DJANGO_URL", "http://localhost:8000")
+    page = browser.new_page(viewport={"width": 1360, "height": 900}, color_scheme="light")
+    page.goto(f"{url}/demo/")
+    page.wait_for_function("document.getElementById('source').textContent.startsWith('Live from PostgreSQL')", timeout=30000)
+    page.screenshot(path=IMAGES / "app_home.png")
+    page.click('#worst [data-bill="830"]')
+    page.wait_for_function("document.getElementById('billsource').textContent.startsWith('Live from PostgreSQL')", timeout=30000)
+    page.screenshot(path=IMAGES / "app_bill.png")
+    page.close()
+
+
 def capture_django(browser, shots):
     password = os.environ.get("DJANGO_SUPERUSER_PASSWORD")
     if not password:
@@ -112,6 +125,7 @@ def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
         capture_metabase(browser, metabase, state, shots)
+        capture_app(browser)
         capture_django(browser, shots)
         browser.close()
     update_readme(shots)

@@ -9,19 +9,30 @@
 </head><body>
 <header class="binder" id="binder"><h1><a href="#home">Healthcare Revenue Cycle Management</a></h1><button id="menu" aria-expanded="false" aria-controls="views">Menu</button>
 <nav id="views" aria-label="Screens"><a href="#home">Overview</a>
-<p>Claims</p><a href="#claim">Predict a denial</a>
+<p>Bills and claims</p><a href="#bill">Follow a bill</a><a href="#claim">Predict a denial</a>
 <p>Patient records</p><a href="#ask">Search patients</a><a href="#clean">Code a note</a><a href="#scan">Read a scan</a>
 <p>Models</p><a href="#teach">Teach the model</a><a href="#treat">Compare treatments</a><a href="#proof">Test results</a>
 <p>Data quality</p><a href="#pipeline">Pipeline crash test</a><a href="#break">Feed monitor</a></nav>
 <footer><a href="https://healthcare-rcm-pzcy.onrender.com/api/docs/">API documentation</a><br><a href="https://github.com/Sanjana1485544/hrcm-project">Source code</a></footer></header>
 <main>
 <section data-view="home"><div class="page">
- <div class="head"><h2 id="hometitle"></h2><p id="homelead"></p></div>
+ <div class="head"><h2 id="hometitle"></h2><p id="homelead"></p><p id="source" class="live small" aria-live="polite"></p></div>
  <div id="stages" role="group" aria-label="Stages of the revenue cycle"></div>
  <div class="two gap"><div><h3 id="monthtitle"></h3><p class="soft small" id="period" style="margin-top:4px"></p><div id="months"></div><div class="key" id="monthkey"></div></div><div id="side" aria-live="polite"></div></div>
  <h3 class="gap">Largest denied claims</h3><p class="soft" style="margin:4px 0 12px">Predicted risk is the model’s estimate that the insurer says no. The next column shows the estimate if pre-authorisation had been obtained.</p>
- <table class="stack"><thead><tr><th>Claim</th><th>Insurer</th><th class="n">Amount</th><th>Pre-authorised</th><th class="n">Predicted risk</th><th class="n">With pre-authorisation</th><th></th></tr></thead><tbody id="worst"></tbody></table>
- <p class="soft small" style="margin-top:20px">All records are synthetic. Bills and insurance claims were generated as separate sets, so their totals do not add up to each other.</p>
+ <table class="stack"><thead><tr><th>Bill</th><th>Insurer</th><th class="n">Claimed</th><th class="n">Still owed</th><th class="n">Predicted risk</th><th class="n">With pre-authorisation</th><th></th></tr></thead><tbody id="worst"></tbody></table>
+ <p class="soft small" style="margin-top:20px">All records are synthetic. Every payment belongs to a bill, every claim to a bill, and every bill to a visit, so the four stages describe the same care.</p>
+</div></section>
+
+<section data-view="bill"><div class="page">
+ <div class="head"><h2>Follow one bill from visit to payment</h2><p>Each step comes from its own linked record in the database. Patients are never named.</p></div>
+ <form id="billform" class="row"><label for="billno">Bill number</label><input id="billno" type="number" min="1" step="1" style="width:7em"><button class="main">Follow</button><span class="row try" id="billexamples"></span></form>
+ <p id="billmessage" role="status" style="color:var(--bad);margin-top:8px"></p>
+ <div id="billbody"><h3 id="billwhy" class="gap" style="max-width:36em"></h3><div id="billsplit"></div>
+  <table class="stack gap"><thead><tr><th>Date</th><th>What happened</th><th class="n">Amount</th><th class="n">Still owed</th></tr></thead><tbody id="billrows"></tbody></table>
+  <p style="margin-top:18px"><button id="billtest">Test what would lower this claim’s risk</button></p>
+  <p id="billsource" class="live small" style="margin-top:22px" aria-live="polite"></p>
+  <details class="small"><summary>See what the API returned</summary><pre id="billjson"></pre></details></div>
 </div></section>
 
 <section data-view="ask"><div class="page">
@@ -115,13 +126,16 @@
 <script src="engine.js"></script>
 <script src="advanced.js"></script>
 <script src="views.js"></script>
+<script src="live.js"></script>
+<script src="bill.js"></script>
 <script src="home.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), pct = (x, d = 0) => (100 * x).toFixed(d) + "%";
 const bar = (name, share, value) => `<div class="bar"><span>${esc(name)}</span><span><i style="width:${Math.max(0, 100 * share)}%"></i></span><b>${esc(value)}</b></div>`;
 const S = { q: "failing heart with swollen legs, not on aspirin", rules: null, unsure: [], shown: 6, focus: null, note: "", site: "Central", lab: "glucose", broken: null, mystery: false, claim: {} };
-const VIEWS = ["home", "ask", "clean", "scan", "teach", "treat", "pipeline", "break", "claim", "proof"];
+const EXAMPLE_BILLS = [[830, "Denied claim"], [23, "Paid in full"], [13, "Waiting for the insurer"], [322, "Ten times too large"]];
+const VIEWS = ["home", "bill", "ask", "clean", "scan", "teach", "treat", "pipeline", "break", "claim", "proof"];
 let E, P, base, extra, revenue;
 
 // ---- Ask ----
@@ -247,7 +261,7 @@ function drawClaim() {
 
 function openClaim(c) {
   $("amount").value = Math.log10(c.amount); $("age").value = c.age; $("preauth").checked = c.preAuth; $("hospital").value = c.hospital; $("insurer").value = c.insurer;
-  drawClaim(); $("claimfrom").textContent = `Claim ${c.id}, denied by ${c.insurer}. Change it to see what might have made a difference.`; location.hash = "claim";
+  drawClaim(); $("claimfrom").textContent = `Claim ${c.id}, ${c.approved ? "approved" : "denied"} by ${c.insurer}. Change it to see what would raise or lower its risk.`; location.hash = "claim";
 }
 
 // ---- Proof ----
@@ -280,7 +294,7 @@ const state = () => ({ q: S.q, rules: S.rules, unsure: S.unsure, focus: S.focus,
 const save = () => { try { localStorage.setItem("carequery", JSON.stringify(state())); } catch {} };
 function view() { const id = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   document.querySelectorAll("[data-view]").forEach(s => s.classList.toggle("on", s.dataset.view === id));
-  window.LabViews?.show(id); if (E && id === "break") drawBreak();
+  window.LabViews?.show(id); if (E && id === "break") drawBreak(); if (E && id === "bill") Bill.show();
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); menu(false); }
 function menu(open) { $("binder").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", open); }
 function teach(phrase, id) { E.teach(phrase, id); }
@@ -330,7 +344,8 @@ async function start(saved) {
   if (old?.claim?.amount) { $("amount").value = old.claim.amount; $("age").value = old.claim.age; $("preauth").checked = old.claim.preauth; }
   $("note").value = old?.note || NOTES["Clinic visit"];
   window.LabViews.start({ E, extra, esc, pct, bar, label, colour, marked, FAULTS, refresh: () => { ask(S.q); drawClean(); } });
-  window.Home.start({ E, esc, pct, bar, openClaim }, revenue);
+  window.Bill.start({ esc, pct, openClaim, examples: EXAMPLE_BILLS });
+  window.Home.start({ E, esc, pct, bar }, revenue);
   $("claimfrom").textContent = CLAIM_NOTE;
   view(); ask(old?.q || S.q); drawClean(); drawBreak(); drawClaim(); drawProof();
 }

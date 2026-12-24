@@ -44,7 +44,8 @@ class SeededDataTests(TestCase):
         self.assertFalse(Payment.objects.exclude(patient=F("bill__patient")).exists())
         self.assertFalse(Billing.objects.exclude(patient=F("appointment__patient")).exists())
         added = Billing.objects.annotate(received=Coalesce(Sum("payments__amount"), Decimal(0)))
-        self.assertFalse(added.exclude(received=F("amount_paid")).exists())
+        wrong = [b.id for b in added if abs(b.received - b.amount_paid) >= Decimal("0.005")]  # SQLite adds as floats
+        self.assertEqual(wrong, [])
 
     def test_overview_agrees_with_the_records(self):
         body = self.client.get("/api/cycle/").json()

@@ -8,9 +8,9 @@ It uses Django, PostgreSQL, Kafka, Spark and Metabase, with models for claim den
 
 ![The overview: visits, bills, claims and payments, and why claims are denied](docs/images/app_home.png)
 
-![Opening a denied claim to see what drove the risk](docs/images/app_claim.png)
+![Following one bill from the visit to the last payment](docs/images/app_bill.png)
 
-**Live site:** [interactive demo](https://healthcare-rcm-pzcy.onrender.com/demo/) and [API documentation](https://healthcare-rcm-pzcy.onrender.com/api/docs/). It runs on a free server that sleeps when unused, so the first visit can take a minute or two.
+**Live site:** [interactive demo](https://healthcare-rcm-pzcy.onrender.com/demo/) and [API documentation](https://healthcare-rcm-pzcy.onrender.com/api/docs/). The Overview and Follow a bill screens read a live PostgreSQL database through the API. It runs on a free server that sleeps when unused, so the first visit can take a minute or two.
 
 **On your own computer:** `python -m http.server --directory docs/demo`, then open http://localhost:8000. The demo runs in the browser with no installs.
 
@@ -20,7 +20,8 @@ All patients, notes, claims, insurers and lab feeds are synthetic. This is a lea
 
 | View | What you can do |
 |---|---|
-| **Overview** | Follow money from visit to payment, select a stage or a month, and open the largest denied claims in the predictor |
+| **Overview** | Follow money from visit to payment, select a stage or a month, and see where unpaid money sits. Read live from PostgreSQL. |
+| **Follow a bill** | Trace one bill through its visit, claim and every payment, with what was still owed after each step. Read live from PostgreSQL. |
 | **Search patients** | Search "failing heart, not on aspirin", then edit the rules it understood. It asks when it is unsure, and learns your answer straight away. |
 | **Code a note** | Paste a messy note and get coded facts (ICD-10-CM, RxNorm, LOINC), converted units, denied symptoms, family history and hidden identifiers |
 | **Read a scan** | Tilt, blur or stain a lab report, then watch a CNN read it, hide identifiers and flag doubtful numbers. Select any character to see what the network saw. |
@@ -49,6 +50,8 @@ flowchart LR
 | The server crashes after saving a claim but before telling Kafka | The event is saved in the same transaction as the claim (transactional outbox). A relay sends it later, so it cannot be lost. |
 | The relay or Spark crashes and repeats work | Every event has an id, and the database keeps one prediction per id. Repeats change nothing. |
 | A client times out and sends a payment again | With the same `Idempotency-Key`, it gets the first answer back. A unique constraint makes this safe even when both arrive together. |
+| Two payments for one bill arrive together | The bill's row is locked while a payment is added, so they take turns. A payment for more than is still owed is refused, and a database constraint backs this up. |
+| Someone edits a payment, so a bill's total is wrong | Payments can be added but never changed, and the paid total cannot be typed in. It only follows from payments. |
 | Staff open records they should not see | Each role reaches only its own resources, and clinicians reach only patients assigned to them. Others look as if they do not exist. A new endpoint that names no resource is refused by default. |
 | A clinician needs an unassigned patient in an emergency | They give a reason and get access for one hour. The reason and the request are recorded. |
 | Someone asks "who looked at this patient?" | Every API and admin request is recorded, including refused ones. PostgreSQL refuses edits and deletes to that log. |
@@ -64,8 +67,24 @@ flowchart LR
 | Clinician (assigned patients only) | Providers, note search | Patients, appointments, history, medications, tests |
 | Analyst | Reports only | Nothing |
 | Auditor | The audit log only | Nothing |
+| Demo (visitors to the public site) | Revenue cycle totals and unnamed bills | Nothing |
 
 Only superusers can delete. In the admin site, open a user and add the group to give a role, and use Care assignments to give a clinician their patients.
+
+### How the records link
+
+```mermaid
+erDiagram
+    PATIENT ||--o{ VISIT : has
+    VISIT ||--o{ BILL : "is billed as"
+    BILL ||--o{ CLAIM : "is claimed from an insurer"
+    BILL ||--o{ PAYMENT : "is paid by"
+    CLAIM ||--o{ PREDICTION : "is scored as"
+```
+
+A bill must belong to the same patient as its visit, and a claim cannot be larger than its bill. The Overview and Follow a bill screens read `/api/cycle/`, which runs the SQL in `analytics/cycle/`. A visitor gets a five-minute token for the read-only Demo role from `/api/demo-token/`. This works only when `DEMO_ACCESS` is on, and it should never be on beside real patient data.
+
+The other screens (search, notes, scans, teaching and so on) run their models in the browser on purpose, so nothing typed into them leaves the page. The same search also runs on the server at `/api/ai/search/`.
 
 ### Load test
 
@@ -219,7 +238,7 @@ Trained on 1,125 claims and tested on 375 others. Approval outcomes are generate
 
 ![Flagged bills](docs/images/billing_anomalies.png)
 
-The generator inflated 19 of 1,500 bills on purpose. The Isolation Forest flagged 45 bills for review, including 15 of those 19.
+The generator made 26 of 1,500 bills about ten times too large, like a slipped decimal point. The Isolation Forest flags 45 bills for review. Looking only at size, it caught 18 of the 26. Comparing each bill with its linked claim, it caught all 26. These mistakes were planted, so real ones would be harder to find.
 
 ### Metabase and Django screenshots
 
@@ -278,6 +297,7 @@ flowchart LR
 | `docs/demo/` | The browser app; also served by Django at `/demo/` |
 | `ml/` | Claim approval model and bill anomaly detection |
 | `analytics/queries/` | SQL shared by the API, Metabase and the report script |
+| `analytics/cycle/` | SQL behind the live Overview and Follow a bill screens |
 | `metabase/` | Dashboard provisioning and screenshot capture |
 | `data/` | All the synthetic records as CSV files, one per table |
 | `docs/` | Result images, query output and `metrics.json` |
@@ -351,6 +371,7 @@ curl -X POST http://localhost:8000/api/token/ -d "username=admin" -d "password=<
 - Records: `/api/patients/`, `appointments/`, `medical-history/`, `claims/`, `providers/`, `billing/`, `medications/`, `tests/`, `payments/`
 - Emergency access: POST `{"reason": "..."}` to `/api/patients/<id>/emergency-access/`
 - Predictions (read only): `/api/claim-predictions/`
+- Revenue cycle: `/api/cycle/` and `/api/cycle/bills/<id>/`
 - AI: POST `{"question": "..."}` to `/api/ai/search/`, or `{"note": "..."}` to `/api/ai/normalize/`
 - Audit log (auditors): `/api/audit/`
 - Health: `/healthz` (running) and `/readyz` (database reachable)

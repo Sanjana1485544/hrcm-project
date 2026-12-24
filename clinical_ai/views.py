@@ -18,7 +18,7 @@ DEMO = Path(__file__).resolve().parents[1] / "docs" / "demo"
 DEMO_FILES = {"index.html": "text/html", "engine.js": "text/javascript", "model.json": "application/json",
               "patients.json": "application/json", "advanced.js": "text/javascript", "views.js": "text/javascript", "advanced.json": "application/json",
               "style.css": "text/css", "home.js": "text/javascript", "revenue.json": "application/json",
-              "bills.json": "application/json", "bill.js": "text/javascript",
+              "bills.json": "application/json", "bill.js": "text/javascript", "live.js": "text/javascript",
               "heading.woff": "font/woff", "text.woff": "font/woff"}
 
 
