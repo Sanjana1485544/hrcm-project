@@ -88,8 +88,12 @@ jobs:
           for attempt in $(seq 60); do
             count=$(docker compose exec -T db psql -U hrcm -d hrcm -tAc "SELECT COUNT(DISTINCT claim_id) FROM medical_records_claimprediction WHERE source = 'spark'")
             echo "Spark predictions: $count"
-            [ "$count" -ge 20 ] && exit 0
-            sleep 10
+            if [ "$count" -ge 20 ]; then
+              docker compose exec -T db psql -U hrcm -d hrcm -c "SELECT claim_id, source, ROUND(approval_probability::numeric, 3) AS probability, predicted_approved FROM medical_records_claimprediction WHERE source = 'spark' ORDER BY claim_id LIMIT 5"
+              exit 0
+            fi
+            if [ -z "$(docker compose ps -q --status running spark)" ]; then echo "Spark stopped"; exit 1; fi
+            sleep 5
           done
           exit 1
       - if: failure()

@@ -44,7 +44,7 @@ def dismiss_welcome(metabase):
 
 
 def capture_metabase(browser, metabase, state, shots):
-    context = browser.new_context(viewport={"width": 1440, "height": 2150})
+    context = browser.new_context(viewport={"width": 1440, "height": 1640})
     context.add_cookies([{"name": "metabase.SESSION", "value": metabase.session, "url": metabase.url}])
     page = context.new_page()
     titles = {query: title for query, title, *_ in CARDS}

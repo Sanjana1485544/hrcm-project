@@ -56,6 +56,9 @@ class MedicalHistory(models.Model):
     date = models.DateField()
     provider = models.ForeignKey(MedicalProvider, on_delete=models.SET_NULL, null=True)
 
+    class Meta:
+        verbose_name_plural = 'medical histories'
+
     def __str__(self):
         return f"History of {self.patient.name} on {self.date}"
 
