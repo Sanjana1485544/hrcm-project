@@ -1,3 +1,4 @@
+import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from rest_framework.views import APIView
 
 from access.roles import patient_scope
 
-from .engine import Engine, load_patients, patient_facts
+from .engine import Engine
 
 DEMO = Path(__file__).resolve().parents[1] / "docs" / "demo"
 DEMO_FILES = {"index.html": "text/html", "engine.js": "text/javascript", "model.json": "application/json",
@@ -20,9 +21,8 @@ DEMO_FILES = {"index.html": "text/html", "engine.js": "text/javascript", "model.
 
 @lru_cache(maxsize=1)
 def service():
-    """Load the model and read every note once per process."""
-    engine = Engine.load()
-    return engine, [patient_facts(engine, p) for p in load_patients()]
+    """Load the model and the facts already read from every note by `export_demo`."""
+    return Engine.load(), json.loads((DEMO / "patients.json").read_text(encoding="utf-8"))
 
 
 def required_text(request, field, limit):

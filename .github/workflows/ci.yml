@@ -58,6 +58,14 @@ jobs:
           cat start.log
           exit 1
 
+  render:
+    # The site must start and stay within the limits of Render's free plan.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/check_render.sh
+
   screenshots:
     needs: test
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'

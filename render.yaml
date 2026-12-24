@@ -1,0 +1,29 @@
+# Render Blueprint: the Django app, API and interactive demo on the free plan.
+# Kafka, Spark and Metabase need more memory than the free plan has, so they run with Docker Compose.
+services:
+  - type: web
+    name: healthcare-rcm
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /readyz
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: {name: healthcare-rcm-db, property: connectionString}
+      - {key: DJANGO_SECRET_KEY, generateValue: true}
+      - {key: DJANGO_DEBUG, value: "false"}
+      - {key: DJANGO_HTTPS, value: "true"}
+      - {key: KAFKA_ENABLED, value: "false"}
+      - {key: WEB_WORKERS, value: "1"}
+      - {key: WEB_TIMEOUT, value: "120"}
+      - {key: DJANGO_SUPERUSER_USERNAME, value: admin}
+      - {key: DJANGO_SUPERUSER_EMAIL, value: admin@example.com}
+      - {key: DJANGO_SUPERUSER_PASSWORD, sync: false}  # Render asks for this once
+
+databases:
+  - name: healthcare-rcm-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    ipAllowList: []  # only reachable from the web service

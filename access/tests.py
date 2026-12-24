@@ -133,7 +133,7 @@ class AuditTests(TestCase):
         self.assertTrue(AuditEvent.objects.filter(request_id="trace-12345678").exists())
 
     def test_unsafe_request_id_is_replaced(self):
-        response = APIClient().get("/healthz", headers={"X-Request-ID": "bad id\twith spaces"})
+        response = APIClient().get("/demo/", headers={"X-Request-ID": "bad id\twith spaces"})
         self.assertRegex(response["X-Request-ID"], r"^[0-9a-f]{32}$")
 
     @unittest.skipUnless(connection.vendor == "postgresql", "The lock is a PostgreSQL trigger")
@@ -198,6 +198,16 @@ class ServiceTests(TransactionTestCase):
     def test_health_and_docs_need_no_login(self):
         for url in ("/healthz", "/readyz", "/api/schema/", "/api/docs/"):
             self.assertEqual(self.client.get(url).status_code, 200, url)
+
+    def test_health_check_works_with_any_host_name(self):
+        self.assertEqual(self.client.get("/readyz", headers={"Host": "10.0.0.7"}).status_code, 200)
+
+    def test_a_forged_address_does_not_reset_the_login_limit(self):
+        cache.clear()
+        codes = [self.client.post("/api/token/", {"username": "x", "password": "y"},
+                                  headers={"X-Forwarded-For": f"9.9.9.{n}"}).status_code for n in range(11)]
+        self.assertEqual(codes[-1], 429)
+        cache.clear()
 
     def test_password_guessing_is_slowed(self):
         cache.clear()

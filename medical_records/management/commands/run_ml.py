@@ -11,7 +11,15 @@ from ml.claims_model import evaluate, out_of_fold_probabilities
 class Command(BaseCommand):
     help = "Score claims for approval and flag unusual bills, storing results in the database."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--if-needed", action="store_true", help="Do nothing when every claim is already scored")
+
     def handle(self, *args, **options):
+        if options["if_needed"]:
+            unscored = InsuranceClaim.objects.exclude(predictions__source="sklearn")
+            if InsuranceClaim.objects.exists() and not unscored.exists():
+                self.stdout.write("Every claim is already scored.")
+                return
         claims = pd.DataFrame(list(InsuranceClaim.objects.order_by("id").values(
             "id", "claim_amount", "patient__age", "has_pre_auth", "hospital_type", "provider", "approved"
         ))).rename(columns={"patient__age": "patient_age"})

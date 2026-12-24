@@ -4,6 +4,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
+RUN python manage.py collectstatic --noinput -v 0
 RUN useradd --create-home app && chown -R app /app
 USER app
 EXPOSE 8000

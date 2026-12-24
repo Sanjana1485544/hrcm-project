@@ -3,11 +3,26 @@ import re
 import time
 import uuid
 
+from . import views
 from .models import AuditEvent
 
 logger = logging.getLogger(__name__)
 SAFE_ID = re.compile(r"[A-Za-z0-9-]{8,64}")
 NOT_AUDITED = ("/api/schema/", "/api/docs/", "/admin/jsi18n/")
+
+
+class HealthMiddleware:
+    """Answer health checks first, because hosting platforms call them without the public host name."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        if request.path == "/healthz":
+            return views.healthy(request)
+        if request.path == "/readyz":
+            return views.ready(request)
+        return self.get_response(request)
 
 
 class RequestIdMiddleware:

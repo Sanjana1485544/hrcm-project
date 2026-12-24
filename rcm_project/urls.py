@@ -4,12 +4,10 @@ from django.views.generic import RedirectView
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework_simplejwt.views import TokenRefreshView
 
-from access.views import LoginView, healthy, ready
+from access.views import LoginView
 
 urlpatterns = [
     path("", RedirectView.as_view(url="/demo/", permanent=False)),
-    path("healthz", healthy),
-    path("readyz", ready),
     path("admin/", admin.site.urls),
     path("api/token/", LoginView.as_view(), name="token_obtain_pair"),
     path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),

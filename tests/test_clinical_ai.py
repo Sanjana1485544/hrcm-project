@@ -60,3 +60,8 @@ def test_exclusion_wording(engine, phrase, excluded):
     rules = engine.understand("hypertension " + phrase)["rules"]
     assert [r["exclude"] for r in rules if r.get("concept") == "losartan"] == [excluded]
     assert [r["exclude"] for r in rules if r.get("concept") == "htn"] == [False]
+
+
+def test_saved_facts_are_up_to_date(engine):
+    saved = json.loads((DATA.parents[1] / "docs" / "demo" / "patients.json").read_text())
+    assert saved == [patient_facts(engine, p) for p in load_patients()], "Run python -m clinical_ai.export_demo"
