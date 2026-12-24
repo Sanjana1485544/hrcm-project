@@ -36,7 +36,7 @@ def main():
         top1, top3, speed = score(encode, engine, cases)
         print(f"| {name} | {top1:.1%} | {top3:.1%} | {speed:.2f} ms | {weights:,} |", flush=True)
 
-    row("CareQuery encoder", engine.encoder.encode, engine.encoder.weights.size)
+    row("HRCM encoder", engine.encoder.encode, engine.encoder.weights.size)
     try:
         from sentence_transformers import SentenceTransformer
     except ImportError:

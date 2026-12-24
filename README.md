@@ -1,10 +1,14 @@
-# CareQuery: semantic search for messy clinical notes
+# Healthcare Revenue Cycle Management (HRCM)
 
 [![Tests](https://github.com/Sanjana1485544/hrcm-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Sanjana1485544/hrcm-project/actions/workflows/ci.yml)
 
-Ask about patients in everyday words. CareQuery matches the words to standard medical concepts, reads what each note really says, and shows why every patient matched. It also reads scanned lab reports, repairs broken data feeds, compares treatments fairly and survives crashes. It is built on a Healthcare Revenue Cycle Management (HRCM) system with Django, Kafka, Spark and Metabase.
+The revenue cycle is how a hospital gets paid: patient visit, bill, insurance claim, payment. This system stores that cycle, reports on it, and uses AI to catch the problems that cost money: claims likely to be denied, unusual bills, broken data feeds and messy medical records.
 
-![Searching for a failing heart with swollen legs, not on aspirin](docs/images/carequery_ask.png)
+It uses Django, PostgreSQL, Kafka, Spark and Metabase, with models for claim denial, semantic search over medical notes, and reading scanned lab reports.
+
+![Metabase revenue cycle dashboard](docs/images/metabase_dashboard.png)
+
+![Searching patient notes in everyday words](docs/images/app_ask.png)
 
 **Try it now:** `python -m http.server --directory docs/demo`, then open http://localhost:8000. It runs in the browser with no installs.
 
@@ -55,8 +59,8 @@ The encoder accepts 88% of new names by itself and is right on 97% of those.
 | Find patients (156 questions, 600 notes) | First 10 correct |
 |---|---|
 | Keyword search (BM25) | 44% |
-| **CareQuery** | **80%** |
-| CareQuery with one click of help | 84% |
+| **This search** | **80%** |
+| This search with one click of help | 84% |
 
 | Read a note | F1 score |
 |---|---|
@@ -83,9 +87,9 @@ python -m clinical_ai.evaluate      # measure everything
 python -m clinical_ai.export_demo   # refresh the browser app
 ```
 
-![Turning a note into coded facts](docs/images/carequery_clean.png)
+![Turning a note into coded facts](docs/images/app_clean.png)
 
-![Breaking a lab feed](docs/images/carequery_break.png)
+![Breaking a lab feed](docs/images/app_break.png)
 
 ### Comparing with transformers
 
@@ -93,19 +97,19 @@ The same 177 held-out names, measured on a GitHub Actions machine without a GPU:
 
 | Model | Correct | In top 3 | Time per phrase | Weights |
 |---|---|---|---|---|
-| CareQuery encoder | 89.8% | 95.5% | 0.18 ms | 0.4 million |
+| HRCM encoder | 89.8% | 95.5% | 0.18 ms | 0.4 million |
 | MiniLM (general English) | 93.2% | 96.6% | 9.1 ms | 23 million |
 | SapBERT (medical names) | 95.5% | 97.2% | 44.8 ms | 109 million |
 
-The pretrained models are more accurate. CareQuery's encoder is about 280 times smaller than SapBERT and about 250 times faster, and it runs in a browser. A sensible production design would use it first and send only unsure terms to SapBERT; that combination has not been built or measured here.
+The pretrained models are more accurate. This project's encoder is about 280 times smaller than SapBERT and about 250 times faster, and it runs in a browser. A sensible production design would use it first and send only unsure terms to SapBERT; that combination has not been built or measured here.
 
 To repeat it, open the Actions tab and choose "Run workflow", or run `pip install sentence-transformers && python -m scripts.compare_transformers`.
 
-![Reading a damaged scan](docs/images/carequery_scan.png)
+![Reading a damaged scan](docs/images/app_scan.png)
 
-![Correcting an unfair treatment comparison](docs/images/carequery_treat.png)
+![Correcting an unfair treatment comparison](docs/images/app_treat.png)
 
-![A pipeline after a crash](docs/images/carequery_pipe.png)
+![A pipeline after a crash](docs/images/app_pipe.png)
 
 ## Technologies
 
@@ -144,7 +148,7 @@ Drawn with matplotlib from the same SQL files that the Metabase dashboard uses.
 | **Logistic regression (used)** | **0.817** | **81.3%** | **0.881** |
 | Random forest | 0.800 | 79.2% | 0.868 |
 
-Trained on 1,125 claims and tested on 375 others. Approval outcomes are generated from a known rule plus chance, so these scores show that the model recovers that rule. They do not estimate accuracy on real claims. At the standard 50% cut-off it caught 46 of 97 denied claims, so CareQuery uses a tuned one.
+Trained on 1,125 claims and tested on 375 others. Approval outcomes are generated from a known rule plus chance, so these scores show that the model recovers that rule. They do not estimate accuracy on real claims. At the standard 50% cut-off it caught 46 of 97 denied claims, so the app uses a tuned one.
 
 ### Unusual bills
 
@@ -218,7 +222,7 @@ python metabase/provision.py
 
 | Service | Address |
 |---|---|
-| CareQuery | http://localhost:8000/demo/ |
+| App | http://localhost:8000/demo/ |
 | Metabase | http://localhost:3000 |
 | Django admin | http://localhost:8000/admin/ |
 | REST API | http://localhost:8000/api/ |

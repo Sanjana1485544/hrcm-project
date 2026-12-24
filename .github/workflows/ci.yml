@@ -37,7 +37,7 @@ jobs:
           export DJANGO_SUPERUSER_PASSWORD="Hx7$(python -c 'import secrets; print(secrets.token_hex(16))')"
           python start.py > start.log 2>&1 &
           for attempt in $(seq 90); do
-            if curl -sf http://127.0.0.1:8000/demo/ | grep -q CareQuery; then echo "Started"; cat start.log; exit 0; fi
+            if curl -sf http://127.0.0.1:8000/demo/ | grep -q "Healthcare Revenue Cycle Management"; then echo "Started"; cat start.log; exit 0; fi
             sleep 5
           done
           cat start.log

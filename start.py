@@ -37,7 +37,7 @@ def main():
         else:
             print("\nChoose an admin login for this computer.")
             run("manage.py", "createsuperuser")
-    print("\nCareQuery: http://127.0.0.1:8000/demo/\nAdmin:     http://127.0.0.1:8000/admin/\nAPI:       http://127.0.0.1:8000/api/")
+    print("\nApp:       http://127.0.0.1:8000/demo/\nAdmin:     http://127.0.0.1:8000/admin/\nAPI:       http://127.0.0.1:8000/api/")
     print("Press Ctrl+C to stop.")
     try:
         run("manage.py", "runserver")
