@@ -74,18 +74,18 @@ Measured on 2026-12-24 on a GitHub Actions machine with 4 CPUs, shared by the se
 
 | Request | People at once | Requests per second | Median | 95% finish within | Failed |
 |---|---|---|---|---|---|
-| List claims | 1 | 229 | 4 ms | 5 ms | 0 |
-| List claims | 10 | 547 | 16 ms | 26 ms | 0 |
-| List claims | 50 | 520 | 77 ms | 168 ms | 0 |
-| Monthly revenue report | 1 | 303 | 3 ms | 4 ms | 0 |
-| Monthly revenue report | 10 | 750 | 12 ms | 20 ms | 0 |
-| Monthly revenue report | 50 | 843 | 50 ms | 99 ms | 0 |
-| Semantic search | 1 | 175 | 5 ms | 6 ms | 0 |
-| Semantic search | 10 | 442 | 24 ms | 41 ms | 0 |
-| Semantic search | 50 | 429 | 81 ms | 209 ms | 0 |
-| Save a payment | 1 | 205 | 4 ms | 5 ms | 0 |
-| Save a payment | 10 | 564 | 18 ms | 26 ms | 0 |
-| Save a payment | 50 | 577 | 83 ms | 111 ms | 0 |
+| List claims | 1 | 151 | 4 ms | 8 ms | 0 |
+| List claims | 10 | 425 | 17 ms | 106 ms | 0 |
+| List claims | 50 | 463 | 97 ms | 226 ms | 0 |
+| Monthly revenue report | 1 | 303 | 3 ms | 3 ms | 0 |
+| Monthly revenue report | 10 | 704 | 11 ms | 18 ms | 0 |
+| Monthly revenue report | 50 | 693 | 61 ms | 163 ms | 0 |
+| Semantic search | 1 | 168 | 5 ms | 6 ms | 0 |
+| Semantic search | 10 | 345 | 20 ms | 64 ms | 0 |
+| Semantic search | 50 | 420 | 73 ms | 237 ms | 0 |
+| Save a payment | 1 | 206 | 4 ms | 5 ms | 0 |
+| Save a payment | 10 | 534 | 18 ms | 27 ms | 0 |
+| Save a payment | 50 | 502 | 97 ms | 152 ms | 0 |
 
 **Retry test:** the same payment sent 50 times at the same moment. All 50 got an answer; 1 payment was stored.
 <!-- load:end -->
