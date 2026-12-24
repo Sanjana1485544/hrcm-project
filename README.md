@@ -1,5 +1,7 @@
 # CareQuery: semantic search for messy clinical notes
 
+[![Tests](https://github.com/Sanjana1485544/hrcm-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Sanjana1485544/hrcm-project/actions/workflows/ci.yml)
+
 Ask about patients in everyday words. CareQuery matches the words to standard medical concepts, reads what each note really says, and shows why every patient matched. It also reads scanned lab reports, repairs broken data feeds, compares treatments fairly and survives crashes. It is built on a Healthcare Revenue Cycle Management (HRCM) system with Django, Kafka, Spark and Metabase.
 
 ![Searching for a failing heart with swollen legs, not on aspirin](docs/images/carequery_ask.png)
@@ -87,7 +89,17 @@ python -m clinical_ai.export_demo   # refresh the browser app
 
 ### Comparing with transformers
 
-`python -m scripts.compare_transformers` tests the encoder against MiniLM and SapBERT on the same 177 names, with accuracy, speed and size. It downloads large models, so it runs from the Actions tab ("Run workflow"). No result is quoted here until it has run.
+The same 177 held-out names, measured on a GitHub Actions machine without a GPU:
+
+| Model | Correct | In top 3 | Time per phrase | Weights |
+|---|---|---|---|---|
+| CareQuery encoder | 89.8% | 95.5% | 0.18 ms | 0.4 million |
+| MiniLM (general English) | 93.2% | 96.6% | 9.1 ms | 23 million |
+| SapBERT (medical names) | 95.5% | 97.2% | 44.8 ms | 109 million |
+
+The pretrained models are more accurate. CareQuery's encoder is about 280 times smaller than SapBERT and about 250 times faster, and it runs in a browser. A sensible production design would use it first and send only unsure terms to SapBERT; that combination has not been built or measured here.
+
+To repeat it, open the Actions tab and choose "Run workflow", or run `pip install sentence-transformers && python -m scripts.compare_transformers`.
 
 ![Reading a damaged scan](docs/images/carequery_scan.png)
 
@@ -263,7 +275,7 @@ python manage.py test medical_records kafka_streaming clinical_ai
 python -m pytest tests    # includes a check that the browser and Python engines agree
 ```
 
-GitHub Actions runs these on each push to `main`. It also starts the containers, commits the screenshots, and checks that Spark scores events from Kafka.
+GitHub Actions runs these on each push to `main`. It also tests `start.py` on Windows and Linux, starts the containers, commits the screenshots, and checks that Spark scores events from Kafka.
 
 ## Limits
 

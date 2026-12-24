@@ -32,8 +32,11 @@ def main():
     run("manage.py", "run_ml")
     found = subprocess.run([str(PYTHON), "manage.py", "shell", "-c", HAS_ADMIN], cwd=ROOT, capture_output=True, text=True)
     if "ADMIN" not in found.stdout:
-        print("\nChoose an admin login for this computer.")
-        run("manage.py", "createsuperuser")
+        if os.environ.get("DJANGO_SUPERUSER_PASSWORD"):
+            run("manage.py", "createsuperuser", "--noinput")
+        else:
+            print("\nChoose an admin login for this computer.")
+            run("manage.py", "createsuperuser")
     print("\nCareQuery: http://127.0.0.1:8000/demo/\nAdmin:     http://127.0.0.1:8000/admin/\nAPI:       http://127.0.0.1:8000/api/")
     print("Press Ctrl+C to stop.")
     try:

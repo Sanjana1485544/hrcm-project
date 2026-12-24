@@ -20,6 +20,29 @@ jobs:
       - run: python manage.py test medical_records kafka_streaming clinical_ai
       - run: python -m pytest tests
 
+  start:
+    # The one-command setup must work on a new computer.
+    strategy:
+      fail-fast: false
+      matrix: {os: [ubuntu-latest, windows-latest]}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          export DJANGO_SUPERUSER_USERNAME=admin DJANGO_SUPERUSER_EMAIL=admin@example.com
+          export DJANGO_SUPERUSER_PASSWORD="Hx7$(python -c 'import secrets; print(secrets.token_hex(16))')"
+          python start.py > start.log 2>&1 &
+          for attempt in $(seq 90); do
+            if curl -sf http://127.0.0.1:8000/demo/ | grep -q CareQuery; then echo "Started"; cat start.log; exit 0; fi
+            sleep 5
+          done
+          cat start.log
+          exit 1
+
   screenshots:
     needs: test
     if: github.ref == 'refs/heads/main'
