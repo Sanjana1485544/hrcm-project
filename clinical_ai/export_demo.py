@@ -1,11 +1,14 @@
 """Write the data files used by the browser app:  python -m clinical_ai.export_demo"""
 import base64
 import json
+import sqlite3
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from analytics.revenue_cycle import journeys, overview
+from medical_records.synthetic import MODEL_ORDER, table_name
 from ml.claims_model import denial_threshold, explain_parameters
 
 from . import engine as e
@@ -18,26 +21,16 @@ OUT = Path(__file__).resolve().parents[1] / "docs" / "demo"
 
 
 def revenue():
-    """Visits, bills and claims as compact rows, with the month as a position in `months`."""
-    read = lambda name: pd.read_csv(OUT.parents[1] / "data" / f"{name}.csv")
-    visits, bills, claims = read("Appointment"), read("Billing"), read("InsuranceClaim")
-    claims = claims.join(read("Patient").set_index("id")["age"], on="patient_id")
-    dates = [visits["appointment_date"], bills["bill_date"], claims["claim_date"]]
-    months = sorted(set(bills["bill_date"].str[:7]) | set(claims["claim_date"].str[:7]))
-    for frame, date in zip((visits, bills, claims), dates):
-        frame["month"] = date.str[:7].map({m: i for i, m in enumerate(months)})
-    visits = visits.dropna(subset=["month"]).astype({"month": int})
+    """The same answers the live API gives, worked out from the CSV files with the same SQL."""
+    connection = sqlite3.connect(":memory:")
+    for name in [*MODEL_ORDER, "ClaimPrediction"]:
+        pd.read_csv(OUT.parents[1] / "data" / f"{name}.csv").to_sql(table_name(name), connection, index=False)
 
-    def table(frame, **columns):
-        return {"columns": list(columns), "rows": json.loads(frame[list(columns.values())].to_json(orient="values"))}
+    def run(sql, params=()):
+        cursor = connection.execute(sql.replace("%s", "?"), params)
+        return [c[0] for c in cursor.description], cursor.fetchall()
 
-    return {
-        "months": months,
-        "visits": table(visits, month="month", purpose="purpose", status="status"),
-        "bills": table(bills, id="id", month="month", amount="total_amount", paid="amount_paid", flagged="is_flagged"),
-        "claims": table(claims, id="id", month="month", amount="claim_amount", age="age", preAuth="has_pre_auth",
-                        hospital="hospital_type", insurer="provider", approved="approved"),
-    }
+    return overview(run), journeys(run)
 
 
 def main():
@@ -68,7 +61,9 @@ def main():
     (OUT / "advanced.json").write_text(json.dumps(advanced, separators=(",", ":")))
     patients = [e.patient_facts(engine, p) for p in e.load_patients()]
     (OUT / "patients.json").write_text("[\n" + ",\n".join(json.dumps(p) for p in patients) + "\n]\n")
-    (OUT / "revenue.json").write_text(json.dumps(revenue(), separators=(",", ":")))
+    cycle, bills = revenue()
+    (OUT / "revenue.json").write_text(json.dumps(cycle, separators=(",", ":")))
+    (OUT / "bills.json").write_text(json.dumps(bills, separators=(",", ":")))
     print({k: v for k, v in model["claims"].items() if not isinstance(v, dict)})
 
 

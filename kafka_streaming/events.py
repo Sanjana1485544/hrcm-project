@@ -17,12 +17,12 @@ def _appointment(a):
 
 
 def _billing(b):
-    return {"billing_id": b.id, "patient_id": b.patient_id,
+    return {"billing_id": b.id, "patient_id": b.patient_id, "appointment_id": b.appointment_id,
             "total_amount": float(b.total_amount), "amount_paid": float(b.amount_paid)}
 
 
 def _claim(c):
-    return {"claim_id": c.id, "patient_id": c.patient_id, "claim_amount": float(c.claim_amount),
+    return {"claim_id": c.id, "patient_id": c.patient_id, "bill_id": c.bill_id, "claim_amount": float(c.claim_amount),
             "patient_age": c.patient.age, "has_pre_auth": int(c.has_pre_auth),
             "hospital_type": c.hospital_type, "provider": c.provider}
 

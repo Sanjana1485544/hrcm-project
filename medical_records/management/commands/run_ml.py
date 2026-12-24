@@ -1,6 +1,7 @@
 import pandas as pd
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.models import Sum
 from django.utils import timezone
 
 from medical_records.models import Billing, ClaimPrediction, InsuranceClaim
@@ -23,7 +24,8 @@ class Command(BaseCommand):
         claims = pd.DataFrame(list(InsuranceClaim.objects.order_by("id").values(
             "id", "claim_amount", "patient__age", "has_pre_auth", "hospital_type", "provider", "approved"
         ))).rename(columns={"patient__age": "patient_age"})
-        bills = pd.DataFrame(list(Billing.objects.order_by("id").values("id", "total_amount", "amount_paid")))
+        bills = pd.DataFrame(list(Billing.objects.annotate(claimed=Sum("claims__claim_amount")).order_by("id").values(
+            "id", "total_amount", "claimed")))
         if claims.empty or bills.empty:
             raise CommandError("No claims or bills found. Run `python manage.py seed_data` first.")
 

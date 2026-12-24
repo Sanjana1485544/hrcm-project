@@ -51,7 +51,8 @@
   "billing_anomaly": {
     "bills": 1500,
     "flagged": 45,
-    "deliberately_inflated": 19,
-    "inflated_and_flagged": 15
+    "deliberately_inflated": 26,
+    "inflated_and_flagged": 26,
+    "inflated_and_flagged_without_the_link": 18
   }
 }

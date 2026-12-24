@@ -10,6 +10,7 @@ import venv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+os.environ.setdefault("DEMO_ACCESS", "true")  # the data is synthetic
 PYTHON = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 HAS_ADMIN = "from django.contrib.auth import get_user_model as m; print('ADMIN' if m().objects.filter(is_superuser=True).exists() else 'NONE')"
 
@@ -28,8 +29,8 @@ def main():
         venv.create(ROOT / ".venv", with_pip=True)
     run("-m", "pip", "install", "-q", "-r", "requirements.txt")
     run("manage.py", "migrate", "--noinput")
-    run("manage.py", "seed_data", "--if-empty")
-    run("manage.py", "run_ml")
+    run("manage.py", "seed_data", "--if-outdated")
+    run("manage.py", "run_ml", "--if-needed")
     found = subprocess.run([str(PYTHON), "manage.py", "shell", "-c", HAS_ADMIN], cwd=ROOT, capture_output=True, text=True)
     if "ADMIN" not in found.stdout:
         if os.environ.get("DJANGO_SUPERUSER_PASSWORD"):

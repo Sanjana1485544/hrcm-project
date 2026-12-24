@@ -69,8 +69,7 @@ def test_saved_facts_are_up_to_date(engine):
 
 def test_overview_matches_the_records():
     from clinical_ai.export_demo import OUT, revenue
-    saved = json.loads((OUT / "revenue.json").read_text())
-    assert saved == revenue(), "Run python -m clinical_ai.export_demo"
-    paid = saved["bills"]["columns"].index("paid")
-    assert round(sum(row[paid] for row in saved["bills"]["rows"]), 2) == 13353632.74
-    assert len(saved["claims"]["rows"]) == 1500
+    saved, bills = (json.loads((OUT / f"{n}.json").read_text()) for n in ("revenue", "bills"))
+    assert (saved, bills) == revenue(), "Run python -m clinical_ai.export_demo"
+    assert len(bills) == 1500
+    assert sum(r["bills"] for r in saved["bills"]) == 1500

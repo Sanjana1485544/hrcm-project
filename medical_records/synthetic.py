@@ -30,8 +30,8 @@ MEDICATIONS = [("Amlodipine", "5 mg"), ("Metformin", "500 mg"), ("Paracetamol", 
 TESTS = ["Complete blood count", "Lipid profile", "HbA1c", "Chest X-ray", "ECG"]
 PURPOSES = ["Checkup", "Surgery", "Consultation", "Follow-up"]
 
-MODEL_ORDER = ["MedicalProvider", "Patient", "Appointment", "MedicalHistory", "InsuranceClaim",
-               "Billing", "Medication", "Payment", "MedicalTest"]
+MODEL_ORDER = ["MedicalProvider", "Patient", "Appointment", "MedicalHistory", "Billing",
+               "InsuranceClaim", "Medication", "Payment", "MedicalTest"]
 
 
 def table_name(model):
@@ -44,8 +44,54 @@ def approval_probability(amount, age, pre_auth, hospital_type, insurer):
     return 1 / (1 + math.exp(-score))
 
 
-def generate(patients=1200, claims=1500, billings=1500, seed=42):
-    """Return ({model: [row, ...]}, set of billing ids that were inflated on purpose)."""
+def link_revenue_cycle(data, rng):
+    """Give every claim the visit and bill it came from, then the payments that followed.
+
+    The insurer is claimed for most of the bill and the patient owes the rest. An approved claim
+    is paid by the insurer; a denied one leaves the patient with the whole bill, which is paid
+    far less often. Returns the ids of bills made ten times too large, like a slipped decimal point.
+    """
+    doctors, inflated, visits = [d["name"] for d in data["MedicalProvider"]], set(), []
+    for claim in data["InsuranceClaim"]:
+        i, pid, claimed = claim["id"], claim["patient_id"], claim["claim_amount"]
+        visited = claim["claim_date"] - timedelta(days=rng.randint(4, 14))
+        purpose = rng.choices(PURPOSES, [5, 70, 15, 10] if claimed > 90000 else [45, 5, 30, 20])[0]
+        visits.append({
+            "id": i, "patient_id": pid,
+            "appointment_date": datetime.combine(visited, time(rng.randint(9, 17), rng.choice([0, 30])), IST),
+            "doctor_name": rng.choice(doctors), "reason": f"{purpose} visit", "purpose": purpose, "status": "Completed"})
+        total = round(claimed * rng.uniform(1.05, 1.3), 2)
+        if rng.random() < 0.02:
+            total = round(total * 10, 2)
+            inflated.add(i)
+
+        payments = []
+        if claim["approved"]:
+            payments.append(("Insurer", claimed, claim["claim_date"] + timedelta(days=rng.randint(10, 45))))
+        owed = round(total - claimed, 2) if claim["approved"] else total
+        pays_all, pays_part = (0, 0.3) if i in inflated else (0.7, 0.2) if claim["approved"] else (0.15, 0.35)
+        roll, when = rng.random(), claim["claim_date"] + timedelta(days=rng.randint(12, 75))
+        if roll < pays_all:
+            payments.append(("Patient", owed, when))
+        elif roll < pays_all + pays_part:
+            payments.append(("Patient", round(owed * rng.uniform(0.1, 0.6), 2), when))
+        paid = 0.0
+        for payer, amount, day in payments:
+            if day <= END_DATE:  # later payments have not arrived yet
+                paid = round(paid + amount, 2)
+                data["Payment"].append({"id": len(data["Payment"]) + 1, "patient_id": pid, "bill_id": i,
+                                        "payer": payer, "amount": amount, "payment_date": day})
+        data["Billing"].append({
+            "id": i, "patient_id": pid, "appointment_id": i, "bill_date": visited + timedelta(days=rng.randint(1, 3)),
+            "total_amount": total, "amount_paid": paid, "anomaly_score": None, "is_flagged": False})
+        claim["bill_id"] = i
+    others = [a for a in data["Appointment"] if a["status"] != "Completed"]  # no visit, so no bill
+    data["Appointment"] = visits + [{**a, "id": len(visits) + n} for n, a in enumerate(others, 1)]
+    return inflated
+
+
+def generate(patients=1200, claims=1500, seed=42):
+    """Return ({model: [row, ...]}, set of bill ids that were inflated on purpose)."""
     rng = random.Random(seed)
     data = {name: [] for name in MODEL_ORDER}
 
@@ -104,21 +150,7 @@ def generate(patients=1200, claims=1500, billings=1500, seed=42):
             "claim_amount": amount, "claim_date": day(), "has_pre_auth": pre_auth,
             "hospital_type": hospital, "approved": rng.random() < p})
 
-    inflated = set()
-    for i in range(1, billings + 1):
-        pid, when = patient_id(), day()
-        total = min(150000, max(300, rng.lognormvariate(9.0, 0.7)))
-        if rng.random() < 0.02:
-            total = min(900000, total * rng.uniform(8, 20))
-            inflated.add(i)
-        total = round(total, 2)
-        paid = total if rng.random() < 0.55 else round(total * rng.uniform(0.1, 0.95), 2)
-        data["Billing"].append({
-            "id": i, "patient_id": pid, "bill_date": when, "total_amount": total,
-            "amount_paid": paid, "anomaly_score": None, "is_flagged": False})
-        data["Payment"].append({
-            "id": i, "patient_id": pid, "amount": paid,
-            "payment_date": min(END_DATE, when + timedelta(days=rng.randint(0, 45)))})
+    inflated = link_revenue_cycle(data, random.Random(seed + 1))
 
     for i in range(1, 1201):
         name, dosage = rng.choice(MEDICATIONS)

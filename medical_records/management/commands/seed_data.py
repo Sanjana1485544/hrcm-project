@@ -16,12 +16,25 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--seed", type=int, default=42)
         parser.add_argument("--if-empty", action="store_true", help="Do nothing when patients already exist")
+        parser.add_argument("--if-outdated", action="store_true",
+                            help="Also replace synthetic records from before bills, claims and payments were linked")
         parser.add_argument("--replace", action="store_true", help="Delete existing records first")
+
+    @staticmethod
+    def from_before_links(models):
+        """True only for the untouched seed data: nothing linked, no extra rows, no assigned patients."""
+        rows = {name: models[name].objects.count() for name in ("Patient", "InsuranceClaim", "Billing", "Payment")}
+        return (rows == {"Patient": 1200, "InsuranceClaim": 1500, "Billing": 1500, "Payment": 1500}
+                and not models["Payment"].objects.filter(bill__isnull=False).exists()
+                and not apps.get_model("access", "CareAssignment").objects.exists())
 
     def handle(self, *args, **options):
         models = {name: apps.get_model("medical_records", name) for name in MODEL_ORDER}
         if any(model.objects.exists() for model in models.values()):
-            if options["if_empty"]:
+            if options["if_outdated"] and self.from_before_links(models):
+                self.stdout.write("Replacing the old, unlinked synthetic records.")
+                options["replace"] = True
+            elif options["if_empty"] or options["if_outdated"]:
                 self.stdout.write("Records already exist; nothing to seed.")
                 return
             if not options["replace"]:

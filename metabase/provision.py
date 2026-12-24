@@ -37,7 +37,9 @@ CARDS = [
            **{"stackable.stack_type": "stacked"}), 0, 17, 12, 7),
     ("prediction_bands", "Actual approval rate by predicted probability", "bar",
      chart("band", ["actual_approval_rate_pct"], "Approved (%)"), 12, 17, 12, 7),
-    ("flagged_bills", "Bills flagged for review", "table", {}, 0, 24, 24, 8),
+    ("outstanding_by_outcome", "Still owed, by claim outcome", "bar",
+     chart("claim_outcome", ["billed", "still_owed"], "₹"), 0, 24, 8, 8),
+    ("flagged_bills", "Bills flagged for review", "table", {}, 8, 24, 16, 8),
 ]
 
 

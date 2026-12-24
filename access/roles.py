@@ -5,7 +5,7 @@ A role is a Django group with the same name, so staff are assigned in the admin 
 ROLES = {
     "Billing": {
         "patients": "r", "appointments": "r", "providers": "r", "claims": "rw", "claim-predictions": "r",
-        "billing": "rw", "payments": "rw", "analytics": "r",
+        "billing": "rw", "payments": "rw", "analytics": "r", "cycle": "r",
     },
     "Clinician": {
         "patients": "rw", "appointments": "rw", "providers": "r", "medical-history": "rw",
@@ -13,6 +13,7 @@ ROLES = {
     },
     "Analyst": {"analytics": "r"},  # reports only, never a patient record
     "Auditor": {"audit": "r"},
+    "Demo": {"cycle": "r"},  # visitors to the public site: totals and unnamed bills, nothing to change
 }
 
 

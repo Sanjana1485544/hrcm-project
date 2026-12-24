@@ -40,7 +40,10 @@ def score(data):
     bills = pd.DataFrame(data["Billing"])
     metrics = evaluate(claims)
     probability = out_of_fold_probabilities(claims)
-    bills["anomaly_score"], bills["is_flagged"] = flag_bills(bills)
+    claimed = bills["id"].map(claims.groupby("bill_id")["claim_amount"].sum())
+    size_only = flag_bills(bills)[1]
+    bills["anomaly_score"], bills["is_flagged"] = flag_bills(bills.assign(claimed=claimed))
+    metrics["flagged_by_size_only"] = set(bills.loc[size_only, "id"])
     predictions = pd.DataFrame({
         "claim_id": claims["id"], "source": "sklearn", "approval_probability": probability,
         "predicted_approved": probability >= 0.5})
@@ -177,7 +180,8 @@ def main():
     caught = set(bills.loc[bills["is_flagged"], "id"]) & inflated
     metrics["billing_anomaly"] = {
         "bills": len(bills), "flagged": int(bills["is_flagged"].sum()),
-        "deliberately_inflated": len(inflated), "inflated_and_flagged": len(caught)}
+        "deliberately_inflated": len(inflated), "inflated_and_flagged": len(caught),
+        "inflated_and_flagged_without_the_link": len(metrics.pop("flagged_by_size_only") & inflated)}
 
     connection = build_database(data, bills, predictions)
     results = {name: pd.read_sql_query(load_query(name), connection) for name in query_names()}

@@ -5,6 +5,7 @@ import pytest
 from analytics import load_query, query_names
 from generate_outcomes import build_database, score
 from medical_records.synthetic import END_DATE, generate
+from ml.billing_anomaly import flag_bills
 
 
 @pytest.fixture(scope="module")
@@ -15,7 +16,7 @@ def pipeline():
 
 
 def test_generator_is_deterministic():
-    assert generate(patients=50, claims=20, billings=20) == generate(patients=50, claims=20, billings=20)
+    assert generate(patients=50, claims=20) == generate(patients=50, claims=20)
 
 
 def test_records_are_consistent(pipeline):
@@ -55,3 +56,25 @@ def test_anomaly_flags(pipeline):
     assert len(flagged) == 45
     assert flagged["total_amount"].min() > bills["total_amount"].median()
     assert len(set(flagged["id"]) & inflated) >= 0.7 * len(inflated)
+
+
+def test_linked_claims_catch_every_inflated_bill(pipeline):
+    """Size alone misses some. A bill ten times its own claim stands out once the two are linked."""
+    inflated, bills = pipeline[1], pipeline[3]
+    assert inflated <= set(bills.loc[bills["is_flagged"], "id"])
+    assert len(set(bills.loc[flag_bills(bills)[1], "id"]) & inflated) < len(inflated)
+
+
+def test_the_cycle_happens_in_order(pipeline):
+    data = pipeline[0]
+    bills = {b["id"]: b for b in data["Billing"]}
+    visits = {a["id"]: a for a in data["Appointment"]}
+    for claim in data["InsuranceClaim"]:
+        bill = bills[claim["bill_id"]]
+        assert visits[bill["appointment_id"]]["appointment_date"].date() < bill["bill_date"] < claim["claim_date"]
+        assert claim["claim_amount"] < bill["total_amount"] and claim["patient_id"] == bill["patient_id"]
+    received = {}
+    for payment in data["Payment"]:
+        received[payment["bill_id"]] = received.get(payment["bill_id"], 0) + payment["amount"]
+        assert payment["payment_date"] > bills[payment["bill_id"]]["bill_date"]
+    assert all(b["amount_paid"] == pytest.approx(received.get(b["id"], 0)) for b in bills.values())

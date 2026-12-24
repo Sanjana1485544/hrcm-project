@@ -9,7 +9,7 @@ docker run -d --name render-web --network render -p 10000:10000 --memory 512m --
   -e PORT=10000 -e RENDER_EXTERNAL_HOSTNAME=hrcm.example.com \
   -e DATABASE_URL=postgresql://postgres:ci-only@render-db/postgres \
   -e DJANGO_SECRET_KEY="$(openssl rand -base64 32)" -e DJANGO_DEBUG=false -e DJANGO_HTTPS=true \
-  -e WEB_WORKERS=1 -e WEB_TIMEOUT=120 \
+  -e DEMO_ACCESS=true -e WEB_WORKERS=1 -e WEB_TIMEOUT=120 \
   -e DJANGO_SUPERUSER_USERNAME=admin -e DJANGO_SUPERUSER_EMAIL=admin@example.com \
   -e DJANGO_SUPERUSER_PASSWORD="$(openssl rand -hex 16)" hrcm
 
@@ -36,6 +36,12 @@ page /demo/ && grep -q "Healthcare Revenue Cycle Management" /tmp/page
 page /demo/model.json
 page /api/docs/
 page /admin/login/
+token=$(curl -sf -X POST -H "Host: hrcm.example.com" -H "X-Forwarded-Proto: https" http://localhost:10000/api/demo-token/ | sed 's/.*"access":"\([^"]*\)".*/\1/')
+for path in /api/cycle/ /api/cycle/bills/830/; do
+  curl -sf -m 60 -o /tmp/live -w "$path %{http_code} %{time_total}s %{size_download} bytes\n" -H "Authorization: Bearer $token" \
+    -H "Host: hrcm.example.com" -H "X-Forwarded-Proto: https" "http://localhost:10000$path"
+  grep -o '"source":.*' /tmp/live
+done
 curl -s -o /dev/null -w "http redirect: %{http_code}\n" -H "Host: hrcm.example.com" http://localhost:10000/demo/ | grep 301
 curl -s -o /dev/null -w "wrong host: %{http_code}\n" -H "Host: evil.example" -H "X-Forwarded-Proto: https" http://localhost:10000/demo/ | grep 400
 docker stats --no-stream --format 'Memory: {{.MemUsage}}' render-web

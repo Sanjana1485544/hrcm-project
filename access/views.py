@@ -1,5 +1,8 @@
 from datetime import timedelta
 
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.db import connection, transaction
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
@@ -8,10 +11,12 @@ from django.utils.decorators import method_decorator
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, viewsets
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import NotFound, PermissionDenied
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
+from rest_framework_simplejwt.tokens import AccessToken
 from rest_framework_simplejwt.views import TokenObtainPairView
 
 from medical_records.models import Patient
@@ -44,6 +49,30 @@ class LoginView(TokenObtainPairView):
 
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "login"
+
+
+class DemoTokenView(APIView):
+    """Give a visitor to the public site a five-minute token for the read-only Demo role.
+
+    There is no password to leak: the account cannot log in, and this is the only way to act as it.
+    It exists only when DEMO_ACCESS is on, which should never be true beside real patient data.
+    """
+
+    authentication_classes, permission_classes = [], [AllowAny]
+    throttle_classes, throttle_scope = [ScopedRateThrottle], "demo"
+
+    @extend_schema(request=None, responses=OpenApiTypes.OBJECT)
+    def post(self, request):
+        if not settings.DEMO_ACCESS:
+            raise NotFound()
+        user, created = get_user_model().objects.get_or_create(username="demo-visitor")
+        if created:
+            user.set_unusable_password()
+            user.save(update_fields=["password"])
+            user.groups.set([Group.objects.get_or_create(name="Demo")[0]])
+        if user.is_superuser or user.is_staff or not user.is_active:
+            raise NotFound()  # someone changed the account, so stop handing it out
+        return Response({"access": str(AccessToken.for_user(user))})
 
 
 class AuditEventSerializer(serializers.ModelSerializer):

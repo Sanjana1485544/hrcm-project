@@ -17,6 +17,7 @@ services:
       - {key: DJANGO_SECRET_KEY, generateValue: true}
       - {key: DJANGO_DEBUG, value: "false"}
       - {key: DJANGO_HTTPS, value: "true"}
+      - {key: DEMO_ACCESS, value: "true"}  # every record is synthetic
       - {key: KAFKA_ENABLED, value: "false"}
       - {key: WEB_WORKERS, value: "1"}
       - {key: WEB_TIMEOUT, value: "120"}

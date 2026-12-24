@@ -127,7 +127,7 @@ REST_FRAMEWORK = {
     # How many proxies in front of the server to believe. With 0, a forged address header is ignored.
     "NUM_PROXIES": int(os.environ.get("TRUSTED_PROXIES", 0)),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    "DEFAULT_THROTTLE_RATES": {"login": "10/min"},
+    "DEFAULT_THROTTLE_RATES": {"login": "10/min", "demo": "120/min"},
 }
 
 SPECTACULAR_SETTINGS = {
@@ -170,6 +170,9 @@ LOGGING = {
         "access": {"handlers": ["console"], "level": "INFO", "propagate": False},
     },
 }
+
+# Lets visitors read the revenue cycle without a login. Only for synthetic data.
+DEMO_ACCESS = env_bool("DEMO_ACCESS", False)
 
 # Publishing is off by default so Django works without a running broker.
 KAFKA_CONFIG = {

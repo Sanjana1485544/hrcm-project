@@ -7,7 +7,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.db import DatabaseError, connection, connections, transaction
-from django.test import TestCase, TransactionTestCase
+from django.test import TestCase, TransactionTestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APIClient
 
@@ -25,6 +25,10 @@ def client_for(role=None, **extra):
     client = APIClient()
     client.force_authenticate(user)
     return client
+
+
+def make_bill(patient=None, total=1000):
+    return Billing.objects.create(patient=patient or make_patient(), bill_date="2026-01-01", total_amount=total)
 
 
 def make_patient(n=1):
@@ -54,7 +58,7 @@ class RoleTests(TestCase):
         self.assertEqual(client_for("Clinician").post("/api/patients/", body).status_code, 201)
 
     def test_only_superusers_delete(self):
-        bill = Billing.objects.create(patient=make_patient(), bill_date="2026-01-01", total_amount=10, amount_paid=5)
+        bill = make_bill()
         self.assertEqual(client_for("Billing").delete(f"/api/billing/{bill.id}/").status_code, 403)
         self.assertEqual(client_for(is_superuser=True).delete(f"/api/billing/{bill.id}/").status_code, 204)
 
@@ -148,7 +152,7 @@ class AuditTests(TestCase):
 class RetryTests(TestCase):
     def setUp(self):
         self.client = client_for("Billing")
-        self.body = {"patient": make_patient().id, "payment_date": "2026-01-01", "amount": "500.00"}
+        self.body = {"bill": make_bill().id, "payment_date": "2026-01-01", "amount": "500.00"}
 
     def pay(self, key, **changes):
         return self.client.post("/api/payments/", {**self.body, **changes}, format="json", headers={"Idempotency-Key": key})
@@ -176,22 +180,65 @@ class RetryTests(TestCase):
 
 @unittest.skipUnless(connection.vendor == "postgresql", "SQLite allows one writer at a time")
 class SimultaneousRetryTests(TransactionTestCase):
-    def test_twenty_at_once_make_one_payment(self):
+    def pay_twenty_times(self, amount, key):
         user = get_user_model().objects.create_superuser("root", password="Hx7-test-only-pass")
-        body = {"patient": make_patient().id, "payment_date": "2026-01-01", "amount": "500.00"}
+        bill = make_bill()
+        body = {"bill": bill.id, "payment_date": "2026-01-01", "amount": amount}
 
-        def pay(_):
+        def pay(n):
             client = APIClient()
             client.force_authenticate(user)
             try:
-                return client.post("/api/payments/", body, format="json", headers={"Idempotency-Key": "same"}).status_code
+                return client.post("/api/payments/", body, format="json", headers={"Idempotency-Key": key(n)}).status_code
             finally:
                 connections.close_all()
 
         with ThreadPoolExecutor(20) as pool:
             codes = list(pool.map(pay, range(20)))
+        bill.refresh_from_db()
+        return codes, bill.amount_paid
+
+    def test_twenty_copies_make_one_payment(self):
+        codes, paid = self.pay_twenty_times("500.00", lambda n: "same")
         self.assertEqual(set(codes), {201})
-        self.assertEqual(Payment.objects.count(), 1)
+        self.assertEqual((Payment.objects.count(), paid), (1, 500))
+
+    def test_twenty_different_payments_never_overpay_a_bill(self):
+        codes, paid = self.pay_twenty_times("200.00", lambda n: f"key-{n}")
+        self.assertEqual((codes.count(201), codes.count(400)), (5, 15))
+        self.assertEqual((Payment.objects.count(), paid), (5, 1000))
+
+
+@override_settings(DEMO_ACCESS=True)
+class DemoAccessTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def visitor(self):
+        token = self.client.post("/api/demo-token/").json()["access"]
+        return {"Authorization": f"Bearer {token}"}
+
+    def test_off_unless_turned_on(self):
+        with self.settings(DEMO_ACCESS=False):
+            self.assertEqual(self.client.post("/api/demo-token/").status_code, 404)
+
+    def test_visitor_reads_the_cycle_and_nothing_else(self):
+        headers = self.visitor()
+        self.assertEqual(self.client.get("/api/cycle/", headers=headers).status_code, 200)
+        for resource in VIEWSETS:
+            self.assertEqual(self.client.get(f"/api/{resource}/", headers=headers).status_code, 403, resource)
+        self.assertEqual(self.client.get("/api/analytics/", headers=headers).status_code, 403)
+        self.assertEqual(self.client.post("/api/cycle/", headers=headers).status_code, 403)
+
+    def test_the_visitor_account_cannot_log_in(self):
+        self.visitor()
+        user = get_user_model().objects.get(username="demo-visitor")
+        self.assertFalse(user.has_usable_password())
+
+    def test_no_token_if_the_account_was_given_more_power(self):
+        self.visitor()
+        get_user_model().objects.filter(username="demo-visitor").update(is_superuser=True)
+        self.assertEqual(self.client.post("/api/demo-token/").status_code, 404)
 
 
 class ServiceTests(TransactionTestCase):
